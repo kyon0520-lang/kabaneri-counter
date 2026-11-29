@@ -44511,5 +44511,101 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/11/29/082804",
+  "articleDate": "2026-11-29",
+  "targetDate": "2026-11-28",
+  "postDate": "2026-11-27",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2126277363801739636",
+  "title": "11月28日のマルハン新宿東宝ビルまとめ✏️金色のバチバチくん登場で「ゴッド」を筆頭に派手な仕掛け！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴッド",
+    "matched": false,
+    "keyword": "金色",
+    "chain": [
+     "金色",
+     "ゼウス"
+    ],
+    "raw": "金色→ゼウス",
+    "result": null
+   },
+   {
+    "machine": "ゴッド",
+    "matched": false,
+    "keyword": "ケンタッキー",
+    "chain": [
+     "ケンタッキー",
+     "部位",
+     "Ｖ揃い"
+    ],
+    "raw": "ケンタッキー→部位→Ｖ揃い",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "バディコム",
+    "chain": [
+     "バディコム",
+     "バディ",
+     "リコリコ"
+    ],
+    "raw": "バディコム→バディ→リコリコ",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "ケチャップ",
+    "chain": [
+     "ケチャップ",
+     "リコピン",
+     "リコ"
+    ],
+    "raw": "ケチャップ→リコピン→リコ",
+    "result": null
+   },
+   {
+    "machine": "番長4",
+    "matched": false,
+    "keyword": "オリジナルチキン４ピース",
+    "chain": [
+     "オリジナルチキン４ピース",
+     "４"
+    ],
+    "raw": "オリジナルチキン４ピース→４",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "クリスマス",
+    "chain": [
+     "クリスマス",
+     "サンタクロース",
+     "三択"
+    ],
+    "raw": "クリスマス→サンタクロース→三択",
+    "result": null
+   },
+   {
+    "machine": "バーサス",
+    "matched": false,
+    "keyword": "クリスマス",
+    "chain": [
+     "クリスマス",
+     "X’mas",
+     "X"
+    ],
+    "raw": "クリスマス→X’mas→X",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
