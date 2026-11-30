@@ -218,7 +218,10 @@ alldays = sorted(days)
 # 当たった枠が読み違いで別の機種に取られている場合（エヴァBTの読み「エヴァンゲリオン」が
 # ゴジエヴァ2の枠に当たっていた）は、持ち主が名前ではなく読みで当たっていて、
 # しかも長く全系になっていない（＝撤去済みの可能性が高い）ときに限って付け替える。
-AUTO_PAIRS = []
+# 略称が英字の頭文字（GGO＝ガンゲイル・オンライン）だと文字では当てられないので、
+# その機種の示唆の連鎖（SAOシリーズ→ガンゲイル・オンライン）に出てくる言葉も正式名と照らし合わせる。
+# それでも当たらない機種は UNMATCHED に残し、集計の出力に出す（読みを足す候補）。
+AUTO_PAIRS, UNMATCHED = [], []
 RECENT_DAYS, STALE_DAYS = 60, 120
 if LINEUP:
     try:
@@ -254,7 +257,16 @@ if LINEUP:
     # 空いている枠と、読みで当たったまま長く全系になっていない機種の枠
     _free = [nm for nm, _ in LINEUP['slots'] if nm not in _used or (
         _owner.get(nm) not in _byname and _age(_owner.get(nm)) > STALE_DAYS)]
-    _cand = {m: [nm for nm in _free if _abbr(m, nm)] for m in _need}
+    # 示唆の連鎖に出てきた言葉（機種ごと）
+    _words = collections.defaultdict(set)
+    for _a in raw:
+        for _x in _a['assoc']:
+            if _x.get('machine'):
+                _words[cn(_x['machine'])].update(_kn(w) for w in _x.get('chain') or [])
+    def _bychain(m, slot):
+        full = _kn(re.sub(r'^(スマスロ|パチスロ)\s*', '', _disp(slot)))
+        return len(full) >= 3 and any(len(w) >= 3 and (w in full or full in w) for w in _words.get(m, ()))
+    _cand = {m: [nm for nm in _free if _abbr(m, nm) or _bychain(m, nm)] for m in _need}
     _rev = collections.defaultdict(list)
     for m, ss in _cand.items():
         for nm in ss: _rev[nm].append(m)
@@ -271,6 +283,11 @@ if LINEUP:
         _used.add(nm); _owner[nm] = m
         AUTO_PAIRS.append([m, nm] + ([old] if old else []))
         print('   略称の自動対応：%s ＝ %s%s' % (m, nm, '（%s から付け替え）' % old if old else ''))
+    # 最近全系になったのに、どの設置機種とも結び付かなかった機種。候補があれば一緒に残す
+    for m in sorted(_need):
+        if m in INSTALLED: continue
+        UNMATCHED.append([m, _lastseen[m], [_disp(nm) for nm in _cand[m]]])
+        print('   設置機種と結び付かない：%s（最終 %s）候補 %s' % (m, _lastseen[m], '、'.join(UNMATCHED[-1][2]) or 'なし'))
     NEVER = [[_alias.get(_disp(nm), _disp(nm)), u] for nm, u in LINEUP['slots'] if nm not in _used]
 
 # 台数が載っていない日は、その機種の直近の記録で埋める（入れ替えは月曜なので近い日ほど確か）
@@ -483,7 +500,7 @@ def _bydate_row(d):
 thismonth = {
     'month': ym,
     'lineup': ({'fetched': LINEUP['fetched'], 'machines': len(LINEUP['slots']),
-                'installed': len(INSTALLED), 'autoPairs': AUTO_PAIRS, 'autoMerged': AUTO_MERGED} if LINEUP else None),
+                'installed': len(INSTALLED), 'autoPairs': AUTO_PAIRS, 'autoMerged': AUTO_MERGED, 'unmatched': UNMATCHED} if LINEUP else None),
     'done': [[m, n, last[m]] for m, n in donec.most_common()],
     'notYet': notyet,
     'never': (NEVER if LINEUP else []),
