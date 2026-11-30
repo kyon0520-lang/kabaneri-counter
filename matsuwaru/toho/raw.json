@@ -44607,5 +44607,86 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/11/30/084145",
+  "articleDate": "2026-11-30",
+  "targetDate": "2026-11-29",
+  "postDate": "2026-11-28",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2126639826279796770",
+  "title": "11月29日のマルハン新宿東宝ビルまとめ✏️ジャグ・ハナハナ系の末尾に9台並び、全系と多彩な9のつく日",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "末尾⑥（ジャグ・ハナ系）",
+    "matched": false,
+    "keyword": "タフグミ（六面体）",
+    "chain": [
+     "タフグミ（六面体）",
+     "６"
+    ],
+    "raw": "タフグミ（六面体）→６",
+    "result": null
+   },
+   {
+    "machine": "沖ドキゴージャス",
+    "matched": false,
+    "keyword": "黒金剛石",
+    "chain": [
+     "黒金剛石",
+     "黒",
+     "沖ドキブラック（ゴージャス）"
+    ],
+    "raw": "黒金剛石→黒→沖ドキブラック（ゴージャス）",
+    "result": null
+   },
+   {
+    "machine": "ラグナドール",
+    "matched": false,
+    "keyword": "九尾ちゃん",
+    "chain": [
+     "九尾ちゃん",
+     "妖怪"
+    ],
+    "raw": "九尾ちゃん→妖怪",
+    "result": null
+   },
+   {
+    "machine": "ラグナドール",
+    "matched": false,
+    "keyword": "麗日お茶子",
+    "chain": [
+     "麗日お茶子",
+     "お茶菓子演出"
+    ],
+    "raw": "麗日お茶子→お茶菓子演出",
+    "result": null
+   },
+   {
+    "machine": "チバリヨ2",
+    "matched": false,
+    "keyword": "頑張りました",
+    "chain": [
+     "頑張りました",
+     "チバリヨ～"
+    ],
+    "raw": "頑張りました→チバリヨ～",
+    "result": null
+   },
+   {
+    "machine": "うみねこ",
+    "matched": false,
+    "keyword": "キャラ誕",
+    "chain": [
+     "キャラ誕",
+     "ベアトリーチェ🎂"
+    ],
+    "raw": "キャラ誕→ベアトリーチェ🎂",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
