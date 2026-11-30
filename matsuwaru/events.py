@@ -39,6 +39,7 @@ if _os.path.exists(_lp):
     _used = set()          # どの設置機種に当たったか（当たらなかったものが新台）
     _owner = {}            # 設置機種 → 当てた機種
     _byname = set()        # 機種名そのもの（または限定の指定）で当たった機種。読みで当たったものと区別する
+    _hits = {}             # 機種 → 当たった設置機種の一覧
     def _match(m):
         """(設置しているか, 台数) を返す"""
         if m in _out: return False, 0
@@ -55,6 +56,7 @@ if _os.path.exists(_lp):
             if hit:
                 _used.update(raw for _, raw in hit)
                 for _, raw in hit: _owner.setdefault(raw, m)
+                _hits[m] = [raw for _, raw in hit]
                 if k == m or m in _only: _byname.add(m)
                 return True, sum(u for u, _ in hit)
         return False, 0
@@ -137,6 +139,40 @@ if os.path.exists(_rxp):
         RESULT_EXCLUDE[_d].add(_m)
     for _d, _m in _rx.get('add', []):
         RESULT_ADD[_d].add(_m)
+
+# --- 同じ機種の別表記をまとめる ---
+# ブログが同じ機種を「南国育ち」と「南国育ちSP」のように書き分けると、別の機種として数えられ、
+# 片方で実施しても、もう片方が「今月未実施」に残っていた。
+# どちらも同じ設置機種の枠1つだけに当たり、片方の名前がもう片方の頭から始まるなら同じ機種とみなし、
+# 記録の多いほうの名前にまとめる。後ろに付く部分に数字（2・Ⅱ など）があるものは続編なのでまとめない
+# （からくり／からくり2、ヴヴヴ／ヴヴヴ2）。頭に付く「ネオ」「真打」なども別機種なので対象外。
+SAME, AUTO_MERGED = {}, []
+if LINEUP:
+    _rc = collections.Counter()
+    for _a in raw:
+        for _x in _a['assoc'] + _a['results']:
+            if _x.get('machine'): _rc[cn(_x['machine'])] += 1
+    _byslot = collections.defaultdict(list)
+    for _m, _hs in _hits.items():
+        if len(_hs) == 1: _byslot[_hs[0]].append(_m)
+    _SEQ = re.compile(r'[0-9ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]|II|IV|VI')
+    for _slot, _ms in sorted(_byslot.items()):
+        for _a in sorted(_ms, key=len):
+            for _b in _ms:
+                na, nb = _n(_a), _n(_b)
+                if _a == _b or len(na) < 2 or not nb.startswith(na) or _SEQ.search(_ud.normalize('NFKC', _b)[len(_a):]):
+                    continue
+                if _a in SAME or _b in SAME: continue
+                keep, drop = (_a, _b) if _rc[_a] >= _rc[_b] else (_b, _a)
+                SAME[drop] = keep
+                INSTALLED.discard(drop); UNITS.pop(drop, None)
+                AUTO_MERGED.append([drop, keep])
+                print('   別表記をまとめる：%s → %s（%s）' % (drop, keep, _slot))
+    if SAME:
+        _cn0 = cn
+        def cn(m):
+            c = _cn0(m)
+            return SAME.get(c, c)
 
 # --- 対象日ごとの全系機種 ---
 days = {}
@@ -447,7 +483,7 @@ def _bydate_row(d):
 thismonth = {
     'month': ym,
     'lineup': ({'fetched': LINEUP['fetched'], 'machines': len(LINEUP['slots']),
-                'installed': len(INSTALLED), 'autoPairs': AUTO_PAIRS} if LINEUP else None),
+                'installed': len(INSTALLED), 'autoPairs': AUTO_PAIRS, 'autoMerged': AUTO_MERGED} if LINEUP else None),
     'done': [[m, n, last[m]] for m, n in donec.most_common()],
     'notYet': notyet,
     'never': (NEVER if LINEUP else []),
