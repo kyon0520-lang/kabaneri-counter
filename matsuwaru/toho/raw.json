@@ -44688,5 +44688,219 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [
+   "エグち"
+  ],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/01/073459",
+  "articleDate": "2026-12-01",
+  "targetDate": "2026-11-30",
+  "postDate": "2026-11-29",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2127002293799391374",
+  "title": "11月30日のマルハン新宿東宝ビルまとめ✏️ハナ系全機種全系！月末×エグちは流石の強さ！",
+  "results": [
+   {
+    "machine": "キンハナ",
+    "plus": 14,
+    "total": 14,
+    "avg": 2700
+   },
+   {
+    "machine": "ニューキンハナ",
+    "plus": 5,
+    "total": 5,
+    "avg": 2440
+   },
+   {
+    "machine": "ドラハナ",
+    "plus": 11,
+    "total": 11,
+    "avg": 3518
+   },
+   {
+    "machine": "スタハナ",
+    "plus": 3,
+    "total": 3,
+    "avg": 2867
+   },
+   {
+    "machine": "ゴージャグ3",
+    "plus": 19,
+    "total": 22,
+    "avg": 2259
+   },
+   {
+    "machine": "ヴヴヴ",
+    "plus": 3,
+    "total": 5,
+    "avg": 4660
+   },
+   {
+    "machine": "エウレカ",
+    "plus": 1,
+    "total": 2,
+    "avg": 850
+   },
+   {
+    "machine": "SAO",
+    "plus": 2,
+    "total": 2,
+    "avg": 4050
+   }
+  ],
+  "assoc": [
+   {
+    "machine": "ニューキンハナ",
+    "matched": true,
+    "keyword": "詰み",
+    "chain": [
+     "詰み",
+     "王手",
+     "王"
+    ],
+    "raw": "詰み→王手→王",
+    "result": {
+     "plus": 5,
+     "total": 5,
+     "avg": 2440
+    }
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": true,
+    "keyword": "エグちPOPに👑",
+    "chain": [
+     "エグちPOPに👑"
+    ],
+    "raw": "・エグちPOPに👑",
+    "result": {
+     "plus": 5,
+     "total": 5,
+     "avg": 2440
+    }
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": true,
+    "keyword": "GIANT",
+    "chain": [
+     "GIANT",
+     "ジャイアンと",
+     "ドラえもん"
+    ],
+    "raw": "GIANT→ジャイアンと→ドラえもん",
+    "result": {
+     "plus": 11,
+     "total": 11,
+     "avg": 3518
+    }
+   },
+   {
+    "machine": "スタハナ",
+    "matched": true,
+    "keyword": "10:00★",
+    "chain": [
+     "10:00★",
+     "★"
+    ],
+    "raw": "10:00★→★",
+    "result": {
+     "plus": 3,
+     "total": 3,
+     "avg": 2867
+    }
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": true,
+    "keyword": "確定番号",
+    "chain": [
+     "確定番号",
+     "確定番ＧＯ"
+    ],
+    "raw": "確定番号→確定番ＧＯ",
+    "result": {
+     "plus": 19,
+     "total": 22,
+     "avg": 2259
+    }
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": true,
+    "keyword": "月末最終日",
+    "chain": [
+     "月末最終日",
+     "サイ"
+    ],
+    "raw": "月末最終日→サイ",
+    "result": {
+     "plus": 19,
+     "total": 22,
+     "avg": 2259
+    }
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": true,
+    "keyword": "クーフィアBD",
+    "chain": [
+     "クーフィアBD"
+    ],
+    "raw": "・クーフィアBD",
+    "result": {
+     "plus": 3,
+     "total": 5,
+     "avg": 4660
+    }
+   },
+   {
+    "machine": "エウレカ",
+    "matched": true,
+    "keyword": "ytr",
+    "chain": [
+     "ytr",
+     "セブンス",
+     "7まつわり"
+    ],
+    "raw": "ytr→セブンス→7まつわり",
+    "result": {
+     "plus": 1,
+     "total": 2,
+     "avg": 850
+    }
+   },
+   {
+    "machine": "SAO",
+    "matched": true,
+    "keyword": "４層",
+    "chain": [
+     "４層",
+     "階層"
+    ],
+    "raw": "４層→階層",
+    "result": {
+     "plus": 2,
+     "total": 2,
+     "avg": 4050
+    }
+   },
+   {
+    "machine": "牙狼",
+    "matched": false,
+    "keyword": "詰み",
+    "chain": [
+     "詰み",
+     "将棋",
+     "棋士",
+     "騎士"
+    ],
+    "raw": "詰み→将棋→棋士→騎士",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
