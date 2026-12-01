@@ -44902,5 +44902,232 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [
+   "東京大戦"
+  ],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/02/082149",
+  "articleDate": "2026-12-02",
+  "targetDate": "2026-12-01",
+  "postDate": "2026-11-30",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2127364758576017661",
+  "title": "12月1日のマルハン新宿東宝ビルまとめ✏️ 2日連続のハナハナ全機種全系！",
+  "results": [
+   {
+    "machine": "キンハナ",
+    "plus": 13,
+    "total": 14,
+    "avg": 2629
+   },
+   {
+    "machine": "ドラハナ",
+    "plus": 10,
+    "total": 11,
+    "avg": 2964
+   },
+   {
+    "machine": "ニューキンハナ",
+    "plus": 3,
+    "total": 5,
+    "avg": 1580
+   },
+   {
+    "machine": "スタハナ",
+    "plus": 3,
+    "total": 3,
+    "avg": 3867
+   },
+   {
+    "machine": "マギレコ",
+    "plus": 10,
+    "total": 10,
+    "avg": 3660
+   },
+   {
+    "machine": "ミスター",
+    "plus": 5,
+    "total": 5,
+    "avg": 2260
+   },
+   {
+    "machine": "ToLOVEる",
+    "plus": 3,
+    "total": 4,
+    "avg": 3100
+   }
+  ],
+  "assoc": [
+   {
+    "machine": "キンハナ",
+    "matched": true,
+    "keyword": "ゴジラヘッド",
+    "chain": [
+     "ゴジラヘッド",
+     "怪獣の王",
+     "キング"
+    ],
+    "raw": "ゴジラヘッド→怪獣の王→キング",
+    "result": {
+     "plus": 13,
+     "total": 14,
+     "avg": 2629
+    }
+   },
+   {
+    "machine": "キンハナ",
+    "matched": true,
+    "keyword": "パリパリ",
+    "chain": [
+     "パリパリ",
+     "ハナハナ"
+    ],
+    "raw": "パリパリ→ハナハナ",
+    "result": {
+     "plus": 13,
+     "total": 14,
+     "avg": 2629
+    }
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": true,
+    "keyword": "VIVANT",
+    "chain": [
+     "VIVANT",
+     "阿部寛",
+     "ドラゴン桜",
+     "ドラハナ"
+    ],
+    "raw": "VIVANT→阿部寛→ドラゴン桜→ドラハナ",
+    "result": {
+     "plus": 10,
+     "total": 11,
+     "avg": 2964
+    }
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": true,
+    "keyword": "パリパリ",
+    "chain": [
+     "パリパリ",
+     "ハナハナ"
+    ],
+    "raw": "パリパリ→ハナハナ",
+    "result": {
+     "plus": 10,
+     "total": 11,
+     "avg": 2964
+    }
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": true,
+    "keyword": "ゴジラヘッド",
+    "chain": [
+     "ゴジラヘッド",
+     "怪獣の王",
+     "キング"
+    ],
+    "raw": "ゴジラヘッド→怪獣の王→キング",
+    "result": {
+     "plus": 3,
+     "total": 5,
+     "avg": 1580
+    }
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": true,
+    "keyword": "パリパリ",
+    "chain": [
+     "パリパリ",
+     "ハナハナ"
+    ],
+    "raw": "パリパリ→ハナハナ",
+    "result": {
+     "plus": 3,
+     "total": 5,
+     "avg": 1580
+    }
+   },
+   {
+    "machine": "スタハナ",
+    "matched": true,
+    "keyword": "パリパリ",
+    "chain": [
+     "パリパリ",
+     "ハナハナ"
+    ],
+    "raw": "パリパリ→ハナハナ",
+    "result": {
+     "plus": 3,
+     "total": 3,
+     "avg": 3867
+    }
+   },
+   {
+    "machine": "ミスター",
+    "matched": true,
+    "keyword": "白黒つけようか",
+    "chain": [
+     "白黒つけようか",
+     "黒",
+     "ミスター"
+    ],
+    "raw": "白黒つけようか→黒→ミスター",
+    "result": {
+     "plus": 5,
+     "total": 5,
+     "avg": 2260
+    }
+   },
+   {
+    "machine": "マギレコ",
+    "matched": true,
+    "keyword": "魔法使いの夜",
+    "chain": [
+     "魔法使いの夜",
+     "ワルプルギスの夜"
+    ],
+    "raw": "魔法使いの夜→ワルプルギスの夜",
+    "result": {
+     "plus": 10,
+     "total": 10,
+     "avg": 3660
+    }
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": true,
+    "keyword": "モナカ",
+    "chain": [
+     "モナカ",
+     "たい焼き",
+     "もぐもぐたい焼きタイム"
+    ],
+    "raw": "モナカ→たい焼き→もぐもぐたい焼きタイム",
+    "result": {
+     "plus": 3,
+     "total": 4,
+     "avg": 3100
+    }
+   },
+   {
+    "machine": "邪神ちゃん",
+    "matched": false,
+    "keyword": "シアター",
+    "chain": [
+     "シアター",
+     "人生シアター",
+     "邪神ちゃん"
+    ],
+    "raw": "シアター→人生シアター→邪神ちゃん",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
