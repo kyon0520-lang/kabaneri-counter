@@ -45129,5 +45129,55 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/03/070418",
+  "articleDate": "2026-12-03",
+  "targetDate": "2026-12-02",
+  "postDate": "2026-12-01",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2127726944016077302",
+  "title": "12月2日のマルハン新宿東宝ビルまとめ✏️ZENT意識の徹底ハナハナ仕掛け！？",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ブロッコリー",
+    "chain": [
+     "ブロッコリー",
+     "ブロリー",
+     "ドラゴンボール"
+    ],
+    "raw": "ブロッコリー→ブロリー→ドラゴンボール",
+    "result": null
+   },
+   {
+    "machine": "ウルミラ",
+    "matched": false,
+    "keyword": "たんぱく",
+    "chain": [
+     "たんぱく",
+     "タン",
+     "牛タン"
+    ],
+    "raw": "たんぱく→タン→牛タン",
+    "result": null
+   },
+   {
+    "machine": "スーパーブラックジャック",
+    "matched": false,
+    "keyword": "ミンティア",
+    "chain": [
+     "ミンティア",
+     "ミント",
+     "ブラックジャック"
+    ],
+    "raw": "ミンティア→ミント→ブラックジャック",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
