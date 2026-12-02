@@ -1,27 +1,31 @@
 {
   "notices": [
     {
-      "id": "update-kabaneri-1.3.2",
-      "apps": ["kabaneri"],
-      "maxVersion": "1.3.1",
-      "from": "2026-12-01",
+      "id": "update-kabaneri-1.3.3",
+      "apps": [
+        "kabaneri"
+      ],
+      "maxVersion": "1.3.2",
+      "from": "2026-12-03",
       "tag": "feat",
       "date": "2026年12月",
       "title": "新しいバージョンが出ています",
-      "body": "当選履歴が、見やすい表になりました。\n実戦データを画像にして、写真アプリに保存できます。\n\nApp Storeで、「アップデート」を押してください。",
+      "body": "「みんなの共有」の閲覧画面を、リニューアルしました。\n\nApp Storeで、「アップデート」を押してください。",
       "buttonLabel": "App Storeを開く",
       "url": "https://apps.apple.com/jp/app/id6834330259"
     },
     {
-      "id": "whatsnew-kabaneri-1.3.2",
-      "apps": ["kabaneri"],
-      "minVersion": "1.3.2",
-      "maxVersion": "1.3.2",
-      "from": "2026-12-01",
+      "id": "whatsnew-kabaneri-1.3.3",
+      "apps": [
+        "kabaneri"
+      ],
+      "minVersion": "1.3.3",
+      "maxVersion": "1.3.3",
+      "from": "2026-12-03",
       "tag": "feat",
       "date": "2026年12月",
-      "title": "アプリがバージョンアップしました！（1.3.2）",
-      "body": "・当選履歴が、見やすい表になりました。\n・実戦データを画像にして、写真アプリに保存できます(初めて保存するときは、写真への許可が出ます)。"
+      "title": "「みんなの共有」をリニューアルしました",
+      "body": "・閲覧画面が、項目ごとにページを切り替えて、設定ごとの数字を見られるようになりました。\n・各ページの下に「みんなのデータから見えること」を付けました。\n・設定推測のタブはなくしました。"
     }
   ]
 }
