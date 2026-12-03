@@ -45179,5 +45179,130 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/04/080738",
+  "articleDate": "2026-12-04",
+  "targetDate": "2026-12-03",
+  "postDate": "2026-12-02",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2128089356770689058",
+  "title": "12月3日のマルハン新宿東宝ビルまとめ✏️全系はノーマル中心に、そのほか3台並びも大量！",
+  "results": [
+   {
+    "machine": "ドラハナ",
+    "plus": 11,
+    "total": 11,
+    "avg": 2573
+   },
+   {
+    "machine": "ハッピー",
+    "plus": 9,
+    "total": 9,
+    "avg": 3433
+   },
+   {
+    "machine": "ミスター",
+    "plus": 5,
+    "total": 5,
+    "avg": 2500
+   },
+   {
+    "machine": "サンダー",
+    "plus": 2,
+    "total": 3,
+    "avg": 1933
+   },
+   {
+    "machine": "アバサー",
+    "plus": 2,
+    "total": 2,
+    "avg": 1650
+   }
+  ],
+  "assoc": [
+   {
+    "machine": "ドラハナ",
+    "matched": true,
+    "keyword": "レンゲ",
+    "chain": [
+     "レンゲ",
+     "蓮華",
+     "ハナ"
+    ],
+    "raw": "レンゲ→蓮華→ハナ",
+    "result": {
+     "plus": 11,
+     "total": 11,
+     "avg": 2573
+    }
+   },
+   {
+    "machine": "ハッピー",
+    "matched": true,
+    "keyword": "たかはし（新宿本店）",
+    "chain": [
+     "たかはし（新宿本店）",
+     "改装",
+     "営業再開",
+     "リスタート",
+     "リス"
+    ],
+    "raw": "たかはし（新宿本店）→改装→営業再開→リスタート→リス",
+    "result": {
+     "plus": 9,
+     "total": 9,
+     "avg": 3433
+    }
+   },
+   {
+    "machine": "ミスター",
+    "matched": true,
+    "keyword": "コーン",
+    "chain": [
+     "コーン",
+     "こんたろ"
+    ],
+    "raw": "コーン→こんたろ",
+    "result": {
+     "plus": 5,
+     "total": 5,
+     "avg": 2500
+    }
+   },
+   {
+    "machine": "サンダー",
+    "matched": true,
+    "keyword": "12/3",
+    "chain": [
+     "12/3",
+     "123ﾀﾞｧｰ"
+    ],
+    "raw": "12/3→123ﾀﾞｧｰ",
+    "result": {
+     "plus": 2,
+     "total": 3,
+     "avg": 1933
+    }
+   },
+   {
+    "machine": "アバサー",
+    "matched": true,
+    "keyword": "焼あご",
+    "chain": [
+     "焼あご",
+     "トビウオ",
+     "魚"
+    ],
+    "raw": "焼あご→トビウオ→魚",
+    "result": {
+     "plus": 2,
+     "total": 2,
+     "avg": 1650
+    }
+   }
+  ],
+  "unassigned": []
  }
 ]
