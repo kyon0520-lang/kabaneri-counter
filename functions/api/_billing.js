@@ -12,10 +12,8 @@ const STALE_MS = 24 * 3600 * 1000;
 
 export const stripeKey = (env) => (env.STRIPE_SECRET_KEY || '').trim();
 export const stripeMode = (env) => (/^(sk|rk)_live_/.test(stripeKey(env)) ? 'live' : 'test');
-export const priceId = (env, plan) => ((plan === 'year'
-  ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_MONTHLY) || '').trim();
-export const billingReady = (env) =>
-  !!(stripeKey(env) && priceId(env, 'month') && priceId(env, 'year'));
+export const priceId = (env) => (env.STRIPE_PRICE_MONTHLY || '').trim();
+export const billingReady = (env) => !!(stripeKey(env) && priceId(env));
 
 /** {a:{b:1}, c:[2]} → a[b]=1&c[0]=2 */
 function form(obj, prefix, out = new URLSearchParams()) {
@@ -89,14 +87,13 @@ export async function syncCustomer(env, customerId) {
   const item = s && s.items && s.items.data && s.items.data[0];
   const end = s ? (s.current_period_end || (item && item.current_period_end)) : null;
   const cancelAt = s ? (s.cancel_at || (s.cancel_at_period_end ? end : null)) : null;
-  const interval = item && item.price && item.price.recurring && item.price.recurring.interval;
 
   await env.DB.prepare(
-    `UPDATE subscriptions SET subscription_id = ?, status = ?, plan = ?,
+    `UPDATE subscriptions SET subscription_id = ?, status = ?,
        current_period_end = ?, cancel_at = ?, updated_at = ?
      WHERE user_id = ? AND mode = ?`
   ).bind(
-    s ? s.id : null, s ? s.status : null, interval || null,
+    s ? s.id : null, s ? s.status : null,
     iso(end), iso(cancelAt), new Date().toISOString(), row.user_id, mode,
   ).run();
 

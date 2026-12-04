@@ -13,6 +13,8 @@
 | `src/schema-billing.sql` | D1 のテーブル |
 | `wrangler.toml` の `MATSUWARU_PAYWALL` | `on` で会員制。本番は準備が済むまで `off` |
 
+プランは月額300円だけ（年額は、利用の様子を見てから考える）。
+
 使える状態は Stripe の `active` と `trialing` だけ。支払いに失敗すると（`past_due`）閲覧は止まる。
 
 ## A. テスト（試用URL）
@@ -29,7 +31,7 @@ npx wrangler d1 execute minnanoslot --remote --file=src/schema-billing.sql
 
 ### 2. Stripe（テストモード）
 
-1. 商品を1つ作り、料金を2つ付ける：300円／月、3,000円／年（どちらも税込）。それぞれの料金ID（`price_...`）を控える
+1. 商品を1つ作り、料金を付ける：300円／月（税込）。料金ID（`price_...`）を控える
 2. カスタマーポータルを有効にする：支払い方法の変更、解約（期間の終わりに解約）、請求履歴
 3. Webhook を追加する。URL は `<試用URL>/api/billing/webhook`。イベントは
    `checkout.session.completed`、`customer.subscription.created`、`customer.subscription.updated`、
@@ -62,7 +64,7 @@ X の開発者画面でアプリを作り、利用料の支払いを設定する
 npx wrangler pages secret put STRIPE_SECRET_KEY --project-name=kabaneri-counter --env=preview
 ```
 
-同じ形で次の名前も登録する：`STRIPE_WEBHOOK_SECRET`、`STRIPE_PRICE_MONTHLY`、`STRIPE_PRICE_YEARLY`、
+同じ形で次の名前も登録する：`STRIPE_WEBHOOK_SECRET`、`STRIPE_PRICE_MONTHLY`、
 `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`X_CLIENT_ID`、`X_CLIENT_SECRET`、`RESEND_API_KEY`
 
 登録した後は、もう一度デプロイすると反映される。Google と X は、値を登録したものだけボタンが出る。

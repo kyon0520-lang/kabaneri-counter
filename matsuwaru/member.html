@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d1c2e">
 <title>会員ページ｜全台系まつわるチェッカー</title>
 <link rel="canonical" href="https://minnanoslot.com/matsuwaru/member">
-<meta name="description" content="全台系まつわるチェッカーの会員ページ。月額300円・年額3,000円、7日間無料お試し。">
+<meta name="description" content="全台系まつわるチェッカーの会員ページ。月額300円、7日間無料お試し。">
 <link rel="apple-touch-icon" href="/matsuwaru/toho/icon-180.png">
 <style>
 :root{
@@ -60,7 +60,7 @@ input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;borde
       <li>今日・明日の傾向と「明日は何の日」</li>
       <li>広告なし</li>
     </ul>
-    <p style="margin-top:10px"><b>月額300円</b>・<b>年額3,000円</b>（税込）<br>初めての方は<b>7日間無料</b>。期間中に解約すれば0円です。</p>
+    <p style="margin-top:10px"><b>月額300円</b>（税込）<br>初めての方は<b>7日間無料</b>。期間中に解約すれば0円です。</p>
     <p class="small">過去の実績を調べる道具です。今日の全台系を言い当てるものではなく、勝ちを保証するものでもありません。</p>
   </section>
 
@@ -87,9 +87,8 @@ input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;borde
   </section>
 
   <section class="card" id="plans" hidden>
-    <h2>プランを選ぶ</h2>
-    <button type="button" class="primary" data-plan="month">月額プラン<span class="price">月300円（税込）</span></button>
-    <button type="button" class="primary" data-plan="year">年額プラン<span class="price">年3,000円（税込）・2か月ぶんお得</span></button>
+    <h2>お申し込み</h2>
+    <button type="button" class="primary" id="subscribe">申し込む<span class="price">月300円（税込）</span></button>
     <p class="small" id="trialnote"></p>
     <p class="small">解約するまで自動で更新されます。解約はこのページからいつでもできます。<a href="/tokushoho">特定商取引法に基づく表記</a></p>
   </section>
@@ -138,7 +137,7 @@ async function post(path, body) {
 const date = iso => iso ? new Date(iso).toLocaleDateString('ja-JP', {year:'numeric', month:'long', day:'numeric', timeZone:'Asia/Tokyo'}) : '';
 
 function describe(s, member) {
-  const plan = s.plan === 'year' ? '年額プラン' : '月額プラン';
+  const plan = '月額プラン';
   if (member && s.cancelAt) return `${plan}（解約手続き済み）。${date(s.cancelAt)}まで使えます。`;
   if (member && s.status === 'trialing') return `${plan}の無料お試し中です。${date(s.periodEnd)}に最初の請求があります。`;
   if (member) return `${plan}を利用中です。次の更新は${date(s.periodEnd)}です。`;
@@ -193,14 +192,13 @@ $('mailform').addEventListener('submit', async e => {
   if (r.devLink) { const a = document.createElement('a'); a.href = r.devLink; a.textContent = ' 試験用リンク'; $('msg').append(a); }
 });
 
-const planButtons = document.querySelectorAll('[data-plan]');
-planButtons.forEach(b => b.addEventListener('click', async () => {
-  planButtons.forEach(x => x.disabled = true);
-  const r = await post('/api/billing/checkout', {plan: b.dataset.plan});
+$('subscribe').addEventListener('click', async () => {
+  $('subscribe').disabled = true;
+  const r = await post('/api/billing/checkout');
   if (r.ok) { location.href = r.url; return; }
-  planButtons.forEach(x => x.disabled = false);
+  $('subscribe').disabled = false;
   say(r.error || '申し込めませんでした');
-}));
+});
 
 $('portal').addEventListener('click', async () => {
   const r = await post('/api/billing/portal');
@@ -214,7 +212,7 @@ $('delete').addEventListener('click', async () => {
 });
 
 // 戻るボタンで決済画面から帰ってきたとき、押せないままにならないように
-addEventListener('pageshow', e => { if (e.persisted) { planButtons.forEach(b => b.disabled = false); load(); } });
+addEventListener('pageshow', e => { if (e.persisted) { $('subscribe').disabled = false; load(); } });
 
 (async () => {
   const st = qs.get('login');

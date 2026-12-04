@@ -22,7 +22,7 @@ export async function onRequestGet({ request, env }) {
     member,
     trial: await trialAvailable(env, user),
     subscription: row && row.status ? {
-      status: row.status, plan: row.plan,
+      status: row.status,
       periodEnd: row.current_period_end, cancelAt: row.cancel_at,
     } : null,
   }, 200, noStore);

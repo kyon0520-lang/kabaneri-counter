@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   customer_id        TEXT NOT NULL,
   subscription_id    TEXT,
   status             TEXT,           -- Stripe の status そのまま
-  plan               TEXT,           -- month | year
+  plan               TEXT,           -- 未使用（プランは月額だけ）
   current_period_end TEXT,
   cancel_at          TEXT,           -- 解約予約があれば、終わる日時
   updated_at         TEXT NOT NULL,

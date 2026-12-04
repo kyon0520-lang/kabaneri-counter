@@ -14,10 +14,6 @@ export async function onRequestPost({ request, env }) {
   const user = await currentUser(request, env.DB);
   if (!user) return json({ ok: false, error: 'ログインしてください' }, 401);
 
-  const body = await request.json().catch(() => ({}));
-  const plan = body && body.plan;
-  if (plan !== 'month' && plan !== 'year') return json({ ok: false, error: 'プランを選んでください' }, 400);
-
   const origin = new URL(request.url).origin;
   try {
     let row = await getRow(env, user.id);
@@ -39,7 +35,7 @@ export async function onRequestPost({ request, env }) {
     for (const s of open.data || []) await stripe(env, 'POST', `checkout/sessions/${s.id}/expire`);
 
     const trial = await trialAvailable(env, user);
-    const price = plan === 'year' ? '年額3,000円' : '月額300円';
+    const price = '月額300円';
     const note = (trial
       ? `${TRIAL_DAYS}日間は無料です。期間が終わると${price}（税込）の請求が始まります。`
       : `${price}（税込）がすぐに請求されます。`)
@@ -50,7 +46,7 @@ export async function onRequestPost({ request, env }) {
       customer: row.customer_id,
       client_reference_id: user.id,
       locale: 'ja',
-      line_items: [{ price: priceId(env, plan), quantity: 1 }],
+      line_items: [{ price: priceId(env), quantity: 1 }],
       subscription_data: trial ? { trial_period_days: TRIAL_DAYS } : undefined,
       custom_text: { submit: { message: note } },
       success_url: `${origin}/matsuwaru/member?session_id={CHECKOUT_SESSION_ID}`,
