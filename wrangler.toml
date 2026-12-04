@@ -41,8 +41,12 @@ id = "dca2ae900883497396b527798d986338"
 # ルートではなくサブドメインにしてあるのは、ルートのSPFを
 # Cloudflare Email Routing（info@ の受信）が使っているため。
 # 同じ名前にSPFを2本置くと規格違反で両方壊れる。
+# MATSUWARU_PAYWALL を "on" にすると、まつわるチェッカーが有料会員だけになる。
+# 本番は、Stripe の本番キーなどの準備（matsuwaru/BILLING.md）が済むまで "off" のまま。
 [env.preview.vars]
 MAIL_FROM = "みんなのスロット <login@send.minnanoslot.com>"
+MATSUWARU_PAYWALL = "on"
 
 [env.production.vars]
 MAIL_FROM = "みんなのスロット <login@send.minnanoslot.com>"
+MATSUWARU_PAYWALL = "off"

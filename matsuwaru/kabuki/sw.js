@@ -18,8 +18,11 @@ self.addEventListener('fetch', e => {
   if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
-      const cp = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, cp));
+      // 失敗や「会員ページへの転送」は控えない。控えると、圏外でそれが出てしまう
+      if (r.ok && !r.redirected) {
+        const cp = r.clone();
+        caches.open(CACHE).then(c => c.put(e.request, cp));
+      }
       return r;
     }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );

@@ -7,6 +7,8 @@
  * このファイルを置くと、画像や CSS も含めた全リクエストが Functions を通る（無料枠は1日10万回）。
  * 枠を使い切っても、既定の「fail open」で静的なページはそのまま配信される。
  */
+import { guardMatsuwaru } from './api/_gate.js';
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === 'www.minnanoslot.com') {
@@ -14,5 +16,5 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
-  return context.next();
+  return guardMatsuwaru(context);
 }

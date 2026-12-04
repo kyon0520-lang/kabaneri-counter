@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1c2e">
+<title>会員ページ｜全台系まつわるチェッカー</title>
+<link rel="canonical" href="https://minnanoslot.com/matsuwaru/member">
+<meta name="description" content="全台系まつわるチェッカーの会員ページ。月額300円・年額3,000円、7日間無料お試し。">
+<link rel="apple-touch-icon" href="/matsuwaru/toho/icon-180.png">
+<style>
+:root{
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
+  --bg:#0d1c2e; --panel:#16283f; --ink:#e6f0fa; --sub:#93aac4; --line:#2c4560; --accent:#3b82f6; --warn:#eab308;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 16px 48px}
+a{color:var(--accent)}
+.home{font-size:12px;font-weight:700;color:var(--sub);text-decoration:none;letter-spacing:.08em}
+h1{font-size:20px;margin:6px 0 4px;line-height:1.4}
+h2{font-size:14px;margin:0 0 10px}
+.lead{margin:0 0 18px;color:var(--sub);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card p{margin:0 0 10px;font-size:13.5px}
+.card ul{margin:0 0 4px;padding-left:1.3em;font-size:13.5px}
+.card p.small,.small{font-size:12px;color:var(--sub)}
+.card.msg{border-color:var(--warn);font-size:13.5px}
+button,.btn{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:13px;
+  margin:0 0 10px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.google{background:#fff;border-color:#fff;color:#1f1f1f}
+.xbtn{background:#000;border-color:#536471;color:#fff}
+button.danger{border:0;color:var(--sub);font-size:12px;font-weight:400;text-decoration:underline;padding:6px;margin:0}
+.price{display:block;font-size:12px;font-weight:400;opacity:.85}
+input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);margin:0 0 10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;margin:8px 0 14px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.foot{font-size:12px;color:var(--sub);text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">みんなのスロット</a>
+  <h1>全台系まつわるチェッカー<br>会員ページ</h1>
+  <p class="lead">マルハン新宿東宝ビル店の示唆とイベント傾向を調べるツールです。</p>
+
+  <div class="card msg" id="msg" role="status" hidden></div>
+
+  <section class="card" id="about">
+    <h2>会員になると使えるもの</h2>
+    <ul>
+      <li>示唆の言葉から、過去に全台系になった機種を検索</li>
+      <li>イベントごとの機種の傾向と、今月の実施状況</li>
+      <li>今日・明日の傾向と「明日は何の日」</li>
+      <li>広告なし</li>
+    </ul>
+    <p style="margin-top:10px"><b>月額300円</b>・<b>年額3,000円</b>（税込）<br>初めての方は<b>7日間無料</b>。期間中に解約すれば0円です。</p>
+    <p class="small">過去の実績を調べる道具です。今日の全台系を言い当てるものではなく、勝ちを保証するものでもありません。</p>
+  </section>
+
+  <p class="small" id="loading">読み込んでいます…</p>
+
+  <section class="card" id="login" hidden>
+    <h2>ログイン／新規登録</h2>
+    <a class="btn google" id="go-google" href="#" hidden>Google でログイン</a>
+    <a class="btn xbtn" id="go-x" href="#" hidden>X でログイン</a>
+    <div class="or" id="or" hidden>または</div>
+    <form id="mailform">
+      <input type="email" id="email" autocomplete="email" placeholder="メールアドレス" required>
+      <button type="submit">メールでログイン用のリンクを受け取る</button>
+    </form>
+    <p class="small">ログインすると<a href="/privacy">個人情報の扱い</a>に同意したことになります。パスワードはありません。</p>
+  </section>
+
+  <section class="card" id="status" hidden>
+    <h2>ご利用状況</h2>
+    <p id="statustext"></p>
+    <a class="btn primary" id="open" href="/matsuwaru/toho/">まつわるチェッカーを開く</a>
+    <a class="btn" id="openev" href="/matsuwaru/toho/events">イベント傾向チェッカーを開く</a>
+    <button type="button" id="portal">支払いと解約の管理</button>
+  </section>
+
+  <section class="card" id="plans" hidden>
+    <h2>プランを選ぶ</h2>
+    <button type="button" class="primary" data-plan="month">月額プラン<span class="price">月300円（税込）</span></button>
+    <button type="button" class="primary" data-plan="year">年額プラン<span class="price">年3,000円（税込）・2か月ぶんお得</span></button>
+    <p class="small" id="trialnote"></p>
+    <p class="small">解約するまで自動で更新されます。解約はこのページからいつでもできます。<a href="/tokushoho">特定商取引法に基づく表記</a></p>
+  </section>
+
+  <section class="card" id="account" hidden>
+    <h2>アカウント</h2>
+    <p>ログイン中：<b id="who"></b></p>
+    <p class="small" id="links"></p>
+    <a class="btn" id="add-google" href="/api/auth/oauth/google?link=1" hidden>Google でもログインできるようにする</a>
+    <a class="btn" id="add-x" href="/api/auth/oauth/x?link=1" hidden>X でもログインできるようにする</a>
+    <button type="button" id="logout">ログアウト</button>
+    <button type="button" class="danger" id="delete">アカウントを削除する</button>
+  </section>
+
+  <p class="foot"><a href="/tokushoho">特定商取引法に基づく表記</a>　<a href="/privacy">個人情報の扱い</a><br>
+    お問い合わせ：<a href="mailto:info@minnanoslot.com">info@minnanoslot.com</a></p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const nextRaw = qs.get('next') || '';
+const next = /^\/matsuwaru\/[a-z0-9\/_\-.]*$/.test(nextRaw) ? nextRaw : '';
+
+const MESSAGES = {
+  ok: 'ログインしました。',
+  linked: 'ログイン方法を追加しました。',
+  needemail: 'X からメールアドレスを受け取れませんでした。下にメールアドレスを入力して、届いたリンクを「このブラウザ」で開いてください。X との連携が完了します。',
+  taken: 'そのアカウントは、別の会員に登録されています。',
+  cancel: 'ログインを中止しました。もう一度お試しください。',
+  error: 'ログインできませんでした。時間をおいてお試しください。',
+  unavailable: 'そのログイン方法は、いまは使えません。',
+  expired: 'リンクの有効期限が切れています。もう一度送ってください。',
+  used: 'そのリンクは使用済みです。もう一度送ってください。',
+  invalid: 'そのリンクは使えません。もう一度送ってください。',
+};
+const say = t => { $('msg').textContent = t; $('msg').hidden = false; $('msg').scrollIntoView({block:'nearest'}); };
+
+async function post(path, body) {
+  try {
+    const r = await fetch(path, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body || {})});
+    return await r.json();
+  } catch (e) { return {ok:false, error:'通信できませんでした'}; }
+}
+
+const date = iso => iso ? new Date(iso).toLocaleDateString('ja-JP', {year:'numeric', month:'long', day:'numeric', timeZone:'Asia/Tokyo'}) : '';
+
+function describe(s, member) {
+  const plan = s.plan === 'year' ? '年額プラン' : '月額プラン';
+  if (member && s.cancelAt) return `${plan}（解約手続き済み）。${date(s.cancelAt)}まで使えます。`;
+  if (member && s.status === 'trialing') return `${plan}の無料お試し中です。${date(s.periodEnd)}に最初の請求があります。`;
+  if (member) return `${plan}を利用中です。次の更新は${date(s.periodEnd)}です。`;
+  if (['past_due','unpaid','incomplete'].includes(s.status)) return 'お支払いを確認できていません。「支払いと解約の管理」からカードを確認してください。';
+  if (s.status === 'paused') return '契約は一時停止中です。';
+  return '以前の契約は終了しています。';
+}
+
+async function load() {
+  let d;
+  try { d = await (await fetch('/api/billing/status', {cache:'no-store'})).json(); }
+  catch (e) { $('loading').textContent = '読み込めませんでした。通信環境をご確認ください。'; return; }
+  $('loading').hidden = true;
+
+  const has = k => (d.providers || []).includes(k);
+  const q = next ? `?next=${encodeURIComponent(next)}` : '';
+  for (const k of ['google','x']) { $('go-'+k).hidden = !has(k); $('go-'+k).href = `/api/auth/oauth/${k}${q}`; }
+  $('or').hidden = !(has('google') || has('x'));
+
+  const u = d.user;
+  $('login').hidden = !!u;
+  $('account').hidden = !u;
+  $('about').hidden = !!d.member;
+  $('status').hidden = $('plans').hidden = true;
+  if (!u) return;
+
+  $('who').textContent = u.email;
+  const linked = u.identities.map(i => (i.provider === 'x' ? 'X' : 'Google') + (i.label ? `（${i.label}）` : ''));
+  $('links').textContent = `使えるログイン方法：${['メール', ...linked].join('、')}`;
+  for (const k of ['google','x']) $('add-'+k).hidden = !has(k) || u.identities.some(i => i.provider === k);
+
+  const s = d.subscription;
+  const living = !!s && ['active','trialing','past_due','unpaid','paused'].includes(s.status);
+  $('status').hidden = !s;
+  if (s) $('statustext').textContent = describe(s, d.member);
+  $('open').hidden = $('openev').hidden = !d.member;
+  if (next && d.member) $('open').href = next;
+  $('plans').hidden = living || !d.billing;
+  $('trialnote').textContent = d.trial
+    ? `最初の${d.trialDays}日間は無料です。カードの登録が必要で、期間が終わると請求が始まります。`
+    : '無料お試しは利用済みのため、お申し込み後すぐに請求されます。';
+  if (!d.billing && !living) say('いまは申し込みを受け付けていません。');
+}
+
+$('mailform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = e.target.querySelector('button'); b.disabled = true;
+  const r = await post('/api/auth/request', {email: $('email').value, next: '/matsuwaru/member'});
+  b.disabled = false;
+  if (!r.ok) return say(r.error || '送れませんでした');
+  say('メールを送りました。30分以内に、届いたリンクを開いてください。');
+  if (r.devLink) { const a = document.createElement('a'); a.href = r.devLink; a.textContent = ' 試験用リンク'; $('msg').append(a); }
+});
+
+const planButtons = document.querySelectorAll('[data-plan]');
+planButtons.forEach(b => b.addEventListener('click', async () => {
+  planButtons.forEach(x => x.disabled = true);
+  const r = await post('/api/billing/checkout', {plan: b.dataset.plan});
+  if (r.ok) { location.href = r.url; return; }
+  planButtons.forEach(x => x.disabled = false);
+  say(r.error || '申し込めませんでした');
+}));
+
+$('portal').addEventListener('click', async () => {
+  const r = await post('/api/billing/portal');
+  if (r.ok) location.href = r.url; else say(r.error || '開けませんでした');
+});
+$('logout').addEventListener('click', async () => { await post('/api/auth/logout'); location.href = '/matsuwaru/member'; });
+$('delete').addEventListener('click', async () => {
+  if (!confirm('アカウントを削除します。契約中の場合はすぐに解約され、残りの期間も使えなくなります（返金はありません）。同じメールアドレスで保存した実戦の記録もすべて消えます。元に戻せません。削除しますか？')) return;
+  const r = await post('/api/account/delete');
+  if (r.ok) location.href = '/matsuwaru/member'; else say(r.error || '削除できませんでした');
+});
+
+// 戻るボタンで決済画面から帰ってきたとき、押せないままにならないように
+addEventListener('pageshow', e => { if (e.persisted) { planButtons.forEach(b => b.disabled = false); load(); } });
+
+(async () => {
+  const st = qs.get('login');
+  if (st && MESSAGES[st]) say(MESSAGES[st]);
+  if (qs.get('session_id')) {
+    await post('/api/billing/confirm');
+    say('お申し込みありがとうございます。');
+  }
+  if (st || qs.get('session_id')) history.replaceState(null, '', location.pathname + (next ? `?next=${encodeURIComponent(next)}` : ''));
+  await load();
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c71c6cecd8e04f668c0d4b7e50d706da"}'></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // 同一オリジンのGETは「まず通信、ダメならキャッシュ」。
 // これにより更新が即反映され、圏外・電波が弱い店内ではキャッシュで動く。
 // （キャッシュ優先にすると版数の上げ忘れで古い画面が出続けるため、この方式にしている）
-const CACHE = 'matsuwaru-toho-v8';
+const CACHE = 'matsuwaru-toho-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './data/index.json',
                 './data/lead.json', './news.html'];
@@ -18,8 +18,11 @@ self.addEventListener('fetch', e => {
   if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
-      const cp = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, cp));
+      // 失敗や「会員ページへの転送」は控えない。控えると、圏外でそれが出てしまう
+      if (r.ok && !r.redirected) {
+        const cp = r.clone();
+        caches.open(CACHE).then(c => c.put(e.request, cp));
+      }
       return r;
     }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );

@@ -2,9 +2,10 @@
  * メールのリンクを踏んだときの受け口。
  * トークンを1回だけ使わせ、セッションのCookieを付けてアプリへ戻す。
  */
+import { readCookie } from '../_auth.js';
 import {
-  cookieHeader, newId, randomToken, addDays, SESSION_DAYS, CONSENT_VERSION,
-} from '../_auth.js';
+  findOrCreateUser, linkIdentity, startSession, redirect, shortCookie, PENDING_COOKIE,
+} from '../_login.js';
 
 function back(origin, status, next) {
   // 戻り先はここでもう一度確かめる。リンクの中身は書き換えられうるので、
@@ -38,25 +39,24 @@ export async function onRequestGet({ request, env }) {
 
   // 初めてのアドレスならここで登録になる。
   // 保存と提供の同意は、登録する時点で得ている前提（画面側でまとめて示す）
-  let user = await db.prepare(`SELECT id FROM users WHERE email = ?`).bind(row.email).first();
-  if (!user) {
-    const id = newId('u_');
-    await db.prepare(
-      `INSERT INTO users (id, email, created_at, consent_at, consent_version) VALUES (?,?,?,?,?)`
-    ).bind(id, row.email, now, now, CONSENT_VERSION).run();
-    user = { id };
+  const userId = await findOrCreateUser(db, row.email);
+
+  // X でメールが取れなかった人は、ここで X のアカウントを結び付ける。
+  // 始めたのと同じブラウザ（Cookie がある）に限る。メールのリンクだけで結び付けると、
+  // 他人のアドレスを入力して送りつけ、押させて乗っ取る手が使えてしまう
+  const pending = readCookie(request, PENDING_COOKIE);
+  const cookies = [];
+  if (pending) {
+    const p = await db.prepare(
+      `SELECT provider, subject, label, expires_at FROM pending_identities WHERE token = ?`
+    ).bind(pending).first();
+    if (p && Date.parse(p.expires_at) > Date.now()) {
+      await linkIdentity(db, p.provider, p.subject, userId, p.label);
+    }
+    await db.prepare(`DELETE FROM pending_identities WHERE token = ?`).bind(pending).run();
+    cookies.push(shortCookie(PENDING_COOKIE, '', 0));
   }
+  cookies.push(await startSession(db, userId));
 
-  const session = randomToken(32);
-  await db.prepare(
-    `INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?,?,?,?)`
-  ).bind(session, user.id, now, addDays(SESSION_DAYS)).run();
-
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: back(origin, 'ok', next),
-      'set-cookie': cookieHeader(session, SESSION_DAYS * 24 * 3600),
-    },
-  });
+  return redirect(back(origin, 'ok', next), cookies);
 }
