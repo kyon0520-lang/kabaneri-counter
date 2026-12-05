@@ -45304,5 +45304,217 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/05/081343",
+  "articleDate": "2026-12-05",
+  "targetDate": "2026-12-04",
+  "postDate": "2026-12-03",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2128451770364092628",
+  "title": "12月4日のマルハン新宿東宝ビルまとめ✏️ようこそ東京へ、これぞ新宿東宝の実力！",
+  "results": [
+   {
+    "machine": "ネオアイムEX",
+    "plus": 33,
+    "total": 40,
+    "avg": 1438
+   },
+   {
+    "machine": "マイジャグⅥ",
+    "plus": 34,
+    "total": 34,
+    "avg": 3112
+   },
+   {
+    "machine": "マイジャグV",
+    "plus": 17,
+    "total": 17,
+    "avg": 2694
+   },
+   {
+    "machine": "かぐや様",
+    "plus": 7,
+    "total": 9,
+    "avg": 7622
+   },
+   {
+    "machine": "スタハナ",
+    "plus": 3,
+    "total": 3,
+    "avg": 3033
+   },
+   {
+    "machine": "このすば",
+    "plus": 2,
+    "total": 2,
+    "avg": 3850
+   },
+   {
+    "machine": "Sカバネリ",
+    "plus": 2,
+    "total": 2,
+    "avg": 2200
+   }
+  ],
+  "assoc": [
+   {
+    "machine": "ネオアイムEX",
+    "matched": true,
+    "keyword": "歌舞伎町（ポスターネオン）",
+    "chain": [
+     "歌舞伎町（ポスターネオン）",
+     "ネオン街",
+     "ネオ"
+    ],
+    "raw": "歌舞伎町（ポスターネオン）→ネオン街→ネオ",
+    "result": {
+     "plus": 33,
+     "total": 40,
+     "avg": 1438
+    }
+   },
+   {
+    "machine": "マイジャグⅥ",
+    "matched": true,
+    "keyword": "ごはん",
+    "chain": [
+     "ごはん",
+     "米",
+     "マイ"
+    ],
+    "raw": "ごはん→米→マイ",
+    "result": {
+     "plus": 34,
+     "total": 34,
+     "avg": 3112
+    }
+   },
+   {
+    "machine": "マイジャグⅥ",
+    "matched": true,
+    "keyword": "2日3日4日",
+    "chain": [
+     "2日3日4日",
+     "34台"
+    ],
+    "raw": "2日3日4日→34台",
+    "result": {
+     "plus": 34,
+     "total": 34,
+     "avg": 3112
+    }
+   },
+   {
+    "machine": "マイジャグV",
+    "matched": true,
+    "keyword": "500円",
+    "chain": [
+     "500円",
+     "５"
+    ],
+    "raw": "500円→５",
+    "result": {
+     "plus": 17,
+     "total": 17,
+     "avg": 2694
+    }
+   },
+   {
+    "machine": "マイジャグV",
+    "matched": true,
+    "keyword": "ごはん",
+    "chain": [
+     "ごはん",
+     "米",
+     "マイ"
+    ],
+    "raw": "ごはん→米→マイ",
+    "result": {
+     "plus": 17,
+     "total": 17,
+     "avg": 2694
+    }
+   },
+   {
+    "machine": "かぐや様",
+    "matched": true,
+    "keyword": "銀だこ",
+    "chain": [
+     "銀だこ",
+     "銀",
+     "白銀"
+    ],
+    "raw": "銀だこ→銀→白銀",
+    "result": {
+     "plus": 7,
+     "total": 9,
+     "avg": 7622
+    }
+   },
+   {
+    "machine": "スタハナ",
+    "matched": true,
+    "keyword": "リック・ディアス",
+    "chain": [
+     "リック・ディアス",
+     "リック",
+     "星のカービィ"
+    ],
+    "raw": "リック・ディアス→リック→星のカービィ",
+    "result": {
+     "plus": 3,
+     "total": 3,
+     "avg": 3033
+    }
+   },
+   {
+    "machine": "このすば",
+    "matched": true,
+    "keyword": "ようこそ東京へ",
+    "chain": [
+     "ようこそ東京へ",
+     "祝福を"
+    ],
+    "raw": "ようこそ東京へ→祝福を",
+    "result": {
+     "plus": 2,
+     "total": 2,
+     "avg": 3850
+    }
+   },
+   {
+    "machine": "このすば",
+    "matched": true,
+    "keyword": "めぐみん生誕",
+    "chain": [
+     "めぐみん生誕"
+    ],
+    "raw": "・めぐみん生誕",
+    "result": {
+     "plus": 2,
+     "total": 2,
+     "avg": 3850
+    }
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": true,
+    "keyword": "NIPPON",
+    "chain": [
+     "NIPPON",
+     "日ノ本",
+     "カバネリ"
+    ],
+    "raw": "NIPPON→日ノ本→カバネリ",
+    "result": {
+     "plus": 2,
+     "total": 2,
+     "avg": 2200
+    }
+   }
+  ],
+  "unassigned": []
  }
 ]
