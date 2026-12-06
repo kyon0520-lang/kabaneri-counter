@@ -45680,5 +45680,133 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/07/071653",
+  "articleDate": "2026-12-07",
+  "targetDate": "2026-12-06",
+  "postDate": "2026-12-05",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2129176528860901381",
+  "title": "12月6日のマルハン新宿東宝ビルまとめ✏️鉄板の末尾⑥とジャグ・ハナのアナザー末尾！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "アナザー末尾②",
+    "matched": false,
+    "keyword": "ゆで卵2個",
+    "chain": [
+     "ゆで卵2個"
+    ],
+    "raw": "・ゆで卵2個",
+    "result": null
+   },
+   {
+    "machine": "キンハナ",
+    "matched": false,
+    "keyword": "「・・・悔しい」",
+    "chain": [
+     "「・・・悔しい」",
+     "2回繰り返す"
+    ],
+    "raw": "「・・・悔しい」→2回繰り返す",
+    "result": null
+   },
+   {
+    "machine": "ジャグラーガールズ",
+    "matched": false,
+    "keyword": "野菜",
+    "chain": [
+     "野菜",
+     "サイ",
+     "つのっち"
+    ],
+    "raw": "野菜→サイ→つのっち",
+    "result": null
+   },
+   {
+    "machine": "からくり2",
+    "matched": false,
+    "keyword": "レイトショー",
+    "chain": [
+     "レイトショー",
+     "劇場",
+     "激情"
+    ],
+    "raw": "レイトショー→劇場→激情",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "悔しい",
+    "chain": [
+     "悔しい",
+     "ザブングル加藤",
+     "カッチカチ"
+    ],
+    "raw": "悔しい→ザブングル加藤→カッチカチ",
+    "result": null
+   },
+   {
+    "machine": "アバサー",
+    "matched": false,
+    "keyword": "炭水化物",
+    "chain": [
+     "炭水化物",
+     "淡水",
+     "淡水フグ"
+    ],
+    "raw": "炭水化物→淡水→淡水フグ",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "エッグ",
+    "chain": [
+     "エッグ",
+     "玉子",
+     "玉5"
+    ],
+    "raw": "エッグ→玉子→玉5",
+    "result": null
+   },
+   {
+    "machine": "バイオRE:3",
+    "matched": false,
+    "keyword": "増えたり",
+    "chain": [
+     "増えたり",
+     "増殖"
+    ],
+    "raw": "増えたり→増殖",
+    "result": null
+   },
+   {
+    "machine": "戦国恋姫",
+    "matched": false,
+    "keyword": "姉の日",
+    "chain": [
+     "姉の日"
+    ],
+    "raw": "・姉の日",
+    "result": null
+   },
+   {
+    "machine": "リゼロ2nd",
+    "matched": false,
+    "keyword": "プラ",
+    "chain": [
+     "プラ",
+     "リサイクル",
+     "RE"
+    ],
+    "raw": "プラ→リサイクル→RE",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
