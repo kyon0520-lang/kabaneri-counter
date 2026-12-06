@@ -45516,5 +45516,169 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/06/084517",
+  "articleDate": "2026-12-06",
+  "targetDate": "2026-12-05",
+  "postDate": "2026-12-04",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2128814137199522243",
+  "title": "12月5日のマルハン新宿東宝ビルまとめ✏️「ネオアイムEX」が2日連続全系に！",
+  "results": [
+   {
+    "machine": "ネオアイムEX",
+    "plus": 34,
+    "total": 40,
+    "avg": 1585
+   },
+   {
+    "machine": "ゴージャグ3",
+    "plus": 19,
+    "total": 22,
+    "avg": 2218
+   },
+   {
+    "machine": "ドラハナ",
+    "plus": 11,
+    "total": 11,
+    "avg": 3373
+   },
+   {
+    "machine": "モンハンライズ",
+    "plus": 7,
+    "total": 10,
+    "avg": 5090
+   },
+   {
+    "machine": "攻殻機動隊",
+    "plus": 3,
+    "total": 5,
+    "avg": 3860
+   },
+   {
+    "machine": "ToLOVEる",
+    "plus": 2,
+    "total": 4,
+    "avg": 850
+   }
+  ],
+  "assoc": [
+   {
+    "machine": "ネオアイムEX",
+    "matched": true,
+    "keyword": "今日から公開",
+    "chain": [
+     "今日から公開",
+     "新公開",
+     "新",
+     "ネオ",
+     "ネオアイム"
+    ],
+    "raw": "今日から公開→新公開→新→ネオ→ネオアイム",
+    "result": {
+     "plus": 34,
+     "total": 40,
+     "avg": 1585
+    }
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": true,
+    "keyword": "トコトコ、ドタドタ",
+    "chain": [
+     "トコトコ、ドタドタ",
+     "同じ言葉繰り返し",
+     "ゴーゴー",
+     "ゴージャグ"
+    ],
+    "raw": "トコトコ、ドタドタ→同じ言葉繰り返し→ゴーゴー→ゴージャグ",
+    "result": {
+     "plus": 19,
+     "total": 22,
+     "avg": 2218
+    }
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": true,
+    "keyword": "トコトコドタドタ",
+    "chain": [
+     "トコトコドタドタ",
+     "繰り返し",
+     "ハナハナ",
+     "ドラハナ"
+    ],
+    "raw": "トコトコドタドタ→繰り返し→ハナハナ→ドラハナ",
+    "result": {
+     "plus": 11,
+     "total": 11,
+     "avg": 3373
+    }
+   },
+   {
+    "machine": "モンハンライズ",
+    "matched": true,
+    "keyword": "ラッキー",
+    "chain": [
+     "ラッキー",
+     "ポケットモンスター",
+     "モンハン"
+    ],
+    "raw": "ラッキー→ポケットモンスター→モンハン",
+    "result": {
+     "plus": 7,
+     "total": 10,
+     "avg": 5090
+    }
+   },
+   {
+    "machine": "攻殻機動隊",
+    "matched": true,
+    "keyword": "アレ",
+    "chain": [
+     "アレ",
+     "VIVANT",
+     "公安警察",
+     "攻殻機動隊"
+    ],
+    "raw": "アレ→VIVANT→公安警察→攻殻機動隊",
+    "result": {
+     "plus": 3,
+     "total": 5,
+     "avg": 3860
+    }
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": true,
+    "keyword": "爪楊枝がTの形",
+    "chain": [
+     "爪楊枝がTの形",
+     "Tから始まる機種",
+     "ToLOVEる"
+    ],
+    "raw": "爪楊枝がTの形→Tから始まる機種→ToLOVEる",
+    "result": {
+     "plus": 2,
+     "total": 4,
+     "avg": 850
+    }
+   },
+   {
+    "machine": "ギアスC.C.",
+    "matched": false,
+    "keyword": "12/5 キャラ誕",
+    "chain": [
+     "12/5 キャラ誕",
+     "ルルーシュ",
+     "コードギアス"
+    ],
+    "raw": "12/5 キャラ誕→ルルーシュ→コードギアス",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
