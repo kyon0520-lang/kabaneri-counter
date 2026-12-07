@@ -39,6 +39,9 @@ npx wrangler d1 execute minnanoslot --remote --file=src/schema-billing.sql
    `invoice.paid`、`invoice.payment_failed`
 4. メールの設定で、領収書と「お試し終了前のお知らせ」を送るようにする
 
+> **最初の公開はメールでのログインだけ**（2026-12-08 に決定）。下の 3 と 4 は、後で足すときの手順。
+> 足すときは、`privacy.html` の「受け取る情報」と「利用する事業者」にも Google / X を書き足す。
+
 ### 3. Google ログイン
 
 Google Cloud Console で OAuth クライアント（ウェブアプリケーション）を作る。承認済みのリダイレクト URI：
@@ -75,7 +78,7 @@ npx wrangler pages secret put STRIPE_SECRET_KEY --project-name=kabaneri-counter 
 - 「支払いと解約の管理」で解約すると、期限が表示される
 - Stripe の画面で契約をすぐに終了すると、閲覧できなくなる
 - テストカード `4000 0000 0000 0341` は登録できて請求が失敗する。お試し終了後に閲覧が止まる
-- 3つのログイン方法。iPhone のホーム画面に置いたアプリからのログイン（実機でしか確かめられない）
+- メールでのログイン。iPhone のホーム画面に置いたアプリからのログイン（実機でしか確かめられない）
 
 ## B. 本番公開
 
