@@ -1,10 +1,11 @@
 // オフラインでも起動できるようにするサービスワーカー
 // index.html を更新したら CACHE の数字を上げること（古いキャッシュが残るのを防ぐ）
-const CACHE = 'lycoris-counter-v3';
+const CACHE = 'lycoris-counter-v4';
 
 const ASSETS = [
   './',
   './index.html',
+  './old/',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

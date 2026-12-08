@@ -44,7 +44,8 @@ COMMENTS = [('/* ', ' */'), ('<!-- ', ' -->')]
 BASE = os.path.dirname(os.path.abspath(__file__))       # src/
 PUB = os.path.dirname(BASE)                             # 公開ディレクトリ
 SRC = os.path.join(BASE, 'index.html')
-DEST = os.path.join(PUB, 'kabaneri-unato', 'index.html')
+# 旧ウェブ版の画面（記録の引き継ぎ用）。kabaneri-unato/index.html はアプリの紹介ページ
+DEST = os.path.join(PUB, 'kabaneri-unato', 'old', 'index.html')
 MAN_SRC = os.path.join(BASE, 'manual.html')
 MAN_DEST = os.path.join(PUB, 'kabaneri-unato', 'manual.html')
 NEWS_SRC = os.path.join(BASE, 'news.html')
@@ -70,9 +71,7 @@ DESC = ('スマスロ カバネリ 海門決戦の発光率・規定pt・当選�
 
 APP_BANNER = '<meta name="apple-itunes-app" content="app-id=6834330259">'
 
-HEAD_ADD = f'''{APP_BANNER}
-<meta name="description" content="{DESC}">
-<link rel="manifest" href="./manifest.webmanifest">
+HEAD_ADD = f'''<link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta property="og:type" content="website">
@@ -167,8 +166,8 @@ def build_app():
 
     assert TITLE in src, 'title タグが見つかりません'
     out = src.replace(TITLE, HEAD_ADD + TITLE, 1)
-    # カウンターを止めた版は、中身がほとんど無いページなので、広告のコードは外す（取扱説明書・お知らせは残す）
-    out = site_head(out, TITLE, SITE, ads=not STOP_ENABLED)
+    # 引き継ぎ用の画面なので、検索には出さない
+    out = out.replace(TITLE, TITLE + '\n<meta name="robots" content="noindex">', 1)
 
     # 実ファイルのアイコンを使うので、その場描きのアイコン登録だけを差し替える
     # （範囲を広く取ると、あいだに書いた処理まで消えるので終端を明示する）
@@ -179,8 +178,12 @@ def build_app():
     if 'cloudflareinsights' not in out:
         out = out.replace('</body>', BEACON + '</body>', 1)
 
-    # 検索結果に出る題名。何を数えるアプリかが分かるようにする
-    out = out.replace(TITLE, '<title>カバネリ海門カウンター｜発光率・規定ptを数えるiPhoneアプリ</title>', 1)
+    # このページは1つ下の階層にあるので、同じ場所のファイルは ../ で読む
+    for f in ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'manual.html', 'news.html', 'app-store-badge-ja.svg']:
+        out = out.replace(f'"./{f}"', f'"../{f}"')
+    out = out.replace("register('./sw.js')", "register('../sw.js')")
+    out = out.replace(TITLE, '<title>カバネリ海門カウンター（ウェブ版）</title>', 1)
+    os.makedirs(os.path.dirname(DEST), exist_ok=True)
 
     open(DEST, 'w', encoding='utf-8').write(out)
     print(f'書き出し: {DEST}')
