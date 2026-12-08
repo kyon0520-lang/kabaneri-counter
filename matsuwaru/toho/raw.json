@@ -45808,5 +45808,179 @@
    }
   ],
   "unassigned": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/08/083013",
+  "articleDate": "2026-12-08",
+  "targetDate": "2026-12-07",
+  "postDate": "2026-12-06",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2129538865526677656",
+  "title": "12月7日のマルハン新宿東宝ビルまとめ✏️新台初日の番長番付に加え、ファンキー2を筆頭に全系複数の構成！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ファンキー2",
+    "matched": false,
+    "keyword": "これ一本",
+    "chain": [
+     "これ一本",
+     "1",
+     "ワン🐶"
+    ],
+    "raw": "これ一本→1→ワン🐶",
+    "result": null
+   },
+   {
+    "machine": "番長番付",
+    "matched": false,
+    "keyword": "割り箸の袋にササクレ注意書き",
+    "chain": [
+     "割り箸の袋にササクレ注意書き",
+     "笹",
+     "パンダ"
+    ],
+    "raw": "割り箸の袋にササクレ注意書き→笹→パンダ",
+    "result": null
+   },
+   {
+    "machine": "番長番付",
+    "matched": false,
+    "keyword": "チョレギ25ml",
+    "chain": [
+     "チョレギ25ml",
+     "25台導入"
+    ],
+    "raw": "チョレギ25ml→25台導入",
+    "result": null
+   },
+   {
+    "machine": "番長4",
+    "matched": false,
+    "keyword": "ササクレ",
+    "chain": [
+     "ササクレ",
+     "パンダ"
+    ],
+    "raw": "ササクレ→パンダ",
+    "result": null
+   },
+   {
+    "machine": "番長4",
+    "matched": false,
+    "keyword": "マイクポップコーン",
+    "chain": [
+     "マイクポップコーン",
+     "マイク🎤",
+     "操BB"
+    ],
+    "raw": "マイクポップコーン→マイク🎤→操BB",
+    "result": null
+   },
+   {
+    "machine": "からくり",
+    "matched": false,
+    "keyword": "レイトショー",
+    "chain": [
+     "レイトショー",
+     "シアター",
+     "激情",
+     "からくり"
+    ],
+    "raw": "レイトショー→シアター→激情→からくり",
+    "result": null
+   },
+   {
+    "machine": "からくり",
+    "matched": false,
+    "keyword": "復活導入",
+    "chain": [
+     "復活導入"
+    ],
+    "raw": "・復活導入",
+    "result": null
+   },
+   {
+    "machine": "SBJ",
+    "matched": false,
+    "keyword": "つぶあん",
+    "chain": [
+     "つぶあん",
+     "あんこ",
+     "暗刻",
+     "3台機種"
+    ],
+    "raw": "つぶあん→あんこ→暗刻→3台機種",
+    "result": null
+   },
+   {
+    "machine": "SBJ",
+    "matched": false,
+    "keyword": "減台機種",
+    "chain": [
+     "減台機種"
+    ],
+    "raw": "・減台機種",
+    "result": null
+   },
+   {
+    "machine": "Vivy",
+    "matched": false,
+    "keyword": "レイトショー",
+    "chain": [
+     "レイトショー",
+     "VIVANT",
+     "フローライトを巡る物語",
+     "アニメサブタイトル〜フローライトアイズソング"
+    ],
+    "raw": "レイトショー→VIVANT→フローライトを巡る物語→アニメサブタイトル〜フローライトアイズソング",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "7にまつわる機種",
+    "chain": [
+     "7にまつわる機種"
+    ],
+    "raw": "・7にまつわる機種",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "大罪",
+    "chain": [
+     "大罪",
+     "7つの大罪"
+    ],
+    "raw": "大罪→7つの大罪",
+    "result": null
+   },
+   {
+    "machine": "七つま",
+    "matched": false,
+    "keyword": "7にまつわる機種",
+    "chain": [
+     "7にまつわる機種"
+    ],
+    "raw": "・7にまつわる機種",
+    "result": null
+   },
+   {
+    "machine": "青ブタ",
+    "matched": false,
+    "keyword": "ササクレ",
+    "chain": [
+     "ササクレ",
+     "パンダ",
+     "梓川かえで"
+    ],
+    "raw": "ササクレ→パンダ→梓川かえで",
+    "result": null
+   }
+  ],
+  "unassigned": []
  }
 ]
