@@ -1,48 +1,6 @@
 {
  "lineup": "2026-12-08",
- "pending": [
-  {
-   "name": "バイオRE:3",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-06",
-    "2026-07-16",
-    "2026-05-21"
-   ],
-   "candidates": [
-    {
-     "kind": "same",
-     "target": "バイオRE:2",
-     "label": "バイオRE:2",
-     "official": "SバイオハザードRE:2 XB",
-     "units": 1
-    }
-   ]
-  },
-  {
-   "name": "見せる子",
-   "why": "unmatched",
-   "dates": [
-    "2026-10-17"
-   ],
-   "candidates": [
-    {
-     "kind": "same",
-     "target": "見える子ちゃん",
-     "label": "見える子ちゃん",
-     "official": "L見える子ちゃんSC",
-     "units": 1
-    },
-    {
-     "kind": "same",
-     "target": "うみねこ",
-     "label": "うみねこ",
-     "official": "Lうみねこのなく頃に2A1",
-     "units": 1
-    }
-   ]
-  }
- ],
+ "pending": [],
  "machines": [
   "DMC5",
   "GGO",

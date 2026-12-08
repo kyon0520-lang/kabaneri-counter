@@ -4,26 +4,10 @@
    "latestArticle": "2026-12-08",
    "latestDay": "2026-12-07",
    "machines": 9,
-   "data": "86d012d328a7",
+   "data": "6658f10f7d3a",
    "problems": [],
    "sync": [],
-   "pending": [
-    {
-     "name": "バイオRE:3",
-     "date": "2026-12-06",
-     "candidates": [
-      "バイオRE:2"
-     ]
-    },
-    {
-     "name": "見せる子",
-     "date": "2026-10-17",
-     "candidates": [
-      "見える子ちゃん",
-      "うみねこ"
-     ]
-    }
-   ]
+   "pending": []
   }
  }
 }
