@@ -2,18 +2,20 @@
  "lineup": "2026-12-08",
  "pending": [
   {
-   "name": "新鬼武者2",
+   "name": "バイオRE:3",
    "why": "unmatched",
    "dates": [
-    "2026-12-06"
+    "2026-12-06",
+    "2026-07-16",
+    "2026-05-21"
    ],
    "candidates": [
     {
      "kind": "same",
-     "target": "新鬼武者3",
-     "label": "新鬼武者3",
-     "official": "L新鬼武者3SA",
-     "units": 2
+     "target": "バイオRE:2",
+     "label": "バイオRE:2",
+     "official": "SバイオハザードRE:2 XB",
+     "units": 1
     }
    ]
   },
