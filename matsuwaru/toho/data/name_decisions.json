@@ -1,4 +1,10 @@
 {
  "_説明": "管理画面（/admin/matsuwaru）で決めた、機種名の扱い。手で直してもよい。action は same（target の記録と同じ機種）／slot（target の設置機種のこと）／ignore（対応しなくてよい）／notmachine（機種ではない）",
- "decisions": []
+ "decisions": [
+  {
+   "name": "新鬼武者2",
+   "action": "ignore",
+   "at": "2026-12-08"
+  }
+ ]
 }
