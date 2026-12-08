@@ -48440,5 +48440,108 @@
    "七つま",
    "青ブタ"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/09/072928",
+  "articleDate": "2026-12-09",
+  "targetDate": "2026-12-08",
+  "postDate": "2026-12-07",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2129901246324838781",
+  "title": "12月8日のマルハン新宿東宝ビルまとめ✏️「マイジャグラV」を中心にバラエティ含め7機種が全系に！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "マイジャグV",
+    "matched": false,
+    "keyword": "バチバチくん",
+    "chain": [
+     "バチバチくん",
+     "胸のマーク"
+    ],
+    "raw": "バチバチくん→胸のマーク",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ゆでたまご",
+    "chain": [
+     "ゆでたまご",
+     "板東英二",
+     "中日ドラゴンズ"
+    ],
+    "raw": "ゆでたまご→板東英二→中日ドラゴンズ",
+    "result": null
+   },
+   {
+    "machine": "ゴッドイーター",
+    "matched": false,
+    "keyword": "絶食",
+    "chain": [
+     "絶食",
+     "喰らう",
+     "ゴッドイーター"
+    ],
+    "raw": "絶食→喰らう→ゴッドイーター",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "鶏もも肉",
+    "chain": [
+     "鶏もも肉",
+     "モモ"
+    ],
+    "raw": "鶏もも肉→モモ",
+    "result": null
+   },
+   {
+    "machine": "ジャグラーガールズ",
+    "matched": false,
+    "keyword": "コンビニ",
+    "chain": [
+     "コンビニ",
+     "コンビ"
+    ],
+    "raw": "コンビニ→コンビ",
+    "result": null
+   },
+   {
+    "machine": "化物語",
+    "matched": false,
+    "keyword": "時間",
+    "chain": [
+     "時間",
+     "倖時間"
+    ],
+    "raw": "時間→倖時間",
+    "result": null
+   },
+   {
+    "machine": "邪神ちゃん",
+    "matched": false,
+    "keyword": "のどぐろ",
+    "chain": [
+     "のどぐろ",
+     "魚",
+     "お魚と戯れますの！"
+    ],
+    "raw": "のどぐろ→魚→お魚と戯れますの！",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "マイジャグV",
+   "ドラハナ",
+   "ゴッドイーター",
+   "ToLOVEる",
+   "ジャグラーガールズ",
+   "化物語",
+   "邪神ちゃん"
+  ]
  }
 ]
