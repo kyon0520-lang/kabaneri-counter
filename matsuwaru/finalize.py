@@ -5,6 +5,8 @@ import sys, os, json as _json
 import os as _os
 _ROOT = _os.path.dirname(_os.path.abspath(__file__))
 STORE = sys.argv[1] if len(sys.argv) > 1 else 'toho'
+sys.path.insert(0, _ROOT)
+from names import load_decisions
 _cfg = [s for s in _json.load(open(_ROOT + '/stores.json', encoding='utf-8'))['stores'] if s['id'] == STORE]
 if not _cfg: raise SystemExit('stores.json に店舗 "%s" がありません' % STORE)
 CONF = _cfg[0]
@@ -23,6 +25,9 @@ def d2(s):
     y,m,dd=map(int,s.split('-')); return date(y,m,dd)
 
 NON=re.compile(r'末尾|設置機種|減台|増台|バラエティ|にまつわる|記念|誕生日|周年|年目|日目|全系\d|画像の|回想|担当責任者|背景|山佐の日')
+# 管理画面で決めた結果。same＝この記録と同じ機種、notmachine＝機種ではない
+DECIDED = load_decisions(B)
+NOT_MACHINE = {x['name'] for x in DECIDED if x['action'] == 'notmachine'}
 DUP={'カバネリ海門決戦、Sカバネリ':['カバネリ海門','Sカバネリ'],
      'アイム・東リベ':['アイム','東リベ'],
      'キンハナ、ドラハナ、スタハナ、ニューキンハナ':['キンハナ','ドラハナ','スタハナ','ニューキンハナ'],
@@ -89,6 +94,8 @@ for g in AUTO:
         canon[m]=g[0]
 for m,c in dec.get('merge',{}).items():      # ユーザー決定を最優先で上書き
     canon[m]=c
+for x in DECIDED:
+    if x['action'] == 'same': canon[x['name']] = x['target']
 for m in cnt:
     if m in DUP or NON.search(m): continue
     canon.setdefault(m, clean(m) if clean(m) in cnt else m)
@@ -108,7 +115,7 @@ for r in recs:
             x=dict(r); x['machine']=canon.get(t,t); x['category']='機種'; x['note']='並記見出しを分割'; out.append(x)
         continue
     x=dict(r)
-    if NON.search(m):
+    if NON.search(m) or m in NOT_MACHINE or canon.get(m, m) in NOT_MACHINE:
         # 機種以外の見出しにも名寄せを適用する（全角/半角の揺れなど）
         x['category']='末尾・設置・記念日など'; x['machine']=canon.get(m, clean(m) if clean(m) in cnt else m)
     else:
@@ -137,13 +144,43 @@ for a in raw:
         m = r['machine']
         if _sum.search(m) or _col.search(m): continue
         c = canon.get(m) or canon.get(clean(m)) or clean(m)
-        if not c or NON.search(c) or c in DUP or (t, c) in _have or (t, c) in _resultExclude: continue
+        if not c or NON.search(c) or c in DUP or c in NOT_MACHINE or (t, c) in _have or (t, c) in _resultExclude: continue
         _have.add((t, c)); _resultOnly += 1
         out.append({'targetDate': t, 'postDate': a['postDate'], 'machine': c,
                      'category': '機種', 'keyword': c, 'chain': [c],
                      'result': {k: v for k, v in r.items() if k != 'machine'},
                      'articleUrl': a['articleUrl'], 'tweetUrl': a['tweetUrl']})
 if _resultOnly: print('結果欄のみ（連想なし）で拾った機種: %d件' % _resultOnly)
+
+# 記事の「全系の一覧」にだけある機種。示唆の解説が無い・書き方が崩れた日でも落とさない。
+# 知っている機種名だけを足し、知らない名前は確認待ちに回す（勝手に機種を作らない）
+_known = {r['machine'] for r in out if r['category'] == '機種'} | set(canon.values())
+_listedAdd, _unknown = [], {}
+LIST_FROM = '2026-09-01'    # これより前の日は、過去の集計を変えないために一覧を使わない
+for a in raw:
+    t = a.get('targetDate')
+    if not t or t < LIST_FROM: continue
+    ok, ng = [], []
+    for m in a.get('listed', ()):
+        if _sum.search(m) or _col.search(m) or m in DUP: continue
+        c = canon.get(m) or canon.get(clean(m)) or clean(m)
+        if not c or NON.search(c) or NON.search(m) or c in NOT_MACHINE or m in NOT_MACHINE: continue
+        if re.search(r'シリーズ|機種|(.)\1{3}', m): continue     # まとめた呼び方・意味のない連打
+        (ok if c in _known else ng).append((m, c))
+    for m, c in ok:
+        if (t, c) in _have or (t, c) in _resultExclude: continue
+        _have.add((t, c)); _listedAdd.append([t, c])
+        out.append({'targetDate': t, 'postDate': a['postDate'], 'machine': c,
+                    'category': '機種', 'keyword': c, 'chain': [c], 'result': None,
+                    'articleUrl': a['articleUrl'], 'tweetUrl': a['tweetUrl']})
+    # 知っている機種と並んでいる、文章らしくない短い言葉だけを「知らない機種名かもしれない」とする
+    if ok:
+        for m, c in ng:
+            if len(m) <= 20 and not re.search(r'[！!wｗ。…」]$|^[「【]', m):
+                _unknown.setdefault(c, []).append(t)
+json.dump({'add': _listedAdd, 'unknown': _unknown}, open(B + '/data/listed.json', 'w'),
+          ensure_ascii=False, indent=1)
+if _listedAdd: print('全系の一覧だけで拾った機種: %d件' % len(_listedAdd))
 
 # 確定した名寄せ表を書き出す。events.py など他の集計が同じ基準を使えるようにするため
 json.dump(canon, open(B + '/data/canon.json', 'w'), ensure_ascii=False, indent=1)

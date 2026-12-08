@@ -12,15 +12,29 @@ on:
     # 上の3回で十分なので、ここでは行わない（下の「新着を取り込む」で分岐させている）。
     - cron: '0 10 * * *'     # 毎日 19:00 JST
   workflow_dispatch:          # 手動実行も可
+  push:                       # 管理画面（/admin/matsuwaru）で機種名を決めたら、すぐ作り直す
+    branches: [main]
+    paths:
+      - 'matsuwaru/*/data/name_decisions.json'
 
 permissions:
   contents: write
+  issues: write               # 問題と確認待ちを知らせる
+
+concurrency:                  # 同時に走ると push がぶつかる
+  group: matsuwaru-update
+  cancel-in-progress: false
+
+env:
+  MATSUWARU_REPORT: ${{ github.workspace }}/../matsuwaru-report.json
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # 待たされた実行でも、動き始めた時点の最新を使う
 
       - uses: actions/setup-python@v5
         with:
@@ -31,12 +45,17 @@ jobs:
         continue-on-error: true   # 入らなくても既存の読みで動く。ここで日次更新を止めない
         run: pip install -r matsuwaru/requirements.txt
 
+      - name: 読み取りの試験
+        id: test
+        continue-on-error: true   # 試験が落ちても取り込みは進め、最後に失敗として知らせる
+        run: python3 matsuwaru/tests/test_parser.py
+
       # 新着記事の取得〜名寄せまで。異常時は失敗通知が飛ぶ
       # stores.json に定義された全店舗をまわす。1店舗が失敗しても他店舗の取り込み・
       # 後段のコミットは止めない（1店舗のブログ更新停止が他店舗を巻き込まないように）
       # 19:00 JST（「明日は何の日」専用の実行）はブログの新着チェックが目的ではないので飛ばす
       - name: 新着を取り込む
-        if: github.event.schedule != '0 10 * * *'
+        if: github.event.schedule != '0 10 * * *' && github.event_name != 'push'
         working-directory: matsuwaru
         run: |
           ids=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('stores.json'))['stores'] if not s.get('paused')))")
@@ -48,6 +67,15 @@ jobs:
           done
           if [ "$fail" = "1" ]; then exit 1; fi
 
+      - name: 決めた内容で作り直す
+        if: github.event_name == 'push'
+        working-directory: matsuwaru
+        run: |
+          ids=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('stores.json'))['stores'] if not s.get('paused')))")
+          for id in $ids; do
+            for s in build.py finalize.py events.py; do python3 $s "$id"; done
+          done
+
       # ページの再生成（「明日は何の日」の更新もここに含まれる）。
       # 前段が一部店舗の失敗で失敗していても、正常な店舗の分は取りこぼさず反映する
       - name: ページを再生成する
@@ -55,14 +83,11 @@ jobs:
         working-directory: matsuwaru
         run: python3 src/build-pages.py
 
-      # 手動実行のときだけ認証情報を確認する（本番には触らない読み取り専用コマンド）
-      - name: Cloudflare 接続確認
-        if: github.event_name == 'workflow_dispatch'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project list
+      - name: 取り込み結果を点検する
+        if: ${{ !cancelled() }}
+        env:
+          JOB_FAILED: ${{ job.status == 'failure' }}
+        run: python3 matsuwaru/health.py
 
       # 前段（新着を取り込む）が一部店舗の失敗で exit 1 していても、
       # 他店舗分の正常な更新は取りこぼさずコミットする
@@ -70,23 +95,44 @@ jobs:
         id: commit
         if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet -- matsuwaru; then
+          git add matsuwaru status
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "新着なし。コミットもデプロイもしない"
+            echo "新着なし。コミットしない"
           else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git config user.name  "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add matsuwaru
             git commit -m "まつわるデータ更新 $(date -u +%Y-%m-%d)"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            for i in 1 2 3; do
+              git push && break
+              git pull --rebase
+              if [ "$i" = "3" ]; then exit 1; fi
+            done
           fi
 
-      # 本番反映。リポジトリ直下から実行する（別ディレクトリからだと本番が壊れる）
+      # 今回コミットしたか、本番が手元と違えば出す（前の回のデプロイ失敗も、ここで出し直される）。
+      # Cloudflare の一時的な障害に備えて、間をあけて4回まで試す（deploy.sh）
       - name: Cloudflare Pages へデプロイ
-        if: steps.commit.outputs.changed == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=kabaneri-counter --branch=main
+        id: deploy
+        if: ${{ !cancelled() }}
+        env:
+          CHANGED: ${{ steps.commit.outputs.changed }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash matsuwaru/deploy.sh
+
+      - name: 問題と確認待ちを知らせる
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_FAILED: ${{ job.status == 'failure' || steps.test.outcome == 'failure' }}
+          DEPLOY_FAILED: ${{ steps.deploy.outcome == 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 matsuwaru/health.py --notify
+
+      - name: 試験の失敗を知らせる
+        if: ${{ steps.test.outcome == 'failure' }}
+        run: |
+          echo "::error::読み取りの試験が失敗しています"
+          exit 1

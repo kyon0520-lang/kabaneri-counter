@@ -1,0 +1,36 @@
+{
+ "stores": {
+  "toho": {
+   "latestArticle": "2026-12-08",
+   "latestDay": "2026-12-07",
+   "machines": 9,
+   "data": "018216647cea",
+   "problems": [],
+   "sync": [],
+   "pending": [
+    {
+     "name": "バイオRE:3",
+     "date": "2026-12-06",
+     "candidates": [
+      "バイオRE:2"
+     ]
+    },
+    {
+     "name": "新鬼武者2",
+     "date": "2026-12-06",
+     "candidates": [
+      "新鬼武者3"
+     ]
+    },
+    {
+     "name": "見せる子",
+     "date": "2026-10-17",
+     "candidates": [
+      "見える子ちゃん",
+      "うみねこ"
+     ]
+    }
+   ]
+  }
+ }
+}

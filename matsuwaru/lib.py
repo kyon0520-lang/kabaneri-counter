@@ -1,24 +1,49 @@
 # -*- coding: utf-8 -*-
 """記事HTMLの解析（parse.py / sync.py から共用）"""
 import re, html, os, unicodedata, json
+from datetime import date, timedelta
 
 # ブログ側の日付の書き間違いを直す（記事ID → 正しい対象日）。date_overrides.json に手で書く
 _ovp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'date_overrides.json')
 DATE_OVERRIDE = {k: v for k, v in json.load(open(_ovp, encoding='utf-8')).items()
                  if not k.startswith('_')} if os.path.exists(_ovp) else {}
 
-def totext(s):
+# 埋め込みポストの始まりと終わりの目印。本文の行にこれを挟んでおき、
+# 「店長ポストより前（結果の一覧）」と「後ろ（示唆の解説）」を分ける手がかりにする
+TW_START, TW_END = '\x00TWSTART', '\x00TWEND'
+
+def _body(s):
     m = re.search(r'<div class="entry-content[^"]*">(.*?)</div>\s*<(?:footer|div class="entry-footer)', s, re.S)
-    b = m.group(1) if m else ''
+    if m: return m.group(1)
+    # ブログのひな型が変わって終わりの形が違うとき。本文の始まりから記事の終わりまでを読む
+    m = re.search(r'<div[^>]*class="[^"]*entry-content[^"]*"[^>]*>(.*?)(?=<footer|</article>|<div[^>]*class="[^"]*entry-footer)', s, re.S)
+    return m.group(1) if m else ''
+
+def parts(s):
+    """(タイトル, ポストURL, 本文の行, 埋め込みポストの始まりの行番号, 終わりの行番号)"""
+    b = _body(s)
     tw = re.findall(r'https://(?:twitter|x)\.com/[A-Za-z0-9_]+/status/\d+', b)
     b = re.sub(r'<script.*?</script>', '', b, flags=re.S)
+    b = re.sub(r'<blockquote[^>]*twitter-(?:tweet|video)[^>]*>(.*?)</blockquote>',
+               lambda m: '\n' + TW_START + '\n' + m.group(1) + '\n' + TW_END + '\n', b, flags=re.S)
     b = re.sub(r'<br\s*/?>', '\n', b)
     b = re.sub(r'</(p|div|li|h\d|tr|table|blockquote)>', '\n', b)
     b = html.unescape(re.sub(r'<[^>]+>', '', b))
     b = re.sub(r'[ \t　]+', ' ', b)
-    lines = [l.strip() for l in b.split('\n')]
+    lines, start, end = [], None, None
+    for l in b.split('\n'):
+        l = l.strip()
+        if l == TW_START:
+            if start is None: start = len(lines)
+        elif l == TW_END:
+            if end is None: end = len(lines)
+        else:
+            lines.append(l)
     title = re.search(r'<title>(.*?)</title>', s, re.S)
-    return (title.group(1) if title else ''), (tw[0] if tw else None), lines
+    return (title.group(1) if title else ''), (tw[0] if tw else None), lines, start, end
+
+def totext(s):
+    return parts(s)[:3]
 
 # 不定期イベントの検出。記事タイトルと本文から拾う
 IRREGULAR = [
@@ -29,7 +54,7 @@ IRREGULAR = [
     ('東京大戦',    r'東京大戦'),
 ]
 
-ARROW = '[→➡👉⇒]'
+ARROW = '(?:[→➡👉⇒⇨➔➜➞⟶⇢]|->|=>)'
 DAIS  = re.compile(r'^([+\-]?\d+)/(\d+)台')
 AVG   = re.compile(r'平均\s*([+\-]?[\d,]+)\s*枚')
 
@@ -38,38 +63,106 @@ def norm(s):
     return re.sub(r'[\s　]+', '', s)
 
 _MONTHS = {m: i + 1 for i, m in enumerate(
-    ['January', 'February', 'March', 'April', 'May', 'June',
-     'July', 'August', 'September', 'October', 'November', 'December'])}
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+
+# 埋め込みポストの署名行「— 名前 (@id) 日付」。日付の書き方は X 側の都合で変わる
+SIGNATURE = re.compile(r'^[—―\-–]\s*(.+?)\s*\((@\w+)\)\s*(.*)$')
+
+def sig_date(rest, near):
+    """署名行の日付を YYYY-MM-DD にする。読めなければ None。near は年が無いときに補う日付"""
+    r = unicodedata.normalize('NFKC', rest)
+    y = mo = d = None
+    m = re.search(r'(\d{4})\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1,2})', r)
+    if m:
+        y, mo, d = map(int, m.groups())
+    if mo is None:
+        m = re.search(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?!\d)(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?', r)   # December 6, 2026 / Dec 6
+        if m and m.group(1)[:3].lower() in _MONTHS:
+            mo, d, y = _MONTHS[m.group(1)[:3].lower()], int(m.group(2)), int(m.group(3) or near[:4])
+    if mo is None:
+        m = re.search(r'\b(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})', r)                          # 6 December 2026
+        if m and m.group(2)[:3].lower() in _MONTHS:
+            d, mo, y = int(m.group(1)), _MONTHS[m.group(2)[:3].lower()], int(m.group(3))
+    if mo is None:
+        m = re.search(r'(\d{1,2})月(\d{1,2})日', r)
+        if m: mo, d, y = int(m.group(1)), int(m.group(2)), int(near[:4])
+    try:
+        return date(y, mo, d).isoformat() if mo else None
+    except (ValueError, TypeError):
+        return None
+
+def target_date(title, article_date, post_date):
+    """全台系が行われた日。ふだんはタイトルの「N月N日」。記事は翌朝に出るので、
+       タイトルが読めない・書き間違いのときは「記事の前日」を使う"""
+    art = date(*map(int, article_date.split('-')))
+    prev = (art - timedelta(days=1)).isoformat()
+    next_of_post = (date(*map(int, post_date.split('-'))) + timedelta(days=1)).isoformat() if post_date else None
+    m = re.search(r'(\d{1,2})\s*[月/]\s*(\d{1,2})', unicodedata.normalize('NFKC', title))
+    got = None
+    if m:
+        mo, d = int(m.group(1)), int(m.group(2))
+        try:
+            got = date(art.year - 1 if (mo == 12 and art.month == 1) else art.year, mo, d).isoformat()
+        except ValueError:
+            got = None
+    if got is None: return prev
+    # タイトルだけが食い違い、ポストの翌日と記事の前日が一致しているなら、タイトルの書き間違い
+    if got != prev and next_of_post == prev: return prev
+    return got
+
+# 結果の一覧（店長ポストより前にある機種名の並び）。ここは「その日の全系」そのものなので、
+# 示唆の解説が無い機種や、解説の書き方が崩れた日でも、機種を取りこぼさないための2つ目の出どころにする
+_LIST_NG = re.compile(r'台|枚|末尾|番台|ポスト|こちら|総差|勝率|全系|ここから|[→➡👉⇒▶↓？?]')
+_COLOR = re.compile(r'[（(](青|赤|黄|緑|紫|ピンク|白|黒|オレンジ|水色)[）)]')
+_MINUS = re.compile(r'^(?:差枚)?[▶︎️\s]*[-−－]\s*[\d,]+\s*枚')
+# 一覧の形をしていても「おすすめの紹介」で、結果ではない並び（④のつく日のポスターの4機種など）
+_INTRO = re.compile(r'上記は.*(定番|おすすめ|狙)|ポスターが示唆')
+
+def listed_names(head):
+    out = []
+    rows = [l for l in head if l]
+    skip = set()
+    for i, l in enumerate(rows):
+        if not _INTRO.search(l): continue
+        step = -1 if l.startswith('上記') else 1       # 「上記は」は前の並び、それ以外は後ろの並び
+        j = i + step
+        while 0 <= j < len(rows) and '。' not in rows[j]:
+            skip.add(j); j += step
+    for i, l in enumerate(rows):
+        if i in skip: continue
+        s = re.sub(r'^[・･]\s*', '', l).strip()
+        if (not s or len(s) > 40 or '。' in s or _LIST_NG.search(s) or _COLOR.search(s)
+                or not re.search(r'[0-9A-Za-zぁ-んァ-ヶ一-龠ｦ-ﾟ]', s)):
+            continue
+        if i + 1 < len(rows) and _MINUS.match(rows[i + 1]):   # 1台の機種がマイナスで終わった行は全系に数えない
+            continue
+        for p in re.split(r'[、,]', s):
+            p = p.strip()
+            if p and p not in out: out.append(p)
+    return out
 
 
 def parse_html(src, ent):
     """src=記事HTML, ent='YYYY-MM-DD-HHMMSS'"""
-    title, tweet_url, lines = totext(src)
+    title, tweet_url, lines, tw_start, tw_end = parts(src)
     article_date = '-'.join(ent.split('-')[:3])
-    m = re.match(r'(\d+)月(\d+)日', title)
-    y = int(article_date[:4])
-    target = None
-    if m:
-        mo, d = int(m.group(1)), int(m.group(2))
-        ty = y - 1 if (mo == 12 and article_date[5:7] == '01') else y
-        target = '%04d-%02d-%02d' % (ty, mo, d)
 
-    # 店長ポストの投稿者・投稿日（引用の署名行）
+    # 店長ポストの投稿者・投稿日（引用の署名行）。日付が読めない書き方でも、署名行の位置は使う
     tenchou, post_date, sig_i = None, None, None
-    # 埋め込みポストの日付は「2026年12月6日」と「December 6, 2026」の2通りがある
-    # （2026-12-07 の記事から英語表記になり、署名行が見つからず連想が1件も取れなかった）
     for i, l in enumerate(lines):
-        mm = re.match(r'^[—\-–]\s*(.+?)\s*\((@\w+)\)\s*(\d{4})年(\d+)月(\d+)日', l)
-        me = re.match(r'^[—\-–]\s*(.+?)\s*\((@\w+)\)\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})', l)
+        mm = SIGNATURE.match(l)
         if mm:
-            post_date = '%s-%02d-%02d' % (mm.group(3), int(mm.group(4)), int(mm.group(5)))
-        elif me and me.group(3) in _MONTHS:
-            post_date = '%s-%02d-%02d' % (me.group(5), _MONTHS[me.group(3)], int(me.group(4)))
-        else:
-            continue
-        tenchou = (mm or me).group(2)
-        sig_i = i
-        break
+            tenchou, post_date, sig_i = mm.group(2), sig_date(mm.group(3), article_date), i
+            break
+    # 署名行が無い（埋め込みの形が変わった）ときは、埋め込みの終わり → 画像リンクの行 の順で区切る
+    if sig_i is None and tw_end:
+        sig_i = tw_end - 1
+    if sig_i is None:
+        sig_i = next((i for i, l in enumerate(lines) if 'pic.twitter.com/' in l or 'pic.x.com/' in l), None)
+    target = target_date(title.split(' - ')[0], article_date, post_date)
+
+    before = tw_start if tw_start is not None else sig_i
+    listed = listed_names(lines[:before]) if before else []
 
     # --- 結果セクション: 機種名 + N/M台 + 平均枚 ---
     results, order = {}, []
@@ -112,6 +205,7 @@ def parse_html(src, ent):
     _strip = lambda x: re.sub(r'^[・･]\s*', '', x).strip()
     _rest = [_strip(x) for x in tail]
     cur_has = False        # いまの見出しに連鎖が1つでも付いたか
+    _listed = {norm(x) for x in listed}
     for i, l0 in enumerate(tail):
         is_bullet = bool(re.match(r'^[・･]', l0))
         l = _rest[i]
@@ -125,6 +219,11 @@ def parse_html(src, ent):
         single = (not bullet_is_chain and cur and not cur_has and not re.search(ARROW, l)
                   and len(l) <= 30 and '。' not in l and nxt and not re.search(ARROW, nxt)
                   and norm(l) not in results)
+        # 一覧に載っている機種の見出しの直後に、一覧に無い単独の言葉が来たら示唆ワード
+        # （10/16「・見える子 → ・視界 → ・カレー→…」。「視界」が機種の見出しになり、見える子が抜けていた）
+        if not single and not bullet_is_chain and cur and not cur_has and not re.search(ARROW, l):
+            single = (norm(cur) in _listed and norm(l) not in _listed and norm(l) not in results
+                      and len(l) <= 30 and '。' not in l and nxt != '')
         if single or (bullet_is_chain and is_bullet and not re.search(ARROW, l) and len(l) <= 30):
             # 矢印なしの示唆ワード単独行（機種に直結）
             if cur:
@@ -161,7 +260,8 @@ def parse_html(src, ent):
     return {'events': events, 'articleUrl': 'https://sloslo-blog.hatenablog.com/entry/' + ent.replace('-', '/', 3).replace('-', '/'),
             'articleDate': article_date, 'targetDate': DATE_OVERRIDE.get(ent, target), 'postDate': post_date,
             'tenchou': tenchou, 'tweetUrl': tweet_url, 'title': title.split(' - ')[0],
-            'results': [results[k] for k in order], 'assoc': assoc, 'unassigned': unknown}
+            'results': [results[k] for k in order], 'assoc': assoc, 'unassigned': unknown,
+            'listed': listed}
 
 
 

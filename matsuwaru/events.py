@@ -10,6 +10,9 @@ import unicodedata as _ud
 
 _ROOT = _os.path.dirname(_os.path.abspath(__file__))
 STORE = sys.argv[1] if len(sys.argv) > 1 else 'toho'
+sys.path.insert(0, _ROOT)
+from names import sequel, slot_numbers, sequel_ok, load_decisions
+import difflib
 B = _os.path.join(_ROOT, STORE)
 
 raw = _json.load(open(B + '/raw.json', encoding='utf-8'))
@@ -32,6 +35,11 @@ if _os.path.exists(_lp):
     _out = set(_adj.get('対象外', []))     # 現行にないと分かっている機種
     _only = _adj.get('限定', {})           # 照合にこの名前だけを使う機種
     _ng = _adj.get('除外語', {})           # この語を含む設置機種には当てない（アイム↔ネオアイム）
+    # 管理画面で決めた結果。slot＝この設置機種のこと、ignore＝対応しなくてよい
+    DECIDED = load_decisions(B)
+    for _x in DECIDED:
+        if _x['action'] == 'slot': _only[_x['name']] = [_x['target']]
+    IGNORED = {_x['name'] for _x in DECIDED if _x['action'] in ('ignore', 'notmachine')}
     import unicodedata as _ud
     def _n(x):
         return re.sub(r'[\s\u3000/／・~〜\-!！?？:：\.]', '', _ud.normalize('NFKC', x).lower())
@@ -176,6 +184,12 @@ if LINEUP:
             c = _cn0(m)
             return SAME.get(c, c)
 
+# 記事の「全系の一覧」にだけあった機種（finalize.py が data/listed.json に出す）
+_lsp = B + '/data/listed.json'
+LISTED = _json.load(open(_lsp, encoding='utf-8')) if _os.path.exists(_lsp) else {'add': [], 'unknown': {}}
+LISTED_ADD = collections.defaultdict(set)
+for _d, _m in LISTED['add']: LISTED_ADD[_d].add(_m)
+
 # --- 対象日ごとの全系機種 ---
 days = {}
 for a in raw:
@@ -189,6 +203,7 @@ for a in raw:
     ms -= RESULT_EXCLUDE.get(t, set())
     ms |= RESULT_ADD.get(t, set())
     ms |= {cn(x['machine']) for x in a['assoc'] if x['machine']}
+    ms |= {cn(m) for m in LISTED_ADD.get(t, ())}
     ms = {m for m in ms if m in MACHINES}
     if not ms: continue
     days[t] = sorted(ms)
@@ -242,6 +257,7 @@ if LINEUP:
         # いちばん長い共通部分の長さ（モンハンサンブレイク ↔ MHRサンブレイク の「サンブレイク」）
         return max((k for i in range(len(a)) for k in range(len(a) - i, 0, -1) if a[i:i + k] in b), default=0)
     def _abbr(m, slot):
+        if not sequel_ok(m, slot): return False       # 新鬼武者2 を 新鬼武者3 に当てない
         # 「スマスロ東京リベンジャーズ」の頭の「スマスロ」は略称に入らないので落とす
         full = re.sub(r'^(スマスロ|パチスロ)\s*', '', _disp(slot))
         a, b = _kn(m), _kn(full)
@@ -266,6 +282,7 @@ if LINEUP:
             if _x.get('machine'):
                 _words[cn(_x['machine'])].update(_kn(w) for w in _x.get('chain') or [])
     def _bychain(m, slot):
+        if not sequel_ok(m, slot): return False
         full = _kn(re.sub(r'^(スマスロ|パチスロ)\s*', '', _disp(slot)))
         return len(full) >= 3 and any(len(w) >= 3 and (w in full or full in w) for w in _words.get(m, ()))
     _cand = {m: [nm for nm in _free if _abbr(m, nm) or _bychain(m, nm)] for m in _need}
@@ -285,11 +302,97 @@ if LINEUP:
         _used.add(nm); _owner[nm] = m
         AUTO_PAIRS.append([m, nm] + ([old] if old else []))
         print('   略称の自動対応：%s ＝ %s%s' % (m, nm, '（%s から付け替え）' % old if old else ''))
-    # 最近全系になったのに、どの設置機種とも結び付かなかった機種。候補があれば一緒に残す
-    for m in sorted(_need):
+    # --- 撤去済みと「確認待ち」を分ける ---
+    # 設置機種の移り変わり（data/lineup_history.json）を見て、記録の日にあった機種に当たれば撤去済み。
+    # 当たらないものだけが「確認待ち」＝書き間違い・新しい呼び名の疑いで、管理画面で決める
+    _hp = B + '/data/lineup_history.json'
+    HIST = _json.load(open(_hp, encoding='utf-8'))['slots'] if _os.path.exists(_hp) else {}
+    _gone = [(nm, v) for nm, v in HIST.items() if nm not in _slotu]
+    def _gone_match(m):
+        seen = _lastseen.get(m)
+        if not seen: return None
+        # 撤去は記録の後。公式ページの取得は週1回なので、少し前までを許す
+        alive = [nm for nm, v in _gone if (d2(seen) - d2(v[1])).days <= 8]
+        keys = _only.get(m) or [m] + _read.get(m, [])
+        ng = [_n(x) for x in _ng.get(m, [])]
+        for nm in alive:
+            h = _n(nm)
+            if any(len(_n(k)) >= 2 and _n(k) in h for k in keys) and not any(g in h for g in ng) \
+                    and sequel_ok(m, nm):
+                return nm
+        for nm in alive:
+            if _abbr(m, nm): return nm
+        return None
+    REMOVED = {}
+    for m in _need:
         if m in INSTALLED: continue
-        UNMATCHED.append([m, _lastseen[m], [_disp(nm) for nm in _cand[m]]])
-        print('   設置機種と結び付かない：%s（最終 %s）候補 %s' % (m, _lastseen[m], '、'.join(UNMATCHED[-1][2]) or 'なし'))
+        g = _gone_match(m)
+        if g: REMOVED[m] = g
+
+    def _sim(a, b):
+        a, b = _kn(a), _kn(b)
+        r = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+        if _hira:
+            r = max(r, difflib.SequenceMatcher(None, _kn(_hira(a)), _kn(_hira(b)), autojunk=False).ratio())
+        return max(r, min(1.0, _common(a, b) / max(len(a), 1) * 0.8))
+    def _label(nm):
+        return _alias.get(_disp(nm), _disp(nm))
+    def _candidates(name):
+        """似ている順に最大3件。記録がある機種なら「その機種と同じ」、無ければ「この設置機種のこと」"""
+        scored = []
+        for nm, u in LINEUP['slots']:
+            owner = _owner.get(nm)
+            s = max(_sim(name, re.sub(r'^(スマスロ|パチスロ)\s*', '', _disp(nm))),
+                    _sim(name, owner) if owner else 0)
+            if s >= 0.5 and owner != name:
+                scored.append((s, nm, owner, u))
+        scored.sort(key=lambda x: (-x[0], x[1]))
+        out, seen = [], set()
+        for s, nm, owner, u in scored:
+            key = owner or nm
+            if key in seen: continue
+            seen.add(key)
+            out.append({'kind': 'same' if owner else 'slot', 'target': owner or nm,
+                        'label': owner or _label(nm), 'official': nm, 'units': u})
+            if len(out) == 3: break
+        return out
+
+    PENDING = []
+    def _pend(name, dates, why):
+        if re.search(r'シリーズ|機種】?$|番台', name): return          # 機種ではなく、まとめた呼び方
+        if name in IGNORED or any(p['name'] == name for p in PENDING): return
+        PENDING.append({'name': name, 'why': why, 'dates': sorted(set(dates), reverse=True)[:5],
+                        'candidates': _candidates(name)})
+    _datesof = lambda m: [d for d in alldays if m in days[d]]
+    for m in sorted(_need):
+        if m not in INSTALLED and m not in REMOVED:
+            _pend(m, _datesof(m), 'unmatched')
+    # 一覧にだけ出てきた、知らない名前
+    for m, ds in sorted(LISTED.get('unknown', {}).items()):
+        if (_ref - d2(max(ds))).days <= RECENT_DAYS and not (_lastseen.get(m)):
+            _lastseen[m] = max(ds)
+            if not _gone_match(m): _pend(m, ds, 'listed')
+            del _lastseen[m]
+    # 1つの名前が、作品番号の違う2つの設置機種に当たっている（続編の新台が旧作の名前に吸われる）
+    for m in sorted(_need):
+        hs = _hits.get(m, [])
+        if len(hs) > 1 and m not in _only and len({frozenset(slot_numbers(h)) for h in hs}) > 1:
+            _pend(m, _datesof(m), 'two-slots')
+    PENDING.sort(key=lambda p: (p['dates'][0] if p['dates'] else ''), reverse=True)
+    UNMATCHED = [[p['name'], p['dates'][0], [c['label'] for c in p['candidates']]] for p in PENDING]
+    for p in PENDING:
+        print('   確認待ち：%s（最終 %s）候補 %s' % (
+            p['name'], p['dates'][0], '、'.join(c['label'] for c in p['candidates']) or 'なし'))
+    if REMOVED:
+        print('   撤去済みと判定：%s' % '、'.join(sorted(REMOVED)))
+    # 管理画面（/admin/matsuwaru）が読む一覧
+    _json.dump({
+        'lineup': LINEUP['fetched'], 'pending': PENDING,
+        'machines': sorted(INSTALLED),
+        'slots': [{'official': nm, 'label': _label(nm), 'owner': _owner.get(nm) if nm in _used else None,
+                   'units': u} for nm, u in LINEUP['slots']],
+        'removed': sorted(REMOVED),
+    }, open(B + '/data/matching.json', 'w'), ensure_ascii=False, indent=1)
     NEVER = [[_alias.get(_disp(nm), _disp(nm)), u] for nm, u in LINEUP['slots'] if nm not in _used]
 
 # 台数が載っていない日は、その機種の直近の記録で埋める（入れ替えは月曜なので近い日ほど確か）
@@ -503,6 +606,9 @@ thismonth = {
     'month': ym,
     'lineup': ({'fetched': LINEUP['fetched'], 'machines': len(LINEUP['slots']),
                 'installed': len(INSTALLED), 'autoPairs': AUTO_PAIRS, 'autoMerged': AUTO_MERGED, 'unmatched': UNMATCHED} if LINEUP else None),
+    # 今月の記録で、まだどの機種か決まっていない名前 [名前, 日付, いちばん近い候補]
+    'checking': [[p['name'], p['dates'][0], p['candidates'][0]['label'] if p['candidates'] else '']
+                 for p in (PENDING if LINEUP else []) if p['dates'] and p['dates'][0].startswith(ym)],
     'done': [[m, n, last[m]] for m, n in donec.most_common()],
     'notYet': notyet,
     'never': (NEVER if LINEUP else []),
