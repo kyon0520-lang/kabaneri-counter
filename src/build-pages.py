@@ -64,11 +64,15 @@ def site_head(html, title_tag, url, ads=True):
     add = f'\n<link rel="canonical" href="{url}">' + (f'\n{ADSENSE}' if ads else '')
     return html.replace(title_tag, title_tag + add, 1)
 
-DESC = ('iPhoneアプリ版が出ました。ウェブ版のカウンターは11月20日で終了し、アプリ版に移行します。記録はファイルに書き出して、アプリに移せます。'
+DESC = ('スマスロ カバネリ 海門決戦の発光率・規定pt・当選履歴を打ちながら数えるiPhoneアプリ（無料）。ウェブ版は終了し、記録はアプリに引き継げます。'
         if STOP_ENABLED else
         '非発光1pt・発光10ptで数えて、平均発光率とCZ 1回あたりの平均ポイントを自動計算。スマホでそのまま使えます。')
 
-HEAD_ADD = f'''<link rel="manifest" href="./manifest.webmanifest">
+APP_BANNER = '<meta name="apple-itunes-app" content="app-id=6834330259">'
+
+HEAD_ADD = f'''{APP_BANNER}
+<meta name="description" content="{DESC}">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta property="og:type" content="website">
@@ -175,6 +179,9 @@ def build_app():
     if 'cloudflareinsights' not in out:
         out = out.replace('</body>', BEACON + '</body>', 1)
 
+    # 検索結果に出る題名。何を数えるアプリかが分かるようにする
+    out = out.replace(TITLE, '<title>カバネリ海門カウンター｜発光率・規定ptを数えるiPhoneアプリ</title>', 1)
+
     open(DEST, 'w', encoding='utf-8').write(out)
     print(f'書き出し: {DEST}')
 
@@ -186,6 +193,10 @@ def build_manual():
     man = apply_flags(man)
     man = renumber_manual(man)
     man = site_head(man, '<title>カバネリ海門カウンター 取扱説明書</title>', SITE + 'manual')
+    man = man.replace('<title>カバネリ海門カウンター 取扱説明書</title>',
+                      '<title>カバネリ海門カウンター 取扱説明書｜発光の数え方</title>\n'
+                      '<meta name="description" content="カバネリ 海門決戦の発光の数え方、ポイントの入れ方、当選履歴・規定ptグラフ・下段ベルの記録方法をまとめた取扱説明書です。">\n'
+                      + APP_BANNER, 1)
     if 'cloudflareinsights' not in man:
         man = man.rstrip() + '\n' + BEACON
     open(MAN_DEST, 'w', encoding='utf-8').write(man)
