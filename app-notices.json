@@ -1,6 +1,33 @@
 {
   "notices": [
     {
+      "id": "update-banchou-1.0.2",
+      "apps": [
+        "banchou"
+      ],
+      "maxVersion": "1.0.1",
+      "from": "2026-12-09",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "新しいバージョンが出ています",
+      "body": "ユーザーの皆さまからのご要望をいただき、カウント画面を作り直しました。\n\n・G数と当選の種類を選ぶだけで、ゲーム数当選を記録できます\n・手前の規定ptは、自動で非当選になります\n\nApp Storeで「アップデート」を押してください。",
+      "buttonLabel": "App Storeを開く",
+      "url": "https://apps.apple.com/jp/app/id6841771554"
+    },
+    {
+      "id": "whatsnew-banchou-1.0.2",
+      "apps": [
+        "banchou"
+      ],
+      "minVersion": "1.0.2",
+      "maxVersion": "1.0.2",
+      "from": "2026-12-09",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "カウント画面をリニューアルしました",
+      "body": "ユーザーの皆さまからのご要望をいただき、カウント画面のいちばん上を「ゲーム数当選」の入力に変えました。\n\n・G数 → 当選の種類（CZ・AT直撃・天井）の順に選ぶだけ\n・手前の規定ptは自動で非当選として記録\n・モードは「当選履歴」の備考で確認できます\n\n使い方は、メニュー →「ヘルプ」→「取扱説明書」で見られます。"
+    },
+    {
       "id": "update-kabaneri-1.3.3",
       "apps": [
         "kabaneri"
