@@ -37,6 +37,11 @@ def norm(s):
     s = unicodedata.normalize('NFKC', s)
     return re.sub(r'[\s　]+', '', s)
 
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ['January', 'February', 'March', 'April', 'May', 'June',
+     'July', 'August', 'September', 'October', 'November', 'December'])}
+
+
 def parse_html(src, ent):
     """src=記事HTML, ent='YYYY-MM-DD-HHMMSS'"""
     title, tweet_url, lines = totext(src)
@@ -51,13 +56,20 @@ def parse_html(src, ent):
 
     # 店長ポストの投稿者・投稿日（引用の署名行）
     tenchou, post_date, sig_i = None, None, None
+    # 埋め込みポストの日付は「2026年12月6日」と「December 6, 2026」の2通りがある
+    # （2026-12-07 の記事から英語表記になり、署名行が見つからず連想が1件も取れなかった）
     for i, l in enumerate(lines):
         mm = re.match(r'^[—\-–]\s*(.+?)\s*\((@\w+)\)\s*(\d{4})年(\d+)月(\d+)日', l)
+        me = re.match(r'^[—\-–]\s*(.+?)\s*\((@\w+)\)\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})', l)
         if mm:
-            tenchou = mm.group(2)
             post_date = '%s-%02d-%02d' % (mm.group(3), int(mm.group(4)), int(mm.group(5)))
-            sig_i = i
-            break
+        elif me and me.group(3) in _MONTHS:
+            post_date = '%s-%02d-%02d' % (me.group(5), _MONTHS[me.group(3)], int(me.group(4)))
+        else:
+            continue
+        tenchou = (mm or me).group(2)
+        sig_i = i
+        break
 
     # --- 結果セクション: 機種名 + N/M台 + 平均枚 ---
     results, order = {}, []

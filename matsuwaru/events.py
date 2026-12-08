@@ -71,6 +71,8 @@ if _os.path.exists(_lp):
         ps = [x.strip() for x in nm.split('/')]
         t = ps[1] if len(ps) > 1 and re.fullmatch(r'[SLPＳＬ]?B?', ps[0]) else ps[0]
         t = re.sub(r'^[SLPＳＬ]\s*', '', t)
+        # 数字のあとにも英字が続く型番（ゼーガペインETRND06G）。カナ・漢字の直後にあるときだけ落とす
+        t = re.sub(r'(?<=[^\x00-\x7f])[A-Z]{2,}\d+[A-Z]*$', '', t)
         # 英字だけの機種名（Vivy など）は型番と区別できないので、消えてしまうときは落とさない
         return re.sub(r'\s*[A-Za-z]+\d*$', '', t).strip(' /／・') or t.strip(' /／・')
     # 公式の表記が長い機種は、ホールでの呼び名で見せる（ラインナップ照合の「表示名」）
