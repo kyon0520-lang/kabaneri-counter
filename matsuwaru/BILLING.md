@@ -29,6 +29,14 @@
 npx wrangler d1 execute minnanoslot --remote --file=src/schema-billing.sql
 ```
 
+続けて、6桁コードとパスキーのテーブルを足す。
+
+```bash
+npx wrangler d1 execute minnanoslot --remote --file=src/schema-login.sql
+```
+
+パスキーはホスト名ごとなので、試用URLで登録したものは本番では使えない。
+
 ### 2. Stripe（テストモード）
 
 1. 商品を1つ作り、料金を付ける：300円／月（税込）。料金ID（`price_...`）を控える
@@ -78,7 +86,7 @@ npx wrangler pages secret put STRIPE_SECRET_KEY --project-name=kabaneri-counter 
 - 「支払いと解約の管理」で解約すると、期限が表示される
 - Stripe の画面で契約をすぐに終了すると、閲覧できなくなる
 - テストカード `4000 0000 0000 0341` は登録できて請求が失敗する。お試し終了後に閲覧が止まる
-- メールでのログイン。iPhone のホーム画面に置いたアプリからのログイン（実機でしか確かめられない）
+- メールのリンク、6桁コード、Face ID・指紋でのログイン。iPhone のホーム画面に置いたアプリからのログイン（実機でしか確かめられない）
 
 ## B. 本番公開
 

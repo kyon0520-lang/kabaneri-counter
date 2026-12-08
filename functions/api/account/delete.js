@@ -60,6 +60,13 @@ export async function onRequestPost({ request, env }) {
     await db.prepare(`DELETE FROM cz_points WHERE record_id IN (${marks})`).bind(...ids).run();
     await db.prepare(`DELETE FROM records WHERE user_id = ?`).bind(user.id).run();
   }
+  for (const [table, where] of [
+    ['passkeys', 'user_id = ?'],
+    ['login_codes', 'email = (SELECT email FROM users WHERE id = ?)'],
+  ]) {
+    const has = await db.prepare(`SELECT 1 AS n FROM sqlite_master WHERE type = 'table' AND name = ?`).bind(table).first();
+    if (has) await db.prepare(`DELETE FROM ${table} WHERE ${where}`).bind(user.id).run();
+  }
   await db.prepare(`DELETE FROM sessions WHERE user_id = ?`).bind(user.id).run();
   await db.prepare(`DELETE FROM login_tokens WHERE email = (SELECT email FROM users WHERE id = ?)`)
     .bind(user.id).run();

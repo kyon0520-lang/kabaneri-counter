@@ -36,8 +36,9 @@ button:disabled{opacity:.5;cursor:default}
 .google{background:#fff;border-color:#fff;color:#1f1f1f}
 .xbtn{background:#000;border-color:#536471;color:#fff}
 button.danger{border:0;color:var(--sub);font-size:12px;font-weight:400;text-decoration:underline;padding:6px;margin:0}
+button.inline{display:inline;width:auto;border:0;padding:0;margin:0;font-size:12px;font-weight:400;color:var(--sub);text-decoration:underline}
 .price{display:block;font-size:12px;font-weight:400;opacity:.85}
-input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+input[type=email],input#code{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
   background:var(--bg);color:var(--ink);margin:0 0 10px}
 .or{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;margin:8px 0 14px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -68,12 +69,21 @@ input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;borde
 
   <section class="card" id="login" hidden>
     <h2>ログイン／新規登録</h2>
+    <div id="pklogin" hidden>
+      <button type="button" class="primary" id="pkbtn">Face ID・指紋でログイン<span class="price">登録したことがある方</span></button>
+      <div class="or">はじめての方・登録していない方</div>
+    </div>
     <a class="btn google" id="go-google" href="#" hidden>Google でログイン</a>
     <a class="btn xbtn" id="go-x" href="#" hidden>X でログイン</a>
     <div class="or" id="or" hidden>または</div>
     <form id="mailform">
       <input type="email" id="email" autocomplete="email" placeholder="メールアドレス" required>
       <button type="submit">メールでログイン用のリンクを受け取る</button>
+    </form>
+    <form id="codeform" hidden>
+      <p>届いたメールの6桁のコードを入力してください。</p>
+      <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6桁のコード" required>
+      <button type="submit" class="primary">コードでログイン</button>
     </form>
     <p class="small">ログインすると<a href="/privacy">個人情報の扱い</a>に同意したことになります。パスワードはありません。</p>
   </section>
@@ -97,6 +107,8 @@ input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;borde
     <h2>アカウント</h2>
     <p>ログイン中：<b id="who"></b></p>
     <p class="small" id="links"></p>
+    <button type="button" class="primary" id="pkadd" hidden>次から Face ID・指紋でログインする</button>
+    <p class="small" id="pkstate" hidden>Face ID・指紋でのログイン：登録済み　<button type="button" class="inline" id="pkdel">解除する</button></p>
     <a class="btn" id="add-google" href="/api/auth/oauth/google?link=1" hidden>Google でもログインできるようにする</a>
     <a class="btn" id="add-x" href="/api/auth/oauth/x?link=1" hidden>X でもログインできるようにする</a>
     <button type="button" id="logout">ログアウト</button>
@@ -159,14 +171,17 @@ async function load() {
 
   const u = d.user;
   $('login').hidden = !!u;
+  $('pklogin').hidden = !canPasskey;
   $('account').hidden = !u;
   $('about').hidden = !!d.member;
   $('status').hidden = $('plans').hidden = true;
   if (!u) return;
 
   $('who').textContent = u.email;
+  $('pkadd').hidden = !canPasskey || d.passkeys > 0;
+  $('pkstate').hidden = !(d.passkeys > 0);
   const linked = u.identities.map(i => (i.provider === 'x' ? 'X' : 'Google') + (i.label ? `（${i.label}）` : ''));
-  $('links').textContent = `使えるログイン方法：${['メール', ...linked].join('、')}`;
+  $('links').textContent = `使えるログイン方法：${['メール', ...(d.passkeys > 0 ? ['Face ID・指紋'] : []), ...linked].join('、')}`;
   for (const k of ['google','x']) $('add-'+k).hidden = !has(k) || u.identities.some(i => i.provider === k);
 
   const s = d.subscription;
@@ -188,8 +203,66 @@ $('mailform').addEventListener('submit', async e => {
   const r = await post('/api/auth/request', {email: $('email').value, next: '/matsuwaru/member'});
   b.disabled = false;
   if (!r.ok) return say(r.error || '送れませんでした');
-  say('メールを送りました。30分以内に、届いたリンクを開いてください。');
+  say('メールを送りました。30分以内に、届いたリンクを開くか、6桁のコードを入力してください。');
+  sentTo = $('email').value;
+  $('codeform').hidden = false;
   if (r.devLink) { const a = document.createElement('a'); a.href = r.devLink; a.textContent = ' 試験用リンク'; $('msg').append(a); }
+});
+
+let sentTo = '';
+$('codeform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = e.target.querySelector('button'); b.disabled = true;
+  const r = await post('/api/auth/code', {email: sentTo, code: $('code').value});
+  b.disabled = false;
+  if (!r.ok) return say(r.error || 'ログインできませんでした');
+  $('codeform').hidden = true; $('code').value = '';
+  say('ログインしました。');
+  await load();
+});
+
+// パスキー。公開鍵を取り出せる新しめのブラウザだけにボタンを出す
+const canPasskey = !!(window.PublicKeyCredential && window.AuthenticatorAttestationResponse
+  && AuthenticatorAttestationResponse.prototype.getPublicKey);
+const toBuf = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+const toB64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+$('pkbtn').addEventListener('click', async () => {
+  const o = await post('/api/auth/passkey/options', {kind:'login'});
+  if (!o.ok) return say(o.error || 'ログインできませんでした');
+  let c;
+  try { c = await navigator.credentials.get({publicKey: {...o.options, challenge: toBuf(o.options.challenge)}}); }
+  catch (e) { return say('ログインを中止しました。登録していない方は、メールでログインしてください。'); }
+  const r = await post('/api/auth/passkey/login', {id: c.id, clientDataJSON: toB64(c.response.clientDataJSON),
+    authenticatorData: toB64(c.response.authenticatorData), signature: toB64(c.response.signature)});
+  if (!r.ok) return say(r.error || 'ログインできませんでした');
+  say('ログインしました。');
+  await load();
+});
+
+$('pkadd').addEventListener('click', async () => {
+  const o = await post('/api/auth/passkey/options', {kind:'register'});
+  if (!o.ok) return say(o.error || '登録できませんでした');
+  const p = o.options;
+  let c;
+  try {
+    c = await navigator.credentials.create({publicKey: {...p, challenge: toBuf(p.challenge),
+      user: {...p.user, id: toBuf(p.user.id)},
+      excludeCredentials: p.excludeCredentials.map(x => ({...x, id: toBuf(x.id)}))}});
+  } catch (e) { return say('登録を中止しました。'); }
+  const r = await post('/api/auth/passkey/register', {clientDataJSON: toB64(c.response.clientDataJSON),
+    authenticatorData: toB64(c.response.getAuthenticatorData()),
+    publicKey: toB64(c.response.getPublicKey()), alg: c.response.getPublicKeyAlgorithm()});
+  if (!r.ok) return say(r.error || '登録できませんでした');
+  say('登録しました。次からは Face ID・指紋でログインできます。');
+  await load();
+});
+
+$('pkdel').addEventListener('click', async () => {
+  const r = await post('/api/auth/passkey/delete');
+  if (!r.ok) return say(r.error || '解除できませんでした');
+  say('解除しました。端末に残ったパスキーは、端末のパスワード設定から削除できます。');
+  await load();
 });
 
 $('subscribe').addEventListener('click', async () => {

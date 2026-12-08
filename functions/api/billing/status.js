@@ -16,8 +16,17 @@ export async function onRequestGet({ request, env }) {
     `SELECT provider, label FROM identities WHERE user_id = ? ORDER BY provider`
   ).bind(user.id).all();
 
+  let passkeys = 0;
+  try {
+    const p = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM passkeys WHERE user_id = ? AND rp_id = ?`
+    ).bind(user.id, new URL(request.url).hostname).first();
+    passkeys = p.n;
+  } catch (e) { console.error(e.message); }
+
   return json({
     ...base,
+    passkeys,
     user: { email: user.email, identities: results || [] },
     member,
     trial: await trialAvailable(env, user),
