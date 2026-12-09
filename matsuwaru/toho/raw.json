@@ -48543,5 +48543,124 @@
    "化物語",
    "邪神ちゃん"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/10/072417",
+  "articleDate": "2026-12-10",
+  "targetDate": "2026-12-09",
+  "postDate": "2026-12-08",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2130263642247716985",
+  "title": "12月9日のマルハン新宿東宝ビルまとめ✏️全系+末尾に9台並びと仕掛け盛りだくさん！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "末尾④（ジャグ・ハナ系）",
+    "matched": false,
+    "keyword": "幻の手羽先",
+    "chain": [
+     "幻の手羽先",
+     "まぼろ４～"
+    ],
+    "raw": "幻の手羽先→まぼろ４～",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "長蛇の列",
+    "chain": [
+     "長蛇の列",
+     "超だ",
+     "超革命"
+    ],
+    "raw": "長蛇の列→超だ→超革命",
+    "result": null
+   },
+   {
+    "machine": "スターハナハナ",
+    "matched": false,
+    "keyword": "夜",
+    "chain": [
+     "夜",
+     "星"
+    ],
+    "raw": "夜→星",
+    "result": null
+   },
+   {
+    "machine": "喰霊零",
+    "matched": false,
+    "keyword": "値段全部一の位が零",
+    "chain": [
+     "値段全部一の位が零",
+     "が零"
+    ],
+    "raw": "値段全部一の位が零→が零",
+    "result": null
+   },
+   {
+    "machine": "Sこのすば",
+    "matched": false,
+    "keyword": "キャベツ",
+    "chain": [
+     "キャベツ"
+    ],
+    "raw": "・キャベツ",
+    "result": null
+   },
+   {
+    "machine": "Sエウレカ",
+    "matched": false,
+    "keyword": "マンホールに桜",
+    "chain": [
+     "マンホールに桜",
+     "SAKURA",
+     "エウレカ"
+    ],
+    "raw": "マンホールに桜→SAKURA→エウレカ",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "ケバブサンドorケバブ丼",
+    "chain": [
+     "ケバブサンドorケバブ丼",
+     "選択"
+    ],
+    "raw": "ケバブサンドorケバブ丼→選択",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "敵情視察",
+    "chain": [
+     "敵情視察",
+     "敵城",
+     "甲鉄城"
+    ],
+    "raw": "敵情視察→敵城→甲鉄城",
+    "result": null
+   },
+   {
+    "machine": "グランベルム",
+    "matched": false,
+    "keyword": "コスパ〇",
+    "chain": [
+     "コスパ〇",
+     "〇",
+     "満月"
+    ],
+    "raw": "コスパ〇→〇→満月",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ヴヴヴ"
+  ]
  }
 ]
