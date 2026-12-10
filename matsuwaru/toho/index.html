@@ -40,6 +40,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);
 .site .mk{width:11px;height:18px;flex:0 0 auto;display:block;color:var(--sub)}
 .siterow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 5px}
 .ttl{font-size:18px;margin:0 0 12px;letter-spacing:.02em;line-height:1.35}
+.stabs{display:flex;gap:4px;margin:0 0 12px;padding:3px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px}
+.stabs a{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;
+  padding:7px 8px;border-radius:999px;white-space:nowrap}
+.stabs a.on{background:var(--accent);color:#fff}
 .navbtn{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--accent);
   border:1px solid var(--line);border-radius:999px;padding:5px 10px;
   text-decoration:none;white-space:nowrap;margin-top:1px}
@@ -305,9 +310,13 @@ body.memo-open .memoscrim{display:block}
       </svg>
     <span>みんなのスロット</span>
   </div>
-    <a class="navbtn" href="events">イベント傾向チェッカー →</a>
   </div>
   <h1 class="ttl">全台系まつわるチェッカー<span class="badge">マルハン東宝</span></h1>
+  <nav class="stabs" aria-label="ページ切り替え">
+    <a href="./" class="on" aria-current="page">まつわる逆引き</a>
+    <a href="events">イベント傾向</a>
+    <a href="yosou">本日の予想</a>
+  </nav>
   <div class="searchbox">
     <input id="q" type="search" enterkeyhint="search" autocomplete="off"
            placeholder="示唆の単語や機種名で検索">
@@ -722,6 +731,21 @@ if('serviceWorker' in navigator)
    一度閉じたら、そのidを見た記録として残し、同じidのうちは二度と出さない。 */
 const NEWS = [
   {
+    id: '2026-12-10-yosou',
+    yosou: true,   // 「本日の予想」がある店舗だけに出す
+    date: '2026年12月10日',
+    tag: 'feat',
+    title: '「本日の予想」タブができました',
+    lede: '店長のポストの言葉から連想した機種を、もとになった言葉と一緒に見られるタブを追加しました。',
+    points: [
+      'ページ上部で「まつわる逆引き」「イベント傾向」「本日の予想」を切り替えられます',
+      '連想した機種は、台数の多い順に並びます',
+      '連想の候補であり、当たりを保証するものではありません',
+    ],
+    url: './yosou',
+    linkLabel: '本日の予想を見る',
+  },
+  {
     id: '2026-10-21-php',
     date: '2026年10月21日',
     tag: 'info',
@@ -765,6 +789,7 @@ const NEWS = [
     ],
   },
 ];
+for (let i = NEWS.length - 1; i >= 0; i--) if (NEWS[i].yosou && !true) NEWS.splice(i, 1);
 const NEWS_SEEN_KEY = 'matsuwaru-news-seen-toho';
 
 function newsSeen(){
@@ -783,7 +808,7 @@ function checkNews(){
       <div class="newstitle">${esc(n.title)}</div>
       <p class="newslede">${esc(n.lede)}</p>
       ${n.points.length ? `<ul>${n.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-      ${n.url ? `<a class="newsgo" href="${n.url}" target="_blank" rel="noopener">${esc(n.linkLabel || 'くわしく見る')}</a>` : ''}
+      ${n.url ? `<a class="newsgo" href="${n.url}"${n.url.startsWith('./') ? '' : ' target="_blank" rel="noopener"'}>${esc(n.linkLabel || 'くわしく見る')}</a>` : ''}
     </div>`;
   document.getElementById('newsmodal').hidden = false;
 }

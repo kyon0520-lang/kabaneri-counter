@@ -33,6 +33,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);
 .ttl{font-size:18px;margin:0 0 12px;letter-spacing:.02em;line-height:1.35}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--accent);
   background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+.stabs{display:flex;gap:4px;margin:0 0 12px;padding:3px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px}
+.stabs a{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;
+  padding:7px 8px;border-radius:999px;white-space:nowrap}
+.stabs a.on{background:var(--accent);color:#fff}
 .back{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none}
 .mtabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:12px -20px -12px;
   overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -235,8 +240,11 @@ h2:first-of-type{margin-top:4px}
     </svg>
     <span>みんなのスロット</span>
   </div>
-  <h1 class="ttl">イベント傾向チェッカー<span class="badge">{{LABEL}}</span></h1>
-  <a class="back" href="./">← 示唆から検索する</a>
+  <h1 class="ttl">{{TITLE}}<span class="badge">{{LABEL}}</span></h1>
+  <nav class="stabs" aria-label="ページ切り替え">
+    <a href="./">まつわる逆引き</a>
+    <a href="events" class="on" aria-current="page">イベント傾向</a>
+{{YOSOUTAB}}  </nav>
   <div class="mtabs" id="ptabs" role="tablist">
     <button data-t="trend" class="on">イベント傾向</button>
     <button data-t="month">月間全系実施機種</button>

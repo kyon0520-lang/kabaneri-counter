@@ -29,6 +29,7 @@ PAGES = [
     ('カバネリ発光カウンタ', '/kabaneri-unato/'),
     ('東宝まつわるチェッカー', '/matsuwaru/toho/'),
     ('イベントチェッカー', '/matsuwaru/toho/events'),
+    ('本日の予想', '/matsuwaru/toho/yosou'),
 ]
 
 JST = timezone(timedelta(hours=9))
@@ -151,8 +152,8 @@ def build_report_md(target_date, records):
     lines.append('| ページ | PV | 前日比 | 訪問者数 | 前日比 |')
     lines.append('|---|---:|---|---:|---|')
     for label, path in PAGES:
-        curr = today['pages'][path]
-        prev_row = prev['pages'][path] if prev else None
+        curr = today['pages'].get(path, {'pageviews': 0, 'visits': 0})
+        prev_row = prev['pages'].get(path) if prev else None
         pv_diff = fmt_diff(curr['pageviews'], prev_row['pageviews'] if prev_row else None)
         v_diff = fmt_diff(curr['visits'], prev_row['visits'] if prev_row else None)
         lines.append('| %s | %d | %s | %d | %s |' % (
@@ -166,7 +167,7 @@ def build_report_md(target_date, records):
     lines.append('|' + '---|' * len(header))
     recent = [r for r in records if r['date'] <= target_date.isoformat()][-7:]
     for r in recent:
-        row = [r['date']] + [str(r['pages'][path]['pageviews']) for _, path in PAGES]
+        row = [r['date']] + [str(r['pages'][path]['pageviews']) if path in r['pages'] else '-' for _, path in PAGES]
         lines.append('| ' + ' | '.join(row) + ' |')
 
     lines.append('')
