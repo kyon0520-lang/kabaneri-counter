@@ -48662,5 +48662,135 @@
   "listed": [
    "ヴヴヴ"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/11/082048",
+  "articleDate": "2026-12-11",
+  "targetDate": "2026-12-10",
+  "postDate": "2026-12-09",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2130626061524140536",
+  "title": "12月10日のマルハン新宿東宝ビルまとめ✏️ゴージャグ3を筆頭に全系7機種の構成！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "インド",
+    "chain": [
+     "インド",
+     "象"
+    ],
+    "raw": "インド→象",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "野菜カレー",
+    "chain": [
+     "野菜カレー",
+     "野菜",
+     "サイ",
+     "つのっち"
+    ],
+    "raw": "野菜カレー→野菜→サイ→つのっち",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "12月10日",
+    "chain": [
+     "12月10日",
+     "ライゾウBD"
+    ],
+    "raw": "12月10日→ライゾウBD",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "雨よ降らないで",
+    "chain": [
+     "雨よ降らないで",
+     "渡辺美里",
+     "マイレボリューション",
+     "革命"
+    ],
+    "raw": "雨よ降らないで→渡辺美里→マイレボリューション→革命",
+    "result": null
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": false,
+    "keyword": "メニュー",
+    "chain": [
+     "メニュー",
+     "ニュー"
+    ],
+    "raw": "メニュー→ニュー",
+    "result": null
+   },
+   {
+    "machine": "サンダー",
+    "matched": false,
+    "keyword": "12月10日",
+    "chain": [
+     "12月10日",
+     "ライゾウBD",
+     "愛称：サンダー"
+    ],
+    "raw": "12月10日→ライゾウBD→愛称：サンダー",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "雨よ振らないで",
+    "chain": [
+     "雨よ振らないで",
+     "渡辺美里",
+     "My Revolution",
+     "ハイエボリューション"
+    ],
+    "raw": "雨よ振らないで→渡辺美里→My Revolution→ハイエボリューション",
+    "result": null
+   },
+   {
+    "machine": "アバサー",
+    "matched": false,
+    "keyword": "ウォー",
+    "chain": [
+     "ウォー",
+     "魚"
+    ],
+    "raw": "ウォー→魚",
+    "result": null
+   },
+   {
+    "machine": "バイオRE:2",
+    "matched": false,
+    "keyword": "雨",
+    "chain": [
+     "雨",
+     "傘",
+     "アンブレラ"
+    ],
+    "raw": "雨→傘→アンブレラ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ゴージャグ3",
+   "ヴヴヴ",
+   "ニューキンハナ",
+   "サンダー",
+   "エウレカ",
+   "アバサー",
+   "バイオRE:2"
+  ]
  }
 ]
