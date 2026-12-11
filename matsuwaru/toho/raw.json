@@ -48792,5 +48792,121 @@
    "アバサー",
    "バイオRE:2"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/12/073823",
+  "articleDate": "2026-12-12",
+  "targetDate": "2026-12-11",
+  "postDate": "2026-12-10",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2130988451227214086",
+  "title": "12月11日のマルハン新宿東宝ビルまとめ✏️鉄板の末尾ゾロ目に加え、全系複数！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "パン",
+    "chain": [
+     "パン",
+     "ドラゴンボール"
+    ],
+    "raw": "パン→ドラゴンボール",
+    "result": null
+   },
+   {
+    "machine": "モンハンサンブレイク",
+    "matched": false,
+    "keyword": "薬屋",
+    "chain": [
+     "薬屋",
+     "秘薬"
+    ],
+    "raw": "薬屋→秘薬",
+    "result": null
+   },
+   {
+    "machine": "星矢黄金",
+    "matched": false,
+    "keyword": "黄金チキン",
+    "chain": [
+     "黄金チキン",
+     "黄金十二宮"
+    ],
+    "raw": "黄金チキン→黄金十二宮",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "エレベーター",
+    "chain": [
+     "エレベーター",
+     "βテスター"
+    ],
+    "raw": "エレベーター→βテスター",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "マオマオ",
+    "chain": [
+     "マオマオ",
+     "毒と薬に異常なまでの執着",
+     "毒竜"
+    ],
+    "raw": "マオマオ→毒と薬に異常なまでの執着→毒竜",
+    "result": null
+   },
+   {
+    "machine": "バイオRE:2",
+    "matched": false,
+    "keyword": "薬屋",
+    "chain": [
+     "薬屋",
+     "薬",
+     "ハーブ"
+    ],
+    "raw": "薬屋→薬→ハーブ",
+    "result": null
+   },
+   {
+    "machine": "鏡",
+    "matched": false,
+    "keyword": "ほっとレモン",
+    "chain": [
+     "ほっとレモン",
+     "Hot",
+     "超Hotタイム"
+    ],
+    "raw": "ほっとレモン→Hot→超Hotタイム",
+    "result": null
+   },
+   {
+    "machine": "ギアスC.C.",
+    "matched": false,
+    "keyword": "レモン",
+    "chain": [
+     "レモン",
+     "CCレモン",
+     "C.C."
+    ],
+    "raw": "レモン→CCレモン→C.C.",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ドラハナ",
+   "モンハンサンブレイク",
+   "星矢黄金",
+   "SAO",
+   "防振り",
+   "バイオRE:2",
+   "鏡",
+   "ギアスC.C."
+  ]
  }
 ]
