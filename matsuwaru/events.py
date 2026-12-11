@@ -991,7 +991,7 @@ def card_say(p):
 
 cards = []
 for p in events:
-    cards.append({'key': p['key'], 'label': p['label'], 'sub': p.get('sub') or '',
+    cards.append({'key': p['key'], 'g': p['g'], 'label': p['label'], 'sub': p.get('sub') or '',
                   'match': p['match'], 'days': p['days'],
                   'say': card_say(p),
                   'top': [[r[0], r[1]] for r in p['top'][:3]],

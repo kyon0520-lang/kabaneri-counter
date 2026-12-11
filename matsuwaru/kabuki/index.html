@@ -631,11 +631,13 @@ document.addEventListener('click',e=>{
     if(m.monthday) return (d.getMonth()+1) === day;   // 月日ゾロ目（1/1・2/2…）
     return false;                        // 不定期は日付から判定できない
   };
-  // 日付ぴったりのイベント（21-27WEEK・月末最終日）を◯のつく日より優先する。
-  // 6/30 のように両方に当てはまる日があるため
+  // 同じ日に複数当てはまるときは、不定期イベント → 特別な日 → ◯のつく日 の順で選ぶ
+  // （event_defs.json の _優先順位 と同じ。12/12 は「12日」ではなく月日ゾロ目の日）
+  const PRIO = ['不定期イベント', '特別な日', '◯のつく日'];
+  const prio = p => { const i = PRIO.indexOf(p.g); return i < 0 ? PRIO.length : i; };
   const pick = (evs, d, sc) => {
     const hit = evs.filter(p => applies(p, d, sc));
-    return hit.find(p => !p.match.digit) || hit[0] || null;
+    return hit.sort((a, b) => prio(a) - prio(b))[0] || null;
   };
   const md = d => (d.getMonth()+1) + '/' + d.getDate();
   // 補足（「毎月1日」「大都、ハナハナ」など）は付けない。日付がすぐ隣にあり、

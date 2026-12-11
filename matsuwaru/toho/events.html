@@ -807,15 +807,17 @@ function render(D){
   let h = '';
 
   // 対象日に当てはまるものを最初から選んでおく
-  // 日付ぴったりのイベント（21-27WEEK・月末最終日）を◯のつく日より優先する。
-  // 6/30 のように両方に当てはまる日があるため（トップのカードと同じ判定）
-  const _hits = D.events.filter(p=>applies(p,target));
-  const hit = _hits.find(p=>!p.match.digit) || _hits[0];
+  // 同じ日に複数当てはまるときは、不定期イベント → 特別な日 → ◯のつく日 の順で選ぶ
+  // （トップのカードと同じ判定。12/12 は「12日」ではなく月日ゾロ目の日）
+  const PRIO = ['不定期イベント', '特別な日', '◯のつく日'];
+  const prio = p => { const i = PRIO.indexOf(p.g); return i < 0 ? PRIO.length : i; };
+  const _hits = D.events.filter(p=>applies(p,target)).sort((a,b)=>prio(a)-prio(b));
+  const hit = _hits[0];
   picked = (hit || D.events[0]).key;
   // 端末標準の選択（縦にスクロールできる）を使う
   const grp = (name, items) => items.length
     ? `<optgroup label="${name}">` + items.map(p=>
-        `<option value="${esc(p.key)}"${p.key===picked?' selected':''}>${applies(p,target)?'● ':''}${esc(fullLabel(p))}</option>`
+        `<option value="${esc(p.key)}"${p.key===picked?' selected':''}>${_hits.some(h=>h.key===p.key && prio(h)===prio(_hits[0]))?'● ':''}${esc(fullLabel(p))}</option>`
       ).join('') + `</optgroup>` : '';
   h += `<section id="pane-trend"><h2>イベントを選ぶ</h2>`;
   h += `<div class="pickbox"><select id="picker" aria-label="イベントを選ぶ">`
