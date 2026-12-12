@@ -42,6 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);
 main{padding:16px 20px 60px;max-width:560px;margin:0 auto}
 .yhead{margin:0 0 4px;font-size:12px;color:var(--sub)}
 .yev{font-size:16px;font-weight:700;margin:0 0 14px}
+.yevn{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.7;margin:-8px 2px 14px}
 .pick{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;margin:0 0 10px}
 .pick .r{display:flex;align-items:center;gap:8px;margin:0 0 4px}
 .lv{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
@@ -63,6 +64,8 @@ details.all summary{padding:12px 16px;font-size:13px;font-weight:700;cursor:poin
 .tb td.p{text-align:right;white-space:nowrap;font-weight:700}
 .tb .w{color:var(--sub);font-size:11.5px}
 .note{font-size:12px;color:var(--sub);margin:14px 2px 0;line-height:1.7}
+.memo{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 16px;margin:0 0 10px}
+.memo p{font-size:13px;line-height:1.7;margin:0 0 6px}.memo p:last-child{margin:0}.memo b{display:block;font-size:12px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -107,12 +110,16 @@ details.all summary{padding:12px 16px;font-size:13px;font-weight:700;cursor:poin
   const LV = {'本命':'l1','対抗':'l2'};
   function empty(msg){ $.innerHTML = '<div class="empty">' + msg + '</div>'; }
   fetch('data/yosou.json?x=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
+    // showFrom より前は、ひとつ前の予想（prev）を出す。prev がなければ「まだありません」
+    const sf = d && d.showFrom ? Date.parse(d.showFrom) : 0;
+    if (sf && Date.now() < sf) d = d.prev || null;
     // 今日より前の日付の予想は出さない（古い予想を新しく見せない）
     if (!d || !d.date || d.date < today || !d.picks || !d.picks.length)
       return empty('本日の予想は、まだありません。<br>示唆がそろい次第、ここに出します。');
     const label = d.date === today ? '本日' : md(d.date);
     let h = '<p class="yhead">' + esc(label) + 'の予想' + (d.updated ? '（' + esc(md(d.updated)) + ' 更新）' : '') + '</p>';
     if (d.event) h += '<p class="yev">' + esc(d.event) + '</p>';
+    if (d.eventNote) h += '<p class="yevn">' + esc(d.eventNote) + '</p>';
     h += '<p class="sec">連想した機種（多台数順・' + d.picks.length + '機種）</p>';
     h += d.picks.map(p =>
       '<div class="pick"><div class="r">' + (p.level ? '<span class="lv ' + (LV[p.level]||'') + '">' + esc(p.level) + '</span>' : '')
@@ -121,6 +128,8 @@ details.all summary{padding:12px 16px;font-size:13px;font-weight:700;cursor:poin
       + (p.pct != null ? '<span class="pc">' + esc(p.pct) + '%</span>' : '') + '</div>'
       + (p.src ? '<p class="src"><b>示唆</b>' + esc(p.src) + '</p>' : '')
       + (p.reason ? '<p class="why">' + esc(p.reason) + '</p>' : '') + '</div>').join('');
+    if (d.memo && d.memo.length)
+      h += '<p class="sec">備考</p><div class="memo">' + d.memo.map(m => '<p><b>' + esc(m.t) + '</b>' + [].concat(m.v).map(esc).join('<br>') + '</p>').join('') + '</div>';
     if (d.all && d.all.length)
       h += '<details class="all"><summary>これまでに出した全機種（多台数順・' + d.all.length + '機種）</summary><table class="tb">'
         + d.all.map(p => '<tr><td class="n">' + esc(p.units) + '台</td><td><b>' + esc(p.machine) + '</b><div class="w">' + esc(p.src||'') + (p.reason ? '。' + esc(p.reason) : '') + '</div></td><td class="p">' + esc(p.pct) + '%</td></tr>').join('')
