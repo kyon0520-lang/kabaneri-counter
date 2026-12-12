@@ -48908,5 +48908,210 @@
    "鏡",
    "ギアスC.C."
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/13/073206",
+  "articleDate": "2026-12-13",
+  "targetDate": "2026-12-12",
+  "postDate": "2026-12-11",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2131350928637022430",
+  "title": "12月12日のマルハン新宿東宝ビルまとめ✏️月ゾロ鉄板の末尾ゾロ目に加え12機種の全系！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "明治",
+    "chain": [
+     "明治",
+     "マーブル",
+     "ブルマ",
+     "ドラゴンボール"
+    ],
+    "raw": "明治→マーブル→ブルマ→ドラゴンボール",
+    "result": null
+   },
+   {
+    "machine": "真打吉宗",
+    "matched": false,
+    "keyword": "12月12日",
+    "chain": [
+     "12月12日",
+     "12台機種"
+    ],
+    "raw": "12月12日→12台機種",
+    "result": null
+   },
+   {
+    "machine": "真打吉宗",
+    "matched": false,
+    "keyword": "レモン",
+    "chain": [
+     "レモン",
+     "米津",
+     "米",
+     "米将軍"
+    ],
+    "raw": "レモン→米津→米→米将軍",
+    "result": null
+   },
+   {
+    "machine": "インデックス2",
+    "matched": false,
+    "keyword": "レベル5",
+    "chain": [
+     "レベル5",
+     "学園都市"
+    ],
+    "raw": "レベル5→学園都市",
+    "result": null
+   },
+   {
+    "machine": "ミスター",
+    "matched": false,
+    "keyword": "イチゴ",
+    "chain": [
+     "イチゴ",
+     "黒崎一護",
+     "黒"
+    ],
+    "raw": "イチゴ→黒崎一護→黒",
+    "result": null
+   },
+   {
+    "machine": "からくり",
+    "matched": false,
+    "keyword": "ショートケーキ一ショー",
+    "chain": [
+     "ショートケーキ一ショー",
+     "劇"
+    ],
+    "raw": "ショートケーキ一ショー→劇",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "無変換（キーボード）",
+    "chain": [
+     "無変換（キーボード）",
+     "変換",
+     "小役変換"
+    ],
+    "raw": "無変換（キーボード）→変換→小役変換",
+    "result": null
+   },
+   {
+    "machine": "SBJ",
+    "matched": false,
+    "keyword": "イチゴ",
+    "chain": [
+     "イチゴ",
+     "黒崎一護",
+     "黒"
+    ],
+    "raw": "イチゴ→黒崎一護→黒",
+    "result": null
+   },
+   {
+    "machine": "SBJ",
+    "matched": false,
+    "keyword": "超ハードグミ",
+    "chain": [
+     "超ハードグミ",
+     "超",
+     "スーパー"
+    ],
+    "raw": "超ハードグミ→超→スーパー",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "キュン",
+    "chain": [
+     "キュン",
+     "きゅんきゅんバルーン"
+    ],
+    "raw": "キュン→きゅんきゅんバルーン",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "エントランス",
+    "chain": [
+     "エントランス",
+     "トランス"
+    ],
+    "raw": "エントランス→トランス",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "のり",
+    "chain": [
+     "のり",
+     "海苔",
+     "海藻",
+     "回想"
+    ],
+    "raw": "のり→海苔→海藻→回想",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "超ハードグミ",
+    "chain": [
+     "超ハードグミ",
+     "かたい"
+    ],
+    "raw": "超ハードグミ→かたい",
+    "result": null
+   },
+   {
+    "machine": "バイオRE:2",
+    "matched": false,
+    "keyword": "カロリーメイト",
+    "chain": [
+     "カロリーメイト",
+     "大塚製薬",
+     "製薬会社",
+     "アンブレラ社"
+    ],
+    "raw": "カロリーメイト→大塚製薬→製薬会社→アンブレラ社",
+    "result": null
+   },
+   {
+    "machine": "ギアスC.C.",
+    "matched": false,
+    "keyword": "カレンダー",
+    "chain": [
+     "カレンダー",
+     "カレンだ！"
+    ],
+    "raw": "カレンダー→カレンだ！",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ドラハナ",
+   "真打吉宗",
+   "インデックス2",
+   "ミスター",
+   "からくり",
+   "リコリコ",
+   "SBJ",
+   "ToLOVEる",
+   "Sカバネリ",
+   "防振り",
+   "バイオRE:2",
+   "ギアスC.C."
+  ]
  }
 ]
