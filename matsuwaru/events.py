@@ -552,6 +552,7 @@ def match_dates(mt, key, group):
     return sorted(set(ds))
 
 events = []
+upcoming = []   # 予定（schedule.json）はあるが、まだ実績のない新イベント
 for group, items in DEFS.items():
     if group.startswith('_'): continue
     for it in items:
@@ -560,7 +561,12 @@ for group, items in DEFS.items():
         if it.get('since'):
             ds = [d for d in ds if d >= it['since']]
         p = profile(ds, it['label'])
-        if not p: continue
+        if not p:
+            if any(it['key'] in ks for ks in SCHED.values()):
+                upcoming.append({'key': it['key'], 'g': group, 'label': it['label'],
+                                 'sub': it.get('sub', ''), 'match': it['match'],
+                                 'days': 0, 'top': []})
+            continue
         p.update({'g': group, 'key': it['key'], 'sub': it.get('sub', ''),
                   'match': it['match']})
         p['dates'] = ds
@@ -928,7 +934,7 @@ out = {'generated': today.isoformat(), 'totalDays': tot,
        'sjugAll': smalljug_share(alldays),
        'threeAll': THREE_ALL,
        'tenAll': ten_share(alldays),
-       'events': events, 'thisMonth': thismonth,
+       'events': events, 'upcoming': upcoming, 'thisMonth': thismonth,
        'schedule': {d: sorted(ks) for d, ks in SCHED.items()}}
 _json.dump(out, open(B + '/data/events.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
@@ -996,6 +1002,10 @@ for p in events:
                   'say': card_say(p),
                   'top': [[r[0], r[1]] for r in p['top'][:3]],
                   'all': len(p['top'])})
+for p in upcoming:
+    cards.append({'key': p['key'], 'g': p['g'], 'label': p['label'], 'sub': p['sub'],
+                  'match': p['match'], 'days': 0,
+                  'say': '初開催のため、データはまだありません', 'top': [], 'all': 0})
 lead_out = {'generated': today.isoformat(), 'events': cards,
             'schedule': {d: sorted(ks) for d, ks in SCHED.items()}}
 _json.dump(lead_out, open(B + '/data/lead.json', 'w'), ensure_ascii=False, separators=(',', ':'))

@@ -675,11 +675,11 @@ document.addEventListener('click',e=>{
           <div class="thd"><span class="lab">${lab}</span>
             <span class="meta">${md(d)}・${[p, ...co].map(x => esc(x.label)).join('＋')}</span></div>
           <p class="tsay">${esc(p.say)}</p>
-          <div class="trank">${rows}</div>
+          ${rows ? `<div class="trank">${rows}</div>` : ''}
           ${co.map(x => `<div class="tco"><div class="h">同時開催：${esc(x.label)}</div>
             <p>${esc(x.say)}</p>
             <div class="m">${x.top.slice(0, 3).map(t => `${esc(t[0])} ${t[1]}/${x.days}回`).join('・')}</div></div>`).join('')}
-          <div class="tgo"><div class="t">続きを読む<em>系統・台数帯・過去の全系${p.all}機種</em></div>
+          <div class="tgo"><div class="t">続きを読む${p.days ? `<em>系統・台数帯・過去の全系${p.all}機種</em>` : ''}</div>
             <span class="ar">→</span></div>
         </div></a>
       </div>`;

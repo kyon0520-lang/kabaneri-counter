@@ -591,6 +591,8 @@ function sizeBlock(z, all, p, D){
 }
 
 function detail(p){
+  // まだ一度も開催していない新イベント
+  if(!p.days) return `<div class="card detail"><p class="note" style="margin:0">初開催のため、データはまだありません。</p></div>`;
   const ms = p.top.length
     ? `<div class="ms">${topChips(p.top, !p.small, p.days)}</div>`
       + (p.top.length > 3
@@ -796,6 +798,7 @@ function drawPicked(){
 
 function render(D){
   DB = D;
+  D.events = D.events.concat(D.upcoming || []);
   // 示唆のポストは20:30ごろ。それ以降は翌営業日が対象になり、
   // 日付をまたぐと同じ日が「今日」に変わる（対象の日は変わらない）
   const now = new Date();
