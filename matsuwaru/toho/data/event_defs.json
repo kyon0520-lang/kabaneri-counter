@@ -213,6 +213,13 @@
   ],
   "不定期イベント": [
     {
+      "key": "iakakuro",
+      "label": "あかくろまる",
+      "match": {
+        "irregular": "あかくろまる"
+      }
+    },
+    {
       "key": "w23",
       "label": "やばたにえん",
       "match": {
