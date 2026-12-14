@@ -49238,5 +49238,147 @@
    "グランベルム",
    "リゼロ"
   ]
+ },
+ {
+  "events": [
+   "エグち"
+  ],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/15/072559",
+  "articleDate": "2026-12-15",
+  "targetDate": "2026-12-14",
+  "postDate": "2026-12-13",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2132075652748571088",
+  "title": "12月14日のマルハン新宿東宝ビルまとめ✏️多台数の3機種をはじめ全系特化のエグち！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "マイジャグV",
+    "matched": false,
+    "keyword": "ごはん",
+    "chain": [
+     "ごはん",
+     "米（マイ）"
+    ],
+    "raw": "ごはん→米（マイ）",
+    "result": null
+   },
+   {
+    "machine": "キンハナ",
+    "matched": false,
+    "keyword": "ゴールデン",
+    "chain": [
+     "ゴールデン",
+     "キン"
+    ],
+    "raw": "ゴールデン→キン",
+    "result": null
+   },
+   {
+    "machine": "SAOⅡ",
+    "matched": false,
+    "keyword": "デス・ガン撃破記念日",
+    "chain": [
+     "デス・ガン撃破記念日"
+    ],
+    "raw": "・デス・ガン撃破記念日",
+    "result": null
+   },
+   {
+    "machine": "SAOⅡ",
+    "matched": false,
+    "keyword": "週のハジマリ",
+    "chain": [
+     "週のハジマリ",
+     "スタート",
+     "リンクスタート"
+    ],
+    "raw": "週のハジマリ→スタート→リンクスタート",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "デス・ガン撃破記念日",
+    "chain": [
+     "デス・ガン撃破記念日"
+    ],
+    "raw": "・デス・ガン撃破記念日",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "週のハジマリ",
+    "chain": [
+     "週のハジマリ",
+     "スタート",
+     "リンクスタート"
+    ],
+    "raw": "週のハジマリ→スタート→リンクスタート",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "増台機種",
+    "chain": [
+     "増台機種"
+    ],
+    "raw": "・増台機種",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "選択肢",
+    "chain": [
+     "選択肢",
+     "選択"
+    ],
+    "raw": "選択肢→選択",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "減台機種",
+    "chain": [
+     "減台機種"
+    ],
+    "raw": "・減台機種",
+    "result": null
+   },
+   {
+    "machine": "番長ZERO",
+    "matched": false,
+    "keyword": "導入台",
+    "chain": [
+     "導入台"
+    ],
+    "raw": "・導入台",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "導入台",
+    "chain": [
+     "導入台"
+    ],
+    "raw": "・導入台",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "マイジャグV",
+   "キンハナ",
+   "SAOⅡ",
+   "SAO",
+   "Sカバネリ",
+   "番長ZERO",
+   "新鬼武者2"
+  ]
  }
 ]
