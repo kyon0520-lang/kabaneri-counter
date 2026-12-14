@@ -49113,5 +49113,130 @@
    "バイオRE:2",
    "ギアスC.C."
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/14/083442",
+  "articleDate": "2026-12-14",
+  "targetDate": "2026-12-13",
+  "postDate": "2026-12-12",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2131713656765452424",
+  "title": "12月13日のマルハン新宿東宝ビルまとめ✏️ファンキー2を中心に全系複数、さらに3台並びあり！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ファンキー2",
+    "matched": false,
+    "keyword": "31分投稿",
+    "chain": [
+     "31分投稿",
+     "ワン🐶"
+    ],
+    "raw": "31分投稿→ワン🐶",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "レシート卓番11",
+    "chain": [
+     "レシート卓番11",
+     "11台機種"
+    ],
+    "raw": "レシート卓番11→11台機種",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "パリパリ",
+    "chain": [
+     "パリパリ",
+     "同じ言葉繰り返し",
+     "ハナハナ"
+    ],
+    "raw": "パリパリ→同じ言葉繰り返し→ハナハナ",
+    "result": null
+   },
+   {
+    "machine": "北斗",
+    "matched": false,
+    "keyword": "缶詰",
+    "chain": [
+     "缶詰",
+     "缶"
+    ],
+    "raw": "缶詰→缶",
+    "result": null
+   },
+   {
+    "machine": "アレックス",
+    "matched": false,
+    "keyword": "パリパリチキン",
+    "chain": [
+     "パリパリチキン",
+     "鳥"
+    ],
+    "raw": "パリパリチキン→鳥",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "17店舗",
+    "chain": [
+     "17店舗",
+     "セブン"
+    ],
+    "raw": "17店舗→セブン",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "マルっとWAVE",
+    "chain": [
+     "マルっとWAVE",
+     "WAVE",
+     "波"
+    ],
+    "raw": "マルっとWAVE→WAVE→波",
+    "result": null
+   },
+   {
+    "machine": "グランベルム",
+    "matched": false,
+    "keyword": "ポークカレー",
+    "chain": [
+     "ポークカレー",
+     "豚",
+     "とんかつマン"
+    ],
+    "raw": "ポークカレー→豚→とんかつマン",
+    "result": null
+   },
+   {
+    "machine": "リゼロ",
+    "matched": false,
+    "keyword": "12月13日双子の日",
+    "chain": [
+     "12月13日双子の日",
+     "レムラム"
+    ],
+    "raw": "12月13日双子の日→レムラム",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ファンキー2",
+   "ドラハナ",
+   "北斗",
+   "アレックス",
+   "エウレカ",
+   "グランベルム",
+   "リゼロ"
+  ]
  }
 ]

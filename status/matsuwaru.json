@@ -1,10 +1,10 @@
 {
  "stores": {
   "toho": {
-   "latestArticle": "2026-12-13",
-   "latestDay": "2026-12-12",
-   "machines": 12,
-   "data": "56b9573b7541",
+   "latestArticle": "2026-12-14",
+   "latestDay": "2026-12-13",
+   "machines": 7,
+   "data": "1abd517c3e60",
    "problems": [],
    "sync": [],
    "pending": []
