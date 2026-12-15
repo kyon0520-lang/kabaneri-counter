@@ -49380,5 +49380,91 @@
    "番長ZERO",
    "新鬼武者2"
   ]
+ },
+ {
+  "events": [
+   "あかまる取材"
+  ],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/16/073825",
+  "articleDate": "2026-12-16",
+  "targetDate": "2026-12-15",
+  "postDate": "2026-12-14",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2132438002949558670",
+  "title": "12月15日のマルハン新宿東宝ビルまとめ✏️全系だけで92台分のド派手な仕掛け！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ネオアイムEX",
+    "matched": false,
+    "keyword": "我聞",
+    "chain": [
+     "我聞",
+     "我",
+     "アイム",
+     "ネオアイム"
+    ],
+    "raw": "我聞→我→アイム→ネオアイム",
+    "result": null
+   },
+   {
+    "machine": "東京喰種",
+    "matched": false,
+    "keyword": "あかまる",
+    "chain": [
+     "あかまる",
+     "赤",
+     "赫眼",
+     "東京喰種"
+    ],
+    "raw": "あかまる→赤→ 赫眼→東京喰種",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "キッコーマン",
+    "chain": [
+     "キッコーマン",
+     "亀",
+     "防振り"
+    ],
+    "raw": "キッコーマン→亀→防振り",
+    "result": null
+   },
+   {
+    "machine": "アバサー",
+    "matched": false,
+    "keyword": "角煮カレー",
+    "chain": [
+     "角煮カレー",
+     "角2",
+     "角から2台",
+     "アバサー"
+    ],
+    "raw": "角煮カレー→角2→角から2台→アバサー",
+    "result": null
+   },
+   {
+    "machine": "モンハンライズ",
+    "matched": false,
+    "keyword": "我聞",
+    "chain": [
+     "我聞",
+     "聞の字が扉で半分",
+     "モンハン"
+    ],
+    "raw": "我聞→聞の字が扉で半分→モンハン",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ネオアイムEX",
+   "東京喰種",
+   "防振り",
+   "アバサー",
+   "モンハンライズ"
+  ]
  }
 ]
