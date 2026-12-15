@@ -149,6 +149,11 @@ details.all summary{padding:12px 16px;font-size:13px;font-weight:700;cursor:poin
       + (p.pct != null ? '<span class="pc">' + esc(p.pct) + '%</span>' : '') + '</div>'
       + (p.src ? '<p class="src"><b>示唆</b>' + esc(p.src) + '</p>' : '')
       + (p.reason ? '<p class="why">' + esc(p.reason) + '</p>' : '') + '</div>').join('');
+    if (d.tails && d.tails.length)
+      h += '<p class="sec">' + esc(d.tailsTitle || 'アナザー末尾の予想') + '</p>' + d.tails.map(t =>
+        '<div class="pick"><div class="r"><span class="nm">' + esc(t.tail) + '</span></div>'
+        + (t.src ? '<p class="src"><b>示唆</b>' + esc(t.src) + '</p>' : '')
+        + (t.reason ? '<p class="why">' + esc(t.reason) + '</p>' : '') + '</div>').join('');
     if (d.memo && d.memo.length)
       h += '<p class="sec">備考</p><div class="memo">' + d.memo.map(m => '<p><b>' + esc(m.t) + '</b>' + [].concat(m.v).map(esc).join('<br>') + '</p>').join('') + '</div>';
     if (d.all && d.all.length)
