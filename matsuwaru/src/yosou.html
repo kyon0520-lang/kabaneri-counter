@@ -174,11 +174,17 @@ details.all summary{padding:12px 16px;font-size:13px;font-weight:700;cursor:poin
   const lab = d => { const [y,m,dd] = d.split('-'); return (+m) + '/' + (+dd) + '（' + WD[new Date(+y, m-1, +dd).getDay()] + '）'; };
   Promise.all([
     fetch('data/yosou_history.json?x=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null),
-    fetch('data/events.json?x=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null)
-  ]).then(([hs, ev]) => {
+    fetch('data/events.json?x=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null),
+    fetch('data/yosou.json?x=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([hs, ev, cur]) => {
     // 今日以降の日付は「本日の予想」に出ているので、タブには昨日までを出す
     const today = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10);
-    const items = (hs && hs.items || []).filter(it => it.date < today);
+    const all = (hs && hs.items || []).slice();
+    // 次の予想を出すまでは、日付の過ぎた予想は yosou.json に残ったまま。それも答え合わせに並べる
+    [cur, cur && cur.prev].forEach(y => {
+      if (y && y.date && y.picks && y.picks.length && !all.some(it => it.date === y.date)) all.push(y);
+    });
+    const items = all.filter(it => it.date < today).sort((a, b) => a.date < b.date ? 1 : -1);
     if (!items.length) return;
     const ans = {};
     (ev && ev.events || []).forEach(e => (e.byDate || []).forEach(([d, ms]) => {
