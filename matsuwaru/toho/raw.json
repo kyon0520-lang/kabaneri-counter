@@ -49466,5 +49466,125 @@
    "アバサー",
    "モンハンライズ"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/17/081950",
+  "articleDate": "2026-12-17",
+  "targetDate": "2026-12-16",
+  "postDate": "2026-12-15",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2132800390790045875",
+  "title": "12月16日のマルハン新宿東宝ビルまとめ✏️鉄板の末尾⑥+アナザー末尾+全系の構成！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "アナザー末尾⑦",
+    "matched": false,
+    "keyword": "盆の上に器が7個",
+    "chain": [
+     "盆の上に器が7個"
+    ],
+    "raw": "・盆の上に器が7個",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "クルミ誕生日",
+    "chain": [
+     "クルミ誕生日"
+    ],
+    "raw": "・クルミ誕生日",
+    "result": null
+   },
+   {
+    "machine": "Lディスク",
+    "matched": false,
+    "keyword": "３羽",
+    "chain": [
+     "３羽",
+     "サンバ",
+     "ミア"
+    ],
+    "raw": "３羽→サンバ→ミア",
+    "result": null
+   },
+   {
+    "machine": "Lディスク",
+    "matched": false,
+    "keyword": "ごはんの器の蓋がディスク（レコード）に見える",
+    "chain": [
+     "ごはんの器の蓋がディスク（レコード）に見える"
+    ],
+    "raw": "・ごはんの器の蓋がディスク（レコード）に見える",
+    "result": null
+   },
+   {
+    "machine": "シェイク",
+    "matched": false,
+    "keyword": "厚切り銀鮭",
+    "chain": [
+     "厚切り銀鮭",
+     "鮭"
+    ],
+    "raw": "厚切り銀鮭→鮭",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者3",
+    "matched": false,
+    "keyword": "たまには",
+    "chain": [
+     "たまには",
+     "玉"
+    ],
+    "raw": "たまには→玉",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "たまには",
+    "chain": [
+     "たまには",
+     "玉"
+    ],
+    "raw": "たまには→玉",
+    "result": null
+   },
+   {
+    "machine": "戦国恋姫",
+    "matched": false,
+    "keyword": "激動",
+    "chain": [
+     "激動",
+     "戦国時代"
+    ],
+    "raw": "激動→戦国時代",
+    "result": null
+   },
+   {
+    "machine": "リゼロ2nd",
+    "matched": false,
+    "keyword": "あっち行ったりこっち行ったり",
+    "chain": [
+     "あっち行ったりこっち行ったり",
+     "死に戻り"
+    ],
+    "raw": "あっち行ったりこっち行ったり→死に戻り",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "リコリコ",
+   "Lディスク",
+   "シェイク",
+   "新鬼武者3",
+   "新鬼武者2",
+   "戦国恋姫",
+   "リゼロ2nd"
+  ]
  }
 ]
