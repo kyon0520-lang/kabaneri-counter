@@ -1,6 +1,33 @@
 {
   "notices": [
     {
+      "id": "update-kabaneri-1.3.5",
+      "apps": [
+        "kabaneri"
+      ],
+      "maxVersion": "1.3.4",
+      "from": "2026-12-18",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "新しいバージョンが出ています",
+      "body": "ご要望の多かった「1つ戻るボタン」を追加しました。\n\n・押し間違えたとき、カードごとに1つ戻せます\n\nApp Storeで「アップデート」を\n押してください。",
+      "buttonLabel": "App Storeを開く",
+      "url": "https://apps.apple.com/jp/app/id6834330259"
+    },
+    {
+      "id": "whatsnew-kabaneri-1.3.5",
+      "apps": [
+        "kabaneri"
+      ],
+      "minVersion": "1.3.5",
+      "maxVersion": "1.3.5",
+      "from": "2026-12-18",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "アップデートしました",
+      "body": "ご要望の多かった「1つ戻るボタン」を追加しました。\n\n・各カードの下に、直前の操作と「戻る」ボタンを出しました\n・押し間違えたら、新しい順に1つずつ戻せます"
+    },
+    {
       "id": "update-banchou-1.0.2",
       "apps": [
         "banchou"
