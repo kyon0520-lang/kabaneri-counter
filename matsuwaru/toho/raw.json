@@ -49586,5 +49586,166 @@
    "戦国恋姫",
    "リゼロ2nd"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/18/073547",
+  "articleDate": "2026-12-18",
+  "targetDate": "2026-12-17",
+  "postDate": "2026-12-16",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2133162831310917869",
+  "title": "12月17日のマルハン新宿東宝ビルまとめ✏️全系9機種で圧倒的な仕掛けの数！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ヴヴヴ2",
+    "matched": false,
+    "keyword": "神がかっている",
+    "chain": [
+     "神がかっている",
+     "カミツキ",
+     "神憑き"
+    ],
+    "raw": "神がかっている→カミツキ→神憑き",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ2",
+    "matched": false,
+    "keyword": "写真に２F…「２」",
+    "chain": [
+     "写真に２F…「２」"
+    ],
+    "raw": "・写真に２F…「２」",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "サイゼリア",
+    "chain": [
+     "サイゼリア",
+     "サイ",
+     "つのっち"
+    ],
+    "raw": "サイゼリア→サイ→つのっち",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "昼過ぎ",
+    "chain": [
+     "昼過ぎ",
+     "午後",
+     "ゴゴ"
+    ],
+    "raw": "昼過ぎ→午後→ゴゴ",
+    "result": null
+   },
+   {
+    "machine": "キンハナ",
+    "matched": false,
+    "keyword": "ウォーキング",
+    "chain": [
+     "ウォーキング",
+     "キング"
+    ],
+    "raw": "ウォーキング→キング",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ドリア",
+    "chain": [
+     "ドリア",
+     "ドドリア",
+     "ドラゴンボール"
+    ],
+    "raw": "ドリア→ドドリア→ドラゴンボール",
+    "result": null
+   },
+   {
+    "machine": "スタハナ",
+    "matched": false,
+    "keyword": "タマネギ",
+    "chain": [
+     "タマネギ",
+     "オニオン（メーカー）"
+    ],
+    "raw": "タマネギ→オニオン（メーカー）",
+    "result": null
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": false,
+    "keyword": "ウォーキング",
+    "chain": [
+     "ウォーキング",
+     "キング"
+    ],
+    "raw": "ウォーキング→キング",
+    "result": null
+   },
+   {
+    "machine": "北斗",
+    "matched": false,
+    "keyword": "7にまつわる",
+    "chain": [
+     "7にまつわる",
+     "北斗七星"
+    ],
+    "raw": "7にまつわる→北斗七星",
+    "result": null
+   },
+   {
+    "machine": "獣王",
+    "matched": false,
+    "keyword": "サイゼ",
+    "chain": [
+     "サイゼ",
+     "サイ",
+     "サバンナ"
+    ],
+    "raw": "サイゼ→サイ→サバンナ",
+    "result": null
+   },
+   {
+    "machine": "獣王",
+    "matched": false,
+    "keyword": "ウォーキング",
+    "chain": [
+     "ウォーキング",
+     "王"
+    ],
+    "raw": "ウォーキング→王",
+    "result": null
+   },
+   {
+    "machine": "炎炎2",
+    "matched": false,
+    "keyword": "変わらない美味しさ",
+    "chain": [
+     "変わらない美味しさ",
+     "永遠（延々）"
+    ],
+    "raw": "変わらない美味しさ→永遠（延々）",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ヴヴヴ2",
+   "ゴージャグ3",
+   "キンハナ",
+   "ドラハナ",
+   "スタハナ",
+   "ニューキンハナ",
+   "北斗",
+   "獣王",
+   "炎炎2"
+  ]
  }
 ]
