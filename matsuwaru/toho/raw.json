@@ -49747,5 +49747,112 @@
    "獣王",
    "炎炎2"
   ]
+ },
+ {
+  "events": [
+   "あかまる取材"
+  ],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/19/072028",
+  "articleDate": "2026-12-19",
+  "targetDate": "2026-12-18",
+  "postDate": "2026-12-17",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2133525224700387340",
+  "title": "12月18日のマルハン新宿東宝ビルまとめ✏️多台数の全系挙動が揃い踏み！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "Lカバネリ",
+    "matched": false,
+    "keyword": "名前付いてるんでしょうか",
+    "chain": [
+     "名前付いてるんでしょうか",
+     "無名"
+    ],
+    "raw": "名前付いてるんでしょうか→無名",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ジャイアントコーン",
+    "chain": [
+     "ジャイアントコーン",
+     "ジャイアン",
+     "ドラえもん"
+    ],
+    "raw": "ジャイアントコーン→ジャイアン→ドラえもん",
+    "result": null
+   },
+   {
+    "machine": "ゴジエヴァ2",
+    "matched": false,
+    "keyword": "予報",
+    "chain": [
+     "予報",
+     "予告",
+     "エヴァ"
+    ],
+    "raw": "予報→予告→エヴァ",
+    "result": null
+   },
+   {
+    "machine": "バーサス",
+    "matched": false,
+    "keyword": "紅しょうが",
+    "chain": [
+     "紅しょうが",
+     "紅",
+     "X JAPAN"
+    ],
+    "raw": "紅しょうが→紅→X JAPAN",
+    "result": null
+   },
+   {
+    "machine": "ゾンサガ",
+    "matched": false,
+    "keyword": "親子丼",
+    "chain": [
+     "親子丼",
+     "とり",
+     "とり放題"
+    ],
+    "raw": "親子丼→とり→とり放題",
+    "result": null
+   },
+   {
+    "machine": "グランベルム",
+    "matched": false,
+    "keyword": "豚まん",
+    "chain": [
+     "豚まん",
+     "豚",
+     "とんかつマン"
+    ],
+    "raw": "豚まん→豚→とんかつマン",
+    "result": null
+   },
+   {
+    "machine": "青ブタ",
+    "matched": false,
+    "keyword": "豚まん",
+    "chain": [
+     "豚まん",
+     "ブタ"
+    ],
+    "raw": "豚まん→ブタ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "Lカバネリ",
+   "ドラハナ",
+   "ゴジエヴァ2",
+   "バーサス",
+   "ゾンサガ",
+   "グランベルム",
+   "青ブタ"
+  ]
  }
 ]
