@@ -49854,5 +49854,203 @@
    "グランベルム",
    "青ブタ"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/20/071749",
+  "articleDate": "2026-12-20",
+  "targetDate": "2026-12-19",
+  "postDate": "2026-12-18",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2133887680765473189",
+  "title": "12月19日のマルハン新宿東宝ビルまとめ✏️全系はもちろん、⑨のつく日は末尾仕掛けと9台並びあり！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "末尾⑤（ジャグ・ハナ系）",
+    "matched": false,
+    "keyword": "餃子4個付きセット",
+    "chain": [
+     "餃子4個付きセット"
+    ],
+    "raw": "・餃子4個付きセット",
+    "result": null
+   },
+   {
+    "machine": "ハッピーVⅢ",
+    "matched": false,
+    "keyword": "いったん",
+    "chain": [
+     "いったん",
+     "尻尾",
+     "オッポ"
+    ],
+    "raw": "いったん→尻尾→オッポ",
+    "result": null
+   },
+   {
+    "machine": "ハッピーVⅢ",
+    "matched": false,
+    "keyword": "感激",
+    "chain": [
+     "感激",
+     "うれしい",
+     "ハッピー"
+    ],
+    "raw": "感激→うれしい→ハッピー",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "ミーティング",
+    "chain": [
+     "ミーティング",
+     "会議",
+     "攻略会議"
+    ],
+    "raw": "ミーティング→会議→攻略会議",
+    "result": null
+   },
+   {
+    "machine": "SAO",
+    "matched": false,
+    "keyword": "オフこそオンだろ",
+    "chain": [
+     "オフこそオンだろ",
+     "スイッチ"
+    ],
+    "raw": "オフこそオンだろ→スイッチ",
+    "result": null
+   },
+   {
+    "machine": "スターハナハナ",
+    "matched": false,
+    "keyword": "ポスター",
+    "chain": [
+     "ポスター",
+     "スター"
+    ],
+    "raw": "ポスター→スター",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "2分後",
+    "chain": [
+     "2分後",
+     "2台機種"
+    ],
+    "raw": "2分後→2台機種",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "小次郎",
+    "chain": [
+     "小次郎",
+     "物干し竿",
+     "棒"
+    ],
+    "raw": "小次郎→物干し竿→棒",
+    "result": null
+   },
+   {
+    "machine": "デビルメイクライ5",
+    "matched": false,
+    "keyword": "ひとり飯",
+    "chain": [
+     "ひとり飯",
+     "ぼっち",
+     "悲しい",
+     "泣く",
+     "クライ"
+    ],
+    "raw": "ひとり飯→ぼっち→悲しい→泣く→クライ",
+    "result": null
+   },
+   {
+    "machine": "デビルメイクライ5",
+    "matched": false,
+    "keyword": "2分後",
+    "chain": [
+     "2分後",
+     "2台機種"
+    ],
+    "raw": "2分後→2台機種",
+    "result": null
+   },
+   {
+    "machine": "かのかり",
+    "matched": false,
+    "keyword": "ブラックペッパーの蓋の穴の数",
+    "chain": [
+     "ブラックペッパーの蓋の穴の数",
+     "7個",
+     "ななかりドリーム"
+    ],
+    "raw": "ブラックペッパーの蓋の穴の数→7個→ななかりドリーム",
+    "result": null
+   },
+   {
+    "machine": "かのかり",
+    "matched": false,
+    "keyword": "2分後",
+    "chain": [
+     "2分後",
+     "2台機種"
+    ],
+    "raw": "2分後→2台機種",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者3",
+    "matched": false,
+    "keyword": "オガ",
+    "chain": [
+     "オガ",
+     "オーガ",
+     "鬼"
+    ],
+    "raw": "オガ→オーガ→鬼",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者3",
+    "matched": false,
+    "keyword": "2分後",
+    "chain": [
+     "2分後",
+     "2台機種"
+    ],
+    "raw": "2分後→2台機種",
+    "result": null
+   },
+   {
+    "machine": "青ブタ",
+    "matched": false,
+    "keyword": "オガ先輩",
+    "chain": [
+     "オガ先輩",
+     "先輩",
+     "青ブタ"
+    ],
+    "raw": "オガ先輩→先輩→青ブタ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ハッピーVⅢ",
+   "SAO",
+   "スターハナハナ",
+   "防振り",
+   "デビルメイクライ5",
+   "かのかり",
+   "新鬼武者3",
+   "青ブタ"
+  ]
  }
 ]
