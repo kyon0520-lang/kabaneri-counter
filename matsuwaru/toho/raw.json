@@ -50052,5 +50052,95 @@
    "新鬼武者3",
    "青ブタ"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/21/072216",
+  "articleDate": "2026-12-21",
+  "targetDate": "2026-12-20",
+  "postDate": "2026-12-19",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2134249917719949664",
+  "title": "12月20日のマルハン新宿東宝ビルまとめ✏️「キンハナ」「ハッピー」を中心とした全系構成！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "キンハナ",
+    "matched": false,
+    "keyword": "チキン",
+    "chain": [
+     "チキン",
+     "キン",
+     "キング"
+    ],
+    "raw": "チキン→キン→キング",
+    "result": null
+   },
+   {
+    "machine": "ハッピー",
+    "matched": false,
+    "keyword": "呼び出し番号109",
+    "chain": [
+     "呼び出し番号109",
+     "9台機種"
+    ],
+    "raw": "呼び出し番号109→9台機種",
+    "result": null
+   },
+   {
+    "machine": "ツインエンジェル",
+    "matched": false,
+    "keyword": "子供3人組",
+    "chain": [
+     "子供3人組",
+     "パネルに3人"
+    ],
+    "raw": "子供3人組→パネルに3人",
+    "result": null
+   },
+   {
+    "machine": "邪神ちゃん",
+    "matched": false,
+    "keyword": "東宝シネマ",
+    "chain": [
+     "東宝シネマ",
+     "シアター",
+     "人生シアター"
+    ],
+    "raw": "東宝シネマ→シアター→人生シアター",
+    "result": null
+   },
+   {
+    "machine": "見える子",
+    "matched": false,
+    "keyword": "NOチャイルド",
+    "chain": [
+     "NOチャイルド",
+     "ホラー"
+    ],
+    "raw": "NOチャイルド→ホラー",
+    "result": null
+   },
+   {
+    "machine": "鏡",
+    "matched": false,
+    "keyword": "インバウンド",
+    "chain": [
+     "インバウンド",
+     "アメリカ"
+    ],
+    "raw": "インバウンド→アメリカ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "キンハナ",
+   "ハッピー",
+   "ツインエンジェル",
+   "邪神ちゃん",
+   "見える子",
+   "鏡"
+  ]
  }
 ]
