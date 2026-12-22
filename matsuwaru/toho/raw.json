@@ -50253,5 +50253,137 @@
    "化物語",
    "バーサス"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/23/080918",
+  "articleDate": "2026-12-23",
+  "targetDate": "2026-12-22",
+  "postDate": "2026-12-21",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2134974688308666795",
+  "title": "12月22日のマルハン新宿東宝ビルまとめ✏️鉄板の末尾ゾロ目と全系のゾロ目日",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "マイジャグV",
+    "matched": false,
+    "keyword": "TRY",
+    "chain": [
+     "TRY",
+     "虎い"
+    ],
+    "raw": "TRY→虎い",
+    "result": null
+   },
+   {
+    "machine": "ジャグラーガールズ",
+    "matched": false,
+    "keyword": "ウマ娘",
+    "chain": [
+     "ウマ娘",
+     "娘"
+    ],
+    "raw": "ウマ娘→娘",
+    "result": null
+   },
+   {
+    "machine": "ニューキン",
+    "matched": false,
+    "keyword": "優勝",
+    "chain": [
+     "優勝",
+     "王者",
+     "キング"
+    ],
+    "raw": "優勝→王者→キング",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "5年連続",
+    "chain": [
+     "5年連続",
+     "5年目"
+    ],
+    "raw": "5年連続→5年目",
+    "result": null
+   },
+   {
+    "machine": "ツイン",
+    "matched": false,
+    "keyword": "AWARDS",
+    "chain": [
+     "AWARDS",
+     "泡ー",
+     "あらいっこタイム"
+    ],
+    "raw": "AWARDS→泡ー→あらいっこタイム",
+    "result": null
+   },
+   {
+    "machine": "このすば",
+    "matched": false,
+    "keyword": "AWARDS",
+    "chain": [
+     "AWARDS",
+     "泡ー",
+     "しゅわしゅわ"
+    ],
+    "raw": "AWARDS→泡ー→しゅわしゅわ",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "肉体にガツンと",
+    "chain": [
+     "肉体にガツンと",
+     "痛いのは嫌だ",
+     "防御全振り"
+    ],
+    "raw": "肉体にガツンと→痛いのは嫌だ→防御全振り",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "のり",
+    "chain": [
+     "のり",
+     "海苔",
+     "海藻",
+     "回想"
+    ],
+    "raw": "のり→海苔→海藻→回想",
+    "result": null
+   },
+   {
+    "machine": "ギアスC.C.",
+    "matched": false,
+    "keyword": "つけそば",
+    "chain": [
+     "つけそば",
+     "1,100円",
+     "末尾ゼロ",
+     "ギアス"
+    ],
+    "raw": "つけそば→1,100円→末尾ゼロ→ギアス",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "マイジャグV",
+   "ジャグラーガールズ",
+   "ニューキン",
+   "ヴヴヴ",
+   "ツイン",
+   "このすば",
+   "防振り",
+   "Sカバネリ",
+   "ギアスC.C."
+  ]
  }
 ]
