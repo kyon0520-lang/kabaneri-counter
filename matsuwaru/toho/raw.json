@@ -50142,5 +50142,116 @@
    "見える子",
    "鏡"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/22/082409",
+  "articleDate": "2026-12-22",
+  "targetDate": "2026-12-21",
+  "postDate": "2026-12-20",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2134612335063146511",
+  "title": "12月21日のマルハン新宿東宝ビルまとめ✏️パチンコも設定狙う日がやってくる！？最新台が初日から絶好調！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "eSAOファントムバレット",
+    "matched": false,
+    "keyword": "要チェックや！",
+    "chain": [
+     "要チェックや！",
+     "チェック",
+     "CHECKSIX",
+     "ファントムバレット"
+    ],
+    "raw": "要チェックや！→チェック→CHECKSIX→ファントムバレット",
+    "result": null
+   },
+   {
+    "machine": "ファンキー2",
+    "matched": false,
+    "keyword": "これ一本",
+    "chain": [
+     "これ一本",
+     "1",
+     "ワン🐶",
+     "ファンキー"
+    ],
+    "raw": "これ一本→1→ワン🐶→ファンキー",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ニャンギラPOP（稲妻エフェクト）",
+    "chain": [
+     "ニャンギラPOP（稲妻エフェクト）",
+     "閃光",
+     "ドラゴンハナハナ"
+    ],
+    "raw": "ニャンギラPOP（稲妻エフェクト）→閃光→ドラゴンハナハナ",
+    "result": null
+   },
+   {
+    "machine": "いざ番長",
+    "matched": false,
+    "keyword": "次のステージへ",
+    "chain": [
+     "次のステージへ",
+     "頂に向かう",
+     "頂",
+     "いざ番長"
+    ],
+    "raw": "次のステージへ→頂に向かう→頂→いざ番長",
+    "result": null
+   },
+   {
+    "machine": "Vivy",
+    "matched": false,
+    "keyword": "箸の袋に「VV」",
+    "chain": [
+     "箸の袋に「VV」",
+     "ＶＩＶＹ"
+    ],
+    "raw": "箸の袋に「VV」→ＶＩＶＹ",
+    "result": null
+   },
+   {
+    "machine": "化物語",
+    "matched": false,
+    "keyword": "無変換",
+    "chain": [
+     "無変換",
+     "変換",
+     "倍々チャンス",
+     "化物語"
+    ],
+    "raw": "無変換→変換→倍々チャンス→化物語",
+    "result": null
+   },
+   {
+    "machine": "バーサス",
+    "matched": false,
+    "keyword": "12月21日",
+    "chain": [
+     "12月21日",
+     "クロスワードの日",
+     "X",
+     "バーサス"
+    ],
+    "raw": "12月21日→クロスワードの日→X→バーサス",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "eSAOファントムバレット",
+   "ファンキー2",
+   "ドラハナ",
+   "いざ番長",
+   "Vivy",
+   "化物語",
+   "バーサス"
+  ]
  }
 ]
