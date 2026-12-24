@@ -16,11 +16,6 @@
    "name": "バイオRE:3",
    "action": "ignore",
    "at": "2026-12-08"
-  },
-  {
-   "name": "eSAOファントムバレット",
-   "action": "notmachine",
-   "at": "2026-12-24"
   }
  ]
 }
