@@ -50385,5 +50385,157 @@
    "Sカバネリ",
    "ギアスC.C."
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/25/074919",
+  "articleDate": "2026-12-25",
+  "targetDate": "2026-12-24",
+  "postDate": "2026-12-23",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2135700106531963110",
+  "title": "12月24日のマルハン新宿東宝ビルまとめ✏️月イチ周年日は派手な結果！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "サイン",
+    "chain": [
+     "サイン",
+     "サイ🦏",
+     "ツノっち"
+    ],
+    "raw": "サイン→サイ🦏→ツノっち",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "パンパン",
+    "chain": [
+     "パンパン",
+     "同じ言葉繰り返し",
+     "ゴーゴー"
+    ],
+    "raw": "パンパン→同じ言葉繰り返し→ゴーゴー",
+    "result": null
+   },
+   {
+    "machine": "モンキーV",
+    "matched": false,
+    "keyword": "ござる",
+    "chain": [
+     "ござる",
+     "5さる",
+     "モンキー5"
+    ],
+    "raw": "ござる→5さる→モンキー5",
+    "result": null
+   },
+   {
+    "machine": "ウルミラ",
+    "matched": false,
+    "keyword": "エントランスに展示中",
+    "chain": [
+     "エントランスに展示中",
+     "クリスマスツリー展示中",
+     "星"
+    ],
+    "raw": "エントランスに展示中→クリスマスツリー展示中→星",
+    "result": null
+   },
+   {
+    "machine": "ミスター",
+    "matched": false,
+    "keyword": "黒胡椒",
+    "chain": [
+     "黒胡椒",
+     "黒"
+    ],
+    "raw": "黒胡椒→黒",
+    "result": null
+   },
+   {
+    "machine": "Lハナビ",
+    "matched": false,
+    "keyword": "遅れポスト",
+    "chain": [
+     "遅れポスト",
+     "遅れ"
+    ],
+    "raw": "遅れポスト→遅れ",
+    "result": null
+   },
+   {
+    "machine": "Lハナビ",
+    "matched": false,
+    "keyword": "にんにく七味",
+    "chain": [
+     "にんにく七味",
+     "七"
+    ],
+    "raw": "にんにく七味→七",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "キャラ誕生日",
+    "chain": [
+     "キャラ誕生日",
+     "金色の闇"
+    ],
+    "raw": "キャラ誕生日→金色の闇",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "ウマイ",
+    "chain": [
+     "ウマイ",
+     "馬",
+     "美馬"
+    ],
+    "raw": "ウマイ→馬→美馬",
+    "result": null
+   },
+   {
+    "machine": "バーサス",
+    "matched": false,
+    "keyword": "クロース",
+    "chain": [
+     "クロース",
+     "クロス",
+     "X"
+    ],
+    "raw": "クロース→クロス→X",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "たまご",
+    "chain": [
+     "たまご",
+     "玉5"
+    ],
+    "raw": "たまご→玉5",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "ゴージャグ3",
+   "モンキーV",
+   "ウルミラ",
+   "ミスター",
+   "Lハナビ",
+   "ToLOVEる",
+   "Sカバネリ",
+   "バーサス",
+   "新鬼武者2"
+  ]
  }
 ]

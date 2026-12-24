@@ -1,13 +1,11 @@
 {
  "stores": {
   "toho": {
-   "latestArticle": "2026-12-23",
-   "latestDay": "2026-12-22",
+   "latestArticle": "2026-12-25",
+   "latestDay": "2026-12-24",
    "machines": 9,
-   "data": "9aa53bd3bd09",
-   "problems": [
-    "今日の記事がまだ取り込めていません（最後は 2026-12-23 の記事）"
-   ],
+   "data": "b670419c6e29",
+   "problems": [],
    "sync": [],
    "pending": [
     {
