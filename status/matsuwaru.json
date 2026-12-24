@@ -4,8 +4,10 @@
    "latestArticle": "2026-12-23",
    "latestDay": "2026-12-22",
    "machines": 9,
-   "data": "99e9854af51d",
-   "problems": [],
+   "data": "9aa53bd3bd09",
+   "problems": [
+    "今日の記事がまだ取り込めていません（最後は 2026-12-23 の記事）"
+   ],
    "sync": [],
    "pending": [
     {
