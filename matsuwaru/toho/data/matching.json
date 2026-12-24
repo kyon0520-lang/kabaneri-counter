@@ -1,15 +1,6 @@
 {
  "lineup": "2026-12-25",
- "pending": [
-  {
-   "name": "eSAOファントムバレット",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-21"
-   ],
-   "candidates": []
-  }
- ],
+ "pending": [],
  "machines": [
   "GGO",
   "Lディスク",
@@ -303,7 +294,7 @@
   {
    "official": "LBニューキングハナハナVPF",
    "label": "Bニューキングハナハナ",
-   "owner": "ニューキン",
+   "owner": "ニューキンハナ",
    "units": 5
   },
   {

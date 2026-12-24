@@ -4,16 +4,10 @@
    "latestArticle": "2026-12-25",
    "latestDay": "2026-12-24",
    "machines": 9,
-   "data": "ac675ea838c9",
+   "data": "06ca21052a0f",
    "problems": [],
    "sync": [],
-   "pending": [
-    {
-     "name": "eSAOファントムバレット",
-     "date": "2026-12-21",
-     "candidates": []
-    }
-   ]
+   "pending": []
   }
  }
 }
