@@ -50537,5 +50537,158 @@
    "バーサス",
    "新鬼武者2"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/26/072649",
+  "articleDate": "2026-12-26",
+  "targetDate": "2026-12-25",
+  "postDate": "2026-12-24",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2136061910311473579",
+  "title": "12月25日のマルハン新宿東宝ビルまとめ✏️5のつく日はノーマルの扱い良し！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "ギリギリ",
+    "chain": [
+     "ギリギリ",
+     "同じ言葉繰り返し"
+    ],
+    "raw": "ギリギリ→同じ言葉繰り返し",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3",
+    "matched": false,
+    "keyword": "今年最後",
+    "chain": [
+     "今年最後",
+     "サイGO"
+    ],
+    "raw": "今年最後→サイGO",
+    "result": null
+   },
+   {
+    "machine": "キンハナ",
+    "matched": false,
+    "keyword": "12/25（金）",
+    "chain": [
+     "12/25（金）",
+     "華金",
+     "ハナキン"
+    ],
+    "raw": "12/25（金）→華金→ハナキン",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "お供",
+    "chain": [
+     "お供",
+     "共闘"
+    ],
+    "raw": "お供→共闘",
+    "result": null
+   },
+   {
+    "machine": "ヴヴヴ",
+    "matched": false,
+    "keyword": "ＯＲＩＧＩＮＡＬ ＢＬＥＮＤ",
+    "chain": [
+     "ＯＲＩＧＩＮＡＬ ＢＬＥＮＤ",
+     "オリジナル",
+     "初代"
+    ],
+    "raw": "ＯＲＩＧＩＮＡＬ ＢＬＥＮＤ→オリジナル→初代",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "ギリギリ",
+    "chain": [
+     "ギリギリ",
+     "同じ言葉繰り返し"
+    ],
+    "raw": "ギリギリ→同じ言葉繰り返し",
+    "result": null
+   },
+   {
+    "machine": "リコリコ",
+    "matched": false,
+    "keyword": "カフェオレ",
+    "chain": [
+     "カフェオレ",
+     "Caffe"
+    ],
+    "raw": "カフェオレ→Caffe",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "12月25日",
+    "chain": [
+     "12月25日",
+     "およげたいやきくん発売日",
+     "たいやき"
+    ],
+    "raw": "12月25日→およげたいやきくん発売日→たいやき",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "大山商店街",
+    "chain": [
+     "大山商店街",
+     "ハッピーロード",
+     "ロード",
+     "虎舞竜",
+     "とらぶ"
+    ],
+    "raw": "大山商店街→ハッピーロード→ロード→虎舞竜→とらぶ",
+    "result": null
+   },
+   {
+    "machine": "Sこのすば",
+    "matched": false,
+    "keyword": "キャラ誕🎂：クリス、エリス",
+    "chain": [
+     "キャラ誕🎂：クリス、エリス"
+    ],
+    "raw": "・キャラ誕🎂：クリス、エリス",
+    "result": null
+   },
+   {
+    "machine": "グランベルム",
+    "matched": false,
+    "keyword": "角煮",
+    "chain": [
+     "角煮",
+     "豚",
+     "トンカツマン"
+    ],
+    "raw": "角煮→豚→トンカツマン",
+    "result": null
+   },
+   {
+    "machine": "グランベルム",
+    "matched": false,
+    "keyword": "会議",
+    "chain": [
+     "会議",
+     "作戦会議"
+    ],
+    "raw": "会議→作戦会議",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": []
  }
 ]
