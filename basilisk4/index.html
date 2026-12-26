@@ -223,7 +223,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 .msec{margin-top:6px;padding:6px 0;border-radius:999px;text-align:center;font-size:14px;font-weight:800;letter-spacing:.2em;color:#201400;background:linear-gradient(#ecca80,#b48733)}
 .mgroup{overflow:hidden}
 .mrow{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 14px;border-bottom:1px solid #ffffff1f;font-size:15px;text-align:left}.mrow:last-of-type{border-bottom:0}
-.mrow .t{flex:1}.mrow .t small{display:block;font-size:12px;color:#dccbc4}.mrow .mv{font-size:12.5px;color:#dccbc4}.mrow i{font-style:normal;color:var(--sub)}
+.mrow .t{flex:1;min-width:0}.mrow .t small{display:block;font-size:12px;color:#dccbc4}.mrow .mv{font-size:12.5px;color:#dccbc4}.mrow i{font-style:normal;color:var(--sub)}
 .mrow.danger .t{color:#ffb9ac;font-weight:800}
 .mpad{padding:12px 14px;font-size:13.5px;line-height:1.7}.mpad p{margin:0 0 8px}.mpad>b{display:block;font-size:14px}
 .mpad ol{margin:0;padding-left:1.5em}.mpad li{margin-bottom:6px}.mpad h3{margin:0 0 6px;font:900 17px var(--mincho);color:var(--gold)}
@@ -296,6 +296,19 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 .bkr b{font:900 17px/1.15 var(--gothic);color:#a59a94}.bkr.on b{color:#6fe0d6}
 @media (max-height:700px){.bkr{padding:2px 4px}}
 @media (max-width:355px){.bkr small{font-size:10px}.bkr{column-gap:6px}.bkr span{font-size:12.5px}.bkr b{font-size:14.5px}}
+/* 打ちながら書くメモ（カバネリと同じ形: 右端のつまみか左スワイプで開く） */
+.memoh{position:fixed;right:0;top:38%;z-index:8;width:21px;padding:11px 0;border:1px solid #a98a4a;border-right:0;border-radius:9px 0 0 9px;background:#2a1318f2;color:#eadcd2;font:700 11.5px/1.3 var(--gothic);text-align:center}
+.memoh::before{content:"";position:absolute;inset:-6px 0}
+.memoh.has{background:#e8c46a;color:#2a0a06}
+.memos{display:none;position:fixed;inset:0;z-index:14;background:#000a}body.memo-open .memos{display:block}
+.memop{position:fixed;top:0;right:0;bottom:0;z-index:15;width:min(86vw,420px);display:flex;flex-direction:column;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#21141b,#0d0a10);border-left:1px solid #a98a4a;transform:translateX(100%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.7,.3,1),visibility .26s}
+body.memo-open .memop{transform:none;visibility:visible}
+.memop div{display:flex;align-items:center;justify-content:space-between;font:800 18px/1.2 var(--mincho)}
+.memop div button{min-height:44px;padding:0 6px 0 16px;border:0;background:none;color:#e8c46a;font:700 14px var(--gothic)}
+.memop .memo{flex:1;min-height:30vh;margin:0;resize:none;line-height:1.8;overscroll-behavior:contain}
+.memop p{margin:0;font-size:11.5px;line-height:1.6;color:#d3bfb4}
+.smemo{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d3bfb4}
+@media (prefers-reduced-motion:reduce){.memop{transition:none}}
 </style>
 </head>
 <body data-s="0">
@@ -312,6 +325,11 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 <div class="menu" id="menu" role="dialog" aria-label="メニュー"></div>
 <input type="file" id="bgfile" accept="image/*" hidden><input type="file" id="trfile" hidden>
 <div class="shade" id="shade" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<button class="memoh" id="memoh" aria-label="メモを開く">メ<br>モ</button>
+<div class="memos" id="memos"></div>
+<aside class="memop" id="memop" role="dialog" aria-label="メモ"><div><span>メモ</span><button id="memox">閉じる</button></div>
+<textarea class="memo" id="memot" maxlength="2000" aria-label="メモ" placeholder="台番号、ホール、気づいたことなど"></textarea>
+<p>この端末の中だけに残ります。実戦を保存すると、その実戦の記録と一緒に残ります。</p></aside>
 <div id="toast" role="status"></div>
 <script>
 (function(){
@@ -542,7 +560,8 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     $('view').innerHTML=ED!=null?vEdit():S.tab==='h'?vHist():S.tab==='r'?vRates(true):vCount();
     document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.tab===(ED!=null?'c':S.tab))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   }
-  function done(m){EV=S.ev;var ok=sv(KEY,S);render();if(!ok)toast('保存できませんでした。端末の空き容量を確認してください');else if(m)toast(m)}
+  function memoMark(){$('memoh').classList.toggle('has',!!(S.memo&&S.memo.trim()))}
+  function done(m){EV=S.ev;memoMark();var ok=sv(KEY,S);render();if(!ok)toast('保存できませんでした。端末の空き容量を確認してください');else if(m)toast(m)}
   function won(){return atCount()}
 
   // ---- 消す・直す ----
@@ -719,14 +738,14 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
   function sum(){return '通常G数 '+fmtN(stats().g)+'G ・ AT '+atCount()+'回 ・ CZ '+(nKind('kai')+nKind('ha'))+'回'}
   function mrow(attr,t,mv,chev,cls){return '<button class="mrow '+(cls||'')+'" '+attr+'><span class="t">'+t+'</span>'+(mv?'<span class="mv">'+mv+'</span>':'')+(chev?'<i>›</i>':'')+'</button>'}
   function sec(t,rows){return '<div class="msec">'+t+'</div><div class="mgroup">'+rows+'</div>'}
-  function memoBox(x){return '<div class="mgroup"><label class="mpad" style="display:block"><b>メモ（任意）</b><textarea class="memo" id="memo" maxlength="500" placeholder="台番号、ホール、気づいたことなど">'+esc(x.memo||'')+'</textarea></label></div>'}
+  function memoBox(x){return '<div class="mgroup"><label class="mpad" style="display:block"><b>メモ（任意）</b><textarea class="memo" id="memo" maxlength="2000" placeholder="台番号、ホール、気づいたことなど">'+esc(x.memo||'')+'</textarea></label></div>'}
   var PAGES={
     root:['メニュー',function(){return sec('実戦',mrow('data-a="msave"','この実戦を保存')+mrow('data-mp="sess"','実戦履歴',SES.length+'件',1))+cloudMenu()+
       sec('設定',mrow('data-mp="theme"','背景テーマ',SKINS.filter(function(s){return s[0]===skinNow()})[0][1],1))+
       sec('リセット',mrow('data-a="reset"','全リセット','',0,'danger'))+sec('データ',mrow('data-mp="tr"','記録の引き継ぎ','',1))+sec('ヘルプ',mrow('data-mp="man"','取扱説明書','',1))}],
     save:['この実戦を保存',function(){return '<div class="sdhead"><b>この実戦を保存します</b><span>'+sum()+'</span></div><div class="mgroup"><div class="mpad"><b>設定</b>分からなければ「不明」のままで保存できます。'+setChips(sel)+'</div></div>'+memoBox(sel)+
       '<div class="acts"><button class="big" data-mp="root">キャンセル</button><button class="big red" data-a="sok">保存する</button></div><p class="note">保存すると、カウントは0に戻ります。設定とメモは、あとから実戦履歴でも直せます。</p>'}],
-    sess:['実戦履歴',function(){return '<div class="mgroup">'+(SES.length?SES.map(function(x,i){return on(x.ev,function(){return mrow('data-sess="'+i+'"',fmtT(x.t)+'<small>'+setLabel(x)+'</small>','AT '+atCount()+'回 ・ CZ '+(nKind('kai')+nKind('ha'))+'回',1)})}).reverse().join(''):'<div class="empty">まだ保存した実戦はありません</div>')+'</div>'}],
+    sess:['実戦履歴',function(){return '<div class="mgroup">'+(SES.length?SES.map(function(x,i){return on(x.ev,function(){return mrow('data-sess="'+i+'"',fmtT(x.t)+'<small>'+setLabel(x)+(x.memo?'<span class="smemo">メモ: '+esc(x.memo.slice(0,60))+'</span>':'')+'</small>','AT '+atCount()+'回 ・ CZ '+(nKind('kai')+nKind('ha'))+'回',1)})}).reverse().join(''):'<div class="empty">まだ保存した実戦はありません</div>')+'</div>'}],
     sd:['実戦履歴',function(){var x=SES[sessIx];return on(x.ev,function(){var t=histTable(false,0);return '<div class="sdhead"><b>'+fmtT(x.t)+'　'+setLabel(x)+'</b><span>'+sum()+'</span></div><div class="msec">設定</div><div class="mgroup"><div class="mpad">'+setChips(x)+'</div></div>'+memoBox(x)+
       '<div class="msec">各種データ</div><div>'+vRates(false)+'</div><div class="msec">当選履歴</div><section class="card" style="margin:0">'+(t.total?t.html:'<div class="empty">当選の記録はありません</div>')+'</section><button class="psave" style="margin:0" data-photo="'+sessIx+'">この実戦を写真に保存</button><div class="mgroup">'+mrow('data-a="sdel"','この実戦履歴を削除','',0,'danger')+'</div>'})}],
     theme:['背景テーマ',function(){return '<div class="mgroup">'+SKINS.map(function(s){return mrow('data-skin="'+s[0]+'"',s[1],s[0]===skinNow()?'✓ 使用中':'',s[0]==='custom')}).join('')+'</div>'+(bgImg()?'<div class="mgroup">'+mrow('data-a="bgpick"','画像を選び直す')+mrow('data-a="bgclear"','選んだ画像を消す','',0,'danger')+'</div>':'')+'<p class="note">自分の画像は、この端末にだけ残ります。</p>'}],
@@ -737,6 +756,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
       ['引き戻し','<li>AT終了画面を記録すると、「その他の当選」の謎当たりの下に「引き戻し」の巻物が出ます。AT終了後'+BACKG+'G以内にATへ引き戻したときだけ押します。引き戻さなかったときは、何も押しません。</li><li>小役からのCZや直撃で当たったときは、いつもどおり小役の行から入れます。G数が'+BACKG+'G以内なら、自動で引き戻しに数えます。</li><li>引き戻しのG数は、当選履歴で入れられます（入れなくてもかまいません）。</li>'],
       ['ゲーム数と確率','<li>やめるときや途中で確率を見たいときは、「各種データ」の「通常G数」を押して、いまのG数を入れます。</li><li>前の人の続きから打つときは「打ち始めのG数」も入れます。</li><li>G数が抜けた当たりは、確率の計算から外れます。当選履歴であとから入れられます。</li>'],
       ['みんなの共有','<li>メニューの「実戦を共有する」をオンにすると、保存した実戦の数字が、みんなの集計に加わります。無料です。</li><li>送るのは、設定とその根拠、数えた記録だけです。メモと日時は送りません。</li><li>「みんなの共有を見る」で、設定ごとの当選率や終了画面の割合を見られます。</li><li>送ったあとに設定を直すと、集計も直ります。</li>'],
+      ['メモ','<li>右端の「メモ」を押すか、画面を左にスワイプすると開きます。右にスワイプすると閉じます。</li><li>書いた内容はすぐに残り、実戦を保存すると、その実戦の記録に付きます。あとから実戦履歴で直せます。</li><li>メモは端末の中だけに残り、みんなの共有には送りません。</li>'],
       ['間違えたら','<li>カウントの画面の下にある「取り消す」で、直前の操作を戻せます。</li><li>前の記録は、当選履歴の✕で消せます。</li><li>ATの開始画面・ボーナス・真眼の極・終了画面は、当選履歴の金色のATの行を押すと、ATのカウント画面で数え直せます。</li>']].filter(function(m){return m[0]!=='みんなの共有'||nh('cloud')||DEV}).map(function(m){return '<div class="mgroup"><div class="mpad"><h3>'+m[0]+'</h3><ol>'+m[1]+'</ol></div></div>'}).join('')}]
   };
   function drawMenu(top){
@@ -745,7 +765,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     $('menu').scrollTop=top?0:y;
   }
   function go(p){keepMemo();page=p;drawMenu(true)}
-  function keepMemo(){var m=$('memo');if(!m)return;if(page==='save')sel.memo=m.value;else if(page==='sd'&&SES[sessIx]&&(SES[sessIx].memo||'')!==m.value){SES[sessIx].memo=m.value;saveSes()}}
+  function keepMemo(){var m=$('memo');if(!m)return;if(page==='save'){sel.memo=m.value;if((S.memo||'')!==m.value){S.memo=m.value;sv(KEY,S);memoMark()}}else if(page==='sd'&&SES[sessIx]&&(SES[sessIx].memo||'')!==m.value){SES[sessIx].memo=m.value;saveSes()}}
   function saveSes(){var ok=sv(SKEY,SES);if(ok){cloud('sessionsChanged');webSend()}if(!ok)toast('保存できませんでした。端末の空き容量を確認してください');return ok}
   function openMenu(){page='root';document.body.classList.add('menu-open');$('menubtn').setAttribute('aria-expanded','true');drawMenu(true)}
   function closeMenu(){keepMemo();document.body.classList.remove('menu-open');$('menubtn').setAttribute('aria-expanded','false');$('menu').innerHTML='';render()}
@@ -786,7 +806,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     var have={};SES.forEach(function(x){have[x.t]=1});
     var addS=o.state.sessions.filter(function(x){return x&&Number.isFinite(x.t)&&Array.isArray(x.ev)&&!have[x.t]&&(have[x.t]=1)}).map(function(x){
       var r={t:x.t,ev:cleanEv(x.ev)};if([1,2,3,4,5,6].indexOf(x.setting)>=0){r.setting=x.setting;if(EVID.some(function(v){return v[0]===x.evidence}))r.evidence=x.evidence}
-      if(typeof x.memo==='string')r.memo=x.memo.slice(0,500);if(/^[0-9a-f]{32}$/.test(x.w)&&/^bw_[0-9a-f]{16}$/.test(x.sid)){r.w=x.w;r.sid=x.sid}return r});
+      if(typeof x.memo==='string')r.memo=x.memo.slice(0,2000);if(/^[0-9a-f]{32}$/.test(x.w)&&/^bw_[0-9a-f]{16}$/.test(x.sid)){r.w=x.w;r.sid=x.sid}return r});
     if(!addS.length){toast('新しく足す実戦はありませんでした');return}
     ask(addS.length+'件の実戦を足しますか？','いまの端末の記録は、そのまま残ります。','足す',function(){SES=SES.concat(addS).sort(function(a,b){return a.t-b.t});if(saveSes())toast(addS.length+'件を読み込みました');drawMenu()})};fr.readAsText(f)};
 
@@ -872,18 +892,28 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     else if(A==='log'){logOpen=!logOpen;render()}
     else if(A==='menu')openMenu();
     else if(A==='mclose')closeMenu();
-    else if(A==='msave'){if(!S.ev.length){toast('まだ何も記録していません');return}sel={};go('save')}
+    else if(A==='msave'){if(!S.ev.length){toast('まだ何も記録していません');return}sel={memo:S.memo||''};go('save')}
     else if(A==='webok'){var wf=P.web;closeSheet();if(!sv(OKKEY,1)){toast('保存できませんでした。端末の空き容量を確認してください');return}wf()}
     else if(A==='sok'){keepMemo();if(!webOk()){askWeb(saveNow);return}saveNow()}
     else if(A==='sdel')ask('この実戦履歴を削除しますか？','削除すると元に戻せません。','削除する',function(){SES.splice(sessIx,1);saveSes();page='sess';drawMenu(true)});
-    else if(A==='reset')ask('全リセットしますか？','いまのカウントと当選履歴を、保存せずにすべて消します。元に戻せません。保存した実戦は残ります。','リセットする',function(){S=blank();EV=S.ev;closeMenu();done('リセットしました')});
+    else if(A==='reset')ask('全リセットしますか？','いまのカウントと当選履歴とメモを、保存せずにすべて消します。元に戻せません。保存した実戦は残ります。','リセットする',function(){S=blank();EV=S.ev;closeMenu();done('リセットしました')});
     else if(A==='trout')trExport();
     else if(A==='trin')$('trfile').click();
     else if(A==='bgpick')$('bgfile').click();
     else if(A==='bgclear')ask('選んだ画像を消しますか？','背景は「月夜（標準）」に戻ります。','消す',function(){try{localStorage.removeItem(BG_KEY)}catch(e){}sv(SKIN_KEY,'moon');applySkin();drawMenu()});
   });
   document.addEventListener('change',function(e){if(e.target.id==='memo')keepMemo()});
-  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(P)closeSheet();else if(document.body.classList.contains('menu-open'))closeMenu()});
+  // 打ちながら書くメモ。S.memo に入れ、端末の中だけに残す（共有には送らない）
+  function memoOn(){return document.body.classList.contains('memo-open')}
+  function openMemo(){$('memot').value=S.memo||'';document.body.classList.add('memo-open')}
+  function closeMemo(){$('memot').blur();document.body.classList.remove('memo-open')}
+  $('memot').addEventListener('input',function(){S.memo=this.value.slice(0,2000);if(!sv(KEY,S))toast('保存できませんでした。端末の空き容量を確認してください');memoMark()});
+  $('memoh').onclick=openMemo;$('memox').onclick=closeMemo;$('memos').onclick=closeMemo;memoMark();
+  // 左スワイプで開き、右で閉じる。縦スクロールや連打と分けるため、横の動きが十分大きいときだけ
+  (function(){var x0,y0,tr=false;
+    document.addEventListener('touchstart',function(e){tr=e.touches.length===1&&!P&&!document.body.classList.contains('menu-open')&&(memoOn()||!e.target.closest('input,textarea'));if(tr){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+    document.addEventListener('touchend',function(e){if(!tr)return;tr=false;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)<60||Math.abs(dy)>70||Math.abs(dx)<Math.abs(dy)*1.6)return;if(dx<0){if(!memoOn())openMemo()}else if(memoOn())closeMemo()},{passive:true})})();
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(memoOn())closeMemo();else if(P)closeSheet();else if(document.body.classList.contains('menu-open'))closeMenu()});
   applySkin();render();
 })();
 </script>
