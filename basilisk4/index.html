@@ -386,7 +386,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   var BONUS=[['バジリスクチャンス','青・青・赤',['#2f62d9','#2f62d9','#d3222b']],['追想ボーナス','青・青・青',['#2f62d9','#2f62d9','#2f62d9']],['プレミアムビッグボーナス','白BAR揃い',['#f4f1ea','#f4f1ea','#f4f1ea']]];
   var OPENS=[['弦之介','青','#5b9bff'],['朧','緑','#4fc07a'],['天膳','赤','#ff5a4d']];   // 2026-12-24 ユーザー指示
   var ENDS=[['駿府城','白枠','#e9e5dc'],['朧','青枠','#5b9bff'],['弦之介','緑枠','#4fc07a'],['鷹','赤枠','#ff5a4d'],['弦之介＆朧','金枠','#e6bd55']];
-  // 設定ごとの初当たり確率 [CZ, AT]（解析サイトの値。公式発表ではない）
+  // 設定ごとの初当たり確率 [CZ, AT]（解析サイトから取った値。ユーザーによると公式発表の値 2026-12-27）
   var SPEC=[[285.5,334.7],[256.9,299.4],[282.4,329.4],[229.7,264.6],[238.4,274.1],[220.1,251.7]];
   var HIT={kai:'開眼チャレンジ',ha:'破幻チャレンジ',bt:'直撃',ceil:'天井',back:'引き戻し'},BACKG=32;   // 引き戻しになるのは、AT終了後32G以内の当選（解析サイトの値）
   var EVID=[['public','設定公開'],['confirmed','確定演出'],['guess','推測']];
@@ -599,7 +599,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     var tg='<span><b>通常G数</b><span>'+(live?'押すと、いまのG数を入れられます':'当選時のG数から計算')+'</span></span><b>'+fmtN(s.g)+'<small>G</small></b>';
     var h=cap('当選率',(live?'<button class="tgbox" data-a="games">'+tg+'</button>':'<div class="tgbox">'+tg+'</div>')+(s.out?'<p class="warn">G数が未入力の当たりが'+s.out+'回あり、確率から外しています。'+(live?'当選履歴で入れられます。':'')+'</p>':'')+
       '<div class="wrs">'+tile('AT初当たり','at',s.at,firstCount())+tile('CZ当選率','cz',s.cz,kai+ha)+tile('小役から直撃','bt',s.bt,num(function(e){return e.t==='hit'&&e.k==='bt'}))+tile('謎当たり','my',s.my,nMys(true)+nMys(false))+'</div>'+
-      '<table class="dt" style="margin-top:10px"><tr><th></th><th>CZ</th><th>AT初当たり</th></tr><tr class="now"><td>この実戦</td><td><b>'+prob(s.g,s.cz)+'</b></td><td><b>'+prob(s.g,s.at)+'</b></td></tr>'+SPEC.map(function(v,i){return '<tr><td>設定'+(i+1)+'</td><td>1/'+v[0].toFixed(1)+'</td><td>1/'+v[1].toFixed(1)+'</td></tr>'}).join('')+'</table><p class="note">設定ごとの値は解析サイトのもので、公式発表ではありません。</p>');
+      '<table class="dt" style="margin-top:10px"><tr><th></th><th>CZ</th><th>AT初当たり</th></tr><tr class="now"><td>この実戦</td><td><b>'+prob(s.g,s.cz)+'</b></td><td><b>'+prob(s.g,s.at)+'</b></td></tr>'+SPEC.map(function(v,i){return '<tr><td>設定'+(i+1)+'</td><td>1/'+v[0].toFixed(1)+'</td><td>1/'+v[1].toFixed(1)+'</td></tr>'}).join('')+'</table>');
     h+=cap('小役からの当選率','<div class="seg"><button data-rate="1" aria-pressed="'+rateCz+'" style="--c:#8a6420">CZ</button><button data-rate="0" aria-pressed="'+!rateCz+'">直撃</button></div>'+diffTable()+'<table class="dt rt '+(rateCz?'cz':'bt')+'"><tr><th></th>'+STATES.map(function(n,i){return '<th class="h'+i+'">'+n+'</th>'}).join('')+'</tr>'+
       MAIN.concat([OTHER]).map(function(r){return '<tr><td class="rn'+r+'">'+ROLES[r]+'</td>'+[0,1,2].map(function(x){return rate(nHit(r,x,rateCz),nRole(r,x))}).join('')+'</tr>'}).join('')+'</table><p class="note">CZ・直撃は上のボタンで切り替え。下の数字は「当選 / 出た回数」です。「それ以外」は出た回数を数えないので、当選の回数だけを出します。</p>'+causeSum());
     h+=cap('謎当たり','<div class="wrs">'+tile('謎CZ','cz',s.myc,nMys(true))+tile('謎直撃','bt',s.myb,nMys(false))+'</div><p class="note">高確Bで、小役なしで当たった分です。確率は、通常G数 '+fmtN(s.g)+'G を回数で割っています。</p>');
