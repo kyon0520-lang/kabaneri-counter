@@ -168,7 +168,7 @@ h1{margin:0}
 .whd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.whd b{font:900 17px var(--mincho)}.whd span{font-size:13px;color:#dccbc4}
 .wtbl{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;border:2px solid #000;font-size:12px}
 .wtbl th{background:#6b141b;color:#fff;font-weight:700;padding:6px 2px;border:1px solid #000}
-.wtbl th:nth-child(1){width:23%}.wtbl th:nth-child(2){width:33%}.wtbl th:nth-child(4){width:44px}
+.wtbl th:nth-child(1){width:18%}.wtbl th:nth-child(2){width:33%}.wtbl th:nth-child(4){width:36px}
 .wtbl td{border:1px solid #000;padding:5px 4px;background:var(--cell);height:44px}
 .wtbl tr.wtg td{background:#2f2429;text-align:left;padding:6px 8px;height:auto}
 .wno{font-size:13px;font-weight:800;padding:3px 13px;border-radius:999px;color:#fff;background:linear-gradient(#a8202a,#5a0c12);border:1px solid #fff6}
@@ -268,7 +268,10 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.pad button{height:50px;border-radius:12px;background:#3a2c34;font:900 22px var(--mincho)}.pad button:active{background:#5d4850}.pad .w{font:700 14px var(--gothic)}
 .strow{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;font-size:13px;color:#dccbc4}.strow{white-space:nowrap}.strow b{padding:6px 16px;border-radius:999px;background:var(--c);color:#fff;font:900 21px/1.25 var(--mincho)}.strow button{margin-left:auto;min-height:44px;padding:0 2px 0 8px;font-size:13px;color:#dccbc4;text-decoration:underline;text-underline-offset:3px}
 .cause{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.cause.c5,.cause.c6{grid-template-columns:repeat(3,1fr)}.c5 :last-child{grid-column:span 2}.cause button{min-height:48px;border:1.5px solid #54444b;border-radius:12px;background:#120e15;font-weight:800;font-size:13px;line-height:1.3}.cause [aria-pressed=true]{background:linear-gradient(#d22c33,#8b0f18);border-color:#fff}
-.wtbl td.nt button{width:100%;min-height:44px;text-align:left;font-weight:700}.wtbl td.nt u{text-decoration-color:var(--gold);text-underline-offset:3px}
+.wtbl td.nt>*{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;width:100%;min-height:44px;text-align:left;font-weight:700}
+.hcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px;font-style:normal}.hc{display:block;padding:3px 8px 4px;border:1.5px solid var(--f,#8d7140);border-radius:8px;background:#150f15d9;color:#fff;font:800 13px/1.35 var(--gothic)}.hc u{display:block;font:600 10px/1.4 var(--gothic);color:#d9c9a4;text-decoration:none;white-space:nowrap}.hc.z{opacity:.6;font-weight:600}.hc .bars{display:inline-flex;vertical-align:-2px;margin-right:6px}.wtbl .hc .bars i{width:17px}
+@media (max-width:374px){.wtbl .wchip{font-size:10.5px;padding:2px 6px}.wtbl td{padding:5px 3px}.wtbl th:nth-child(1){width:15%}.wtbl th:nth-child(4){width:28px}.wtbl td.nt>*{font-size:10.5px;gap:2px;letter-spacing:-.04em}.wtbl td.nt .wchip{font-size:9.5px;padding:2px 4px}.hc{padding:3px 6px;font-size:12px}.hc u{font-size:9.5px}.wtbl .hc .bars i{width:14px}}
+.wtbl td.nt button{font-weight:700}.wtbl td.nt u{text-decoration-color:var(--gold);text-underline-offset:3px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big{width:100%;min-height:54px;border-radius:12px;font:900 18px/1.35 var(--mincho);background:linear-gradient(#5d6271,#3b3f4b);color:#fff;border:1px solid #ffffff40}
 .big.kai{min-height:74px;background:linear-gradient(#f0ce7c,#bd8d2c);color:#251800}.big.ha{min-height:74px;background:linear-gradient(#8f5fd0,#54309a)}.red{background:linear-gradient(#d22c33,#8b0f18)!important;color:#fff!important}.grey{background:linear-gradient(#5d6271,#3b3f4b);color:#fff}
@@ -293,7 +296,9 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 @media (max-width:389px){[data-bonus] .n{font-size:15.5px}.bars i{width:8.6vw}}@media (max-width:355px){[data-bonus] .n{font-size:14px}.bars i{width:7.4vw}}
 @media (max-width:355px){.card.cnt .opens .tile{padding:3px 5px}.opens .n{font-size:14px}.opens .c{font-size:19px}}
 /* 履歴のATの行（押すと直せる）と、ATを直す画面 */
-.wtbl tr.wat td:has(button){padding:0}.wat button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;color:inherit;text-align:left;font-size:12.5px;line-height:1.7}.wat button span{flex:1}.wat button small{flex:none;color:#f4d48d;text-decoration:underline;text-underline-offset:3px;font-size:11.5px}
+.wtbl tr.wat td{padding:0}.wat summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.wat summary::-webkit-details-marker{display:none}
+.wat summary small{color:#f4d48d;font-size:12px;font-weight:700}.wat summary small:before{content:'中身を見る ▾'}.wat [open] summary small:before{content:'閉じる ▴'}
+.wat .hcs{margin:0;padding:0 10px 10px}.wat button{display:block;width:calc(100% - 20px);min-height:44px;margin:0 10px 10px;border:1px solid #c79a45;border-radius:9px;background:#2a1c08;color:#ffe3a0;font-weight:800;font-size:13px}
 .edr{display:flex;gap:6px;margin-bottom:6px}.card.cnt .edr .tile{flex:1;min-width:0;margin:0}.mn{flex:none;width:44px;border:1.5px solid #a8853f;border-radius:12px;background:#171015;color:#f4d48d;font:900 16px var(--mincho)}.mn:disabled{opacity:.35}
 .card.cnt .sbt .tile{margin:7px 0 0;border-color:#5d4850;background:linear-gradient(#2c1a20,#150d12)}.card.cnt .sbt .edr{margin:7px 0 0}.card.cnt .sbt .edr .tile{margin:0}.sbt .tile:disabled{opacity:1}.sbt .tile:disabled .n,.sbt .tile:disabled .c{color:#a3958f}.card.cnt .sbt .has,.card.cnt .sbt .on{border-color:#ff6a5c;background:linear-gradient(#7d1119,#2b090d)}.card.cnt .sbt .has .n,.card.cnt .sbt .has .c{color:#fff}.card.cnt .sbt .on{box-shadow:0 0 9px #ff6a5c99}.sbt .tile .n small{color:#e3cfc8}
 .shin .edr{margin:0;gap:4px}.shin .mn{width:36px;font-size:14px}.shin .edr .tile{gap:2px;padding-left:9px;padding-right:8px}
@@ -540,6 +545,16 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
 
   // ---- 当選履歴 ----
   var HIST_STEP=10,histShow=3,logOpen=false;
+  // ATの中身（カウント画面と同じ色と図柄で、小さく並べる）
+  function atBox(b){
+    var op=openOf(b),c=function(f){return b.bon.filter(f).length},sy=c(function(e){return e.t==='shin'&&e.ok}),sn=c(function(e){return e.t==='shin'&&!e.ok}),sb=c(function(e){return e.t==='sbt'});
+    function box(l,v,col,z){return '<em class="hc'+(z?' z':'')+'"'+(col?' style="--f:'+col+'"':'')+'><u>'+l+'</u>'+v+'</em>'}
+    return '<em class="hcs">'+(op?box('開始画面',OPENS[op.o][0],OPENS[op.o][2]):box('開始画面','未入力','',1))+
+      (b.end?box('終了画面',ENDS[b.end.e][0],ENDS[b.end.e][2]):box('終了画面','未入力','',1))+
+      BONUS.map(function(n,j){var k=c(function(e){return e.b===j});return k||j<2?box(n[0],(j<2?'<span class="bars" aria-hidden="true">'+n[2].map(function(x){return '<i'+(x==='#d3222b'?' class="r"':'')+'></i>'}).join('')+'</span>':'')+k+'回','',!k):''}).join('')+
+      (sy+sn?box('真眼の極','成功'+sy+'・失敗'+sn,'#e6bd55'):'')+(sb?box('真バジリスクタイム',sb+'回','#ff6a5c'):'')+'</em>'}
+  var AO={}; // 当選履歴で開いているAT（ふだんは閉じておき、タップで中身を出す。2026-12-26 ユーザー指示）
+  document.addEventListener('toggle',function(e){var k=e.target.dataset&&e.target.dataset.ao;if(k!=null)AO[k]=e.target.open},true);
   function histTable(edit,show){
     var a=segs(),bl=a.closed.slice();if(a.cur.rows.length)bl.push(a.cur);
     var from=show?Math.max(0,bl.length-show):0,nc=edit?4:3;
@@ -550,17 +565,15 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
         var g='<b>'+(e.G?fmtN(e.G):'—')+'</b>',res=e.k==='kai'?(r?(r.ok?'成功':'失敗'):'結果 未入力'):e.k==='ha'?'AT当選':'AT当選',rc=e.k==='kai'?(r?(r.ok?'ok':'ng'):'q'):'ok';
         h+='<tr><td class="g">'+(edit?'<button data-ged="'+e.id+'" aria-label="G数を直す">'+g+'<small>'+(e.G?'直す':'入れる')+'</small></button>':g)+'</td>'+
           '<td>'+(edit&&e.k==='kai'?'<button data-red="'+e.id+'" aria-label="開眼チャレンジの結果を直す">':'')+'<span class="wchip '+e.k+'">'+HIT[e.k]+'</span><span class="wres '+rc+'">'+res+'</span>'+(edit&&e.k==='kai'?'</button>':'')+'</td>'+
-          '<td class="nt">'+(edit&&e.t==='hit'&&!e.ref?'<button data-ced="'+e.id+'" aria-label="当選契機を直す"><u>'+ROLES[e.r]+'</u>':e.t==='hit'?ROLES[e.r]:e.t==='mys'?'謎当たり':e.t==='back'?'AT終了後':'天井')+(s!=null?'<br><span class="wchip s'+s+'">'+STATES[s]+'</span>':'')+(edit&&e.t==='hit'&&!e.ref?'</button>':'')+'</td>'+(edit?'<td class="wxc"><button class="wx" data-del="'+e.id+'" aria-label="'+text(e)+'を消す">✕</button></td>':'')+'</tr>'});
-      if(b!==a.cur){var t=atSum(b);
-        t.push(b.end?'終了画面 '+ENDS[b.end.e][0]+'（'+ENDS[b.end.e][1]+'）':'終了画面 未入力');
-        h+='<tr class="wat"><td colspan="'+nc+'">'+(edit?'<button data-atd="'+(from+i)+'" aria-label="ATの内容を直す"><span>':'')+'<b>'+(b.orphan?'AT（当選の記録なし）':'AT')+'</b>'+t.join(' ・ ')+(edit?'</span><small>直す</small></button>':'')+'</td></tr>'}
+          '<td class="nt">'+(edit&&e.t==='hit'&&!e.ref?'<button data-ced="'+e.id+'" aria-label="当選契機を直す"><u>'+ROLES[e.r]+'</u>':'<div>'+(e.t==='hit'?ROLES[e.r]:e.t==='mys'?'謎当たり':e.t==='back'?'AT終了後':'天井'))+(s!=null?'<span class="wchip s'+s+'">'+STATES[s]+'</span>':'')+(edit&&e.t==='hit'&&!e.ref?'</button>':'</div>')+'</td>'+(edit?'<td class="wxc"><button class="wx" data-del="'+e.id+'" aria-label="'+text(e)+'を消す">✕</button></td>':'')+'</tr>'});
+      if(b!==a.cur)h+='<tr class="wat"><td colspan="'+nc+'">'+'<details'+(edit?' data-ao="'+b.key+'"'+(AO[b.key]?' open':''):'')+'><summary><b>'+(b.orphan?'AT（当選の記録なし）':'AT')+'</b><small></small></summary>'+atBox(b)+(edit?'<button data-atd="'+(from+i)+'">このATを直す</button>':'')+'</details></td></tr>';
     });
     return {html:h+'</tbody></table>',total:bl.length};
   }
   function vHist(){
     var t=histTable(true,histShow),rest=t.total-histShow,h='<section class="card"><div class="whd"><b>当選履歴</b><span>'+winCount()+'件</span></div>';
     if(!t.total)h+='<div class="empty">まだ当選の記録はありません。<br>カウントの画面で「CZ」「直撃」を押すと、ここに並びます。</div>';
-    else h+=(rest>0?'<button class="wmore" style="margin-bottom:8px" data-a="hmore">▾ 前のATを開く（あと'+rest+'回分）</button>':'')+t.html+'<p class="note">いちばん下が最新です。ATごとに区切っています。G数、開眼の結果、それ以外の当選契機、金色のATの行は、押すと直せます。</p>';
+    else h+=(rest>0?'<button class="wmore" style="margin-bottom:8px" data-a="hmore">▾ 前のATを開く（あと'+rest+'回分）</button>':'')+t.html+'<p class="note">いちばん下が最新です。ATごとに区切っています。G数、開眼の結果、それ以外の当選契機は、押すと直せます。金色のATの行を押すと、ATの中身が出ます。</p>';
     h+='</section>'+(t.total?'<button class="psave" data-photo="live">当選履歴を写真に保存</button>':'');
     var L=S.ev.filter(function(e){return !isWin(e)&&e.t!=='res'}).slice(-40).reverse();
     if(L.length)h+='<section class="card"><button class="wmore" data-a="log" aria-expanded="'+logOpen+'">小役・AT中・G数の記録を直す '+(logOpen?'▴':'▾')+'</button>'+(logOpen?L.map(function(e){return '<div class="log"><span class="wchip s'+(e.s!=null?e.s:0)+'">'+(e.s!=null?STATES[e.s]:e.t==='bonus'||e.t==='shin'||e.t==='sbt'||e.t==='open'||e.t==='end'||e.t==='back'?'AT':'G数')+'</span><span>'+text(e)+'</span><button class="wx" data-del="'+e.id+'" aria-label="'+text(e)+'を消す">✕</button></div>'}).join('')+'<p class="note">新しい順に40件まで出ます。</p>':'')+'</section>';
@@ -819,7 +832,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function mlink(u,t,out){return '<a class="mrow" href="'+u+'"'+(out?' target="_blank" rel="noopener"':'')+'><span class="t">'+t+'</span><i>›</i></a>'}
   // お知らせ。新しいものを上に足す
   var NEWS=[
-    ['更新　2026年12月26日','カウンターを使いやすくしました',['小役ごとのCZ・直撃の当選率を、カウント画面でいつも見られるようにしました','打ちながら書けるメモを付けました（右端の「メモ」）','高確A・高確Bの示唆演出の一覧を付けました','各種データに「設定差がある合算」を足しました','引き戻しの回数と割合を、AT回数と一緒に出すようにしました','背景を「青と赤の炎」に変えました。前の背景は「背景テーマ」で選べます','使い方を順番に案内するチュートリアルを付けました（メニューの「ヘルプ」）','取扱説明書を画像付きにしました','真眼の極に成功したあと、真バジリスクタイムに突入したかも数えられるようにしました']],
+    ['更新　2026年12月26日','カウンターを使いやすくしました',['小役ごとのCZ・直撃の当選率を、カウント画面でいつも見られるようにしました','打ちながら書けるメモを付けました（右端の「メモ」）','高確A・高確Bの示唆演出の一覧を付けました','各種データに「設定差がある合算」を足しました','引き戻しの回数と割合を、AT回数と一緒に出すようにしました','背景を「青と赤の炎」に変えました。前の背景は「背景テーマ」で選べます','使い方を順番に案内するチュートリアルを付けました（メニューの「ヘルプ」）','当選履歴で、ATの行を押すと中身を細かく見られるようにしました','取扱説明書を画像付きにしました','真眼の極に成功したあと、真バジリスクタイムに突入したかも数えられるようにしました']],
     ['公開　2026年12月24日','バジリスク4カウンターのウェブ版を公開しました',['小役からのCZ・直撃を、通常・高確A・高確Bに分けて数えられます','ATの開始画面・ボーナス・真眼の極・終了画面も記録できます','無料で、登録なしで使えます']]
   ];
   function sec(t,rows){return '<div class="msec">'+t+'</div><div class="mgroup">'+rows+'</div>'}
@@ -874,7 +887,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     rate:[function(){return demo('',function(){return pick(vRates(true),'.cap:nth-of-type(2)')})},['.seg','.rt.df','.rt:not(.df)'],'小役からの当選率'],
     memo:[function(){return demo('',function(){return pick(vCount(),'.stc+.cnt')+'<span class="memoh has">メ<br>モ</span>'})},['.memoh'],'画面の右端のメモ'],
     save:[function(){return '<div class="mgroup">'+mrow('data-mp="save"','この実戦を保存')+mrow('data-mp="sess"','実戦履歴','3件',1)+'</div><div class="mgroup" style="margin-top:12px">'+mrow('data-mp="tr"','記録の引き継ぎ','',1)+'</div>'},['[data-mp=save]','[data-mp=sess]','[data-mp=tr]'],'メニューの一部'],
-    fix:[function(){return demo('',function(){return undoRow()+'<section class="card" style="margin-top:14px"><div class="whd"><b>当選履歴</b><span>'+winCount()+'件</span></div>'+histTable(true,0).html+'</section>'})},['.undo button','.wx','[data-ged]','[data-red]','[data-ced]','[data-atd]'],'取り消すボタンと当選履歴']
+    fix:[function(){return demo('',function(){return undoRow()+'<section class="card" style="margin-top:14px"><div class="whd"><b>当選履歴</b><span>'+winCount()+'件</span></div>'+histTable(true,0).html+'</section>'})},['.undo button','.wx','[data-ged]','[data-red]','[data-ced]','.wat summary'],'取り消すボタンと当選履歴']
   };
   // [見出し, 画像, 番号の説明, 補足]
   function manList(){return [
@@ -890,7 +903,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['メモ','memo',['右端の<b>「メモ」</b>を押すか、画面を左にスワイプすると開きます。右にスワイプすると閉じます。'],['書いた内容はすぐに残り、実戦を保存すると、その実戦の記録に付きます。あとから実戦履歴で直せます。','メモは端末の中だけに残り、みんなの共有には送りません。']],
     ['実戦の保存','save',['打ち終わったら、メニューの<b>「この実戦を保存」</b>を押します。設定とメモを付けて保存でき、カウントは0に戻ります。','保存した実戦は、<b>「実戦履歴」</b>で見られます。設定とメモは、あとからでも直せます。','機種変更のときは、<b>「記録の引き継ぎ」</b>で別の端末に移せます。'],[]]].concat(nh('cloud')||DEV?[
     ['みんなの共有','',['メニューの「実戦を共有する」をオンにすると、保存した実戦の数字が、みんなの集計に加わります。無料です。','送るのは、設定とその根拠、数えた記録だけです。メモと日時は送りません。','「みんなの共有を見る」で、設定ごとの当選率や終了画面の割合を見られます。','送ったあとに設定を直すと、集計も直ります。'],[]]]:[],[
-    ['間違えたら','fix',['カウントの画面の下にある<b>「取り消す」</b>で、直前の操作を戻せます。','前の記録は、当選履歴の<b>✕</b>で消せます。','<b>G数</b>を入れたり、直したりできます。','開眼の<b>成功・失敗</b>を直せます。','「それ以外の当選」の<b>当選契機</b>を直せます。','金色の<b>ATの行</b>を押すと、ATの開始画面・ボーナス・真眼の極・終了画面を数え直せます。'],[]]])}
+    ['間違えたら','fix',['カウントの画面の下にある<b>「取り消す」</b>で、直前の操作を戻せます。','前の記録は、当選履歴の<b>✕</b>で消せます。','<b>G数</b>を入れたり、直したりできます。','開眼の<b>成功・失敗</b>を直せます。','「それ以外の当選」の<b>当選契機</b>を直せます。','金色の<b>ATの行</b>を押すと、開始画面・ボーナス・真眼の極・終了画面が出ます。<b>「このATを直す」</b>で数え直せます。'],[]]])}
   function manHTML(){
     var L=manList();
     return '<div class="mgroup"><div class="mpad"><h3>目次</h3><p>画像の<b class="mred">赤い番号</b>は、下の説明の番号と同じです。画像の数字は見本です。</p><div class="mtoc">'+L.map(function(m,i){return '<button data-mj="'+i+'">'+m[0]+'</button>'}).join('')+'</div></div></div>'+
@@ -1082,7 +1095,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['AT中','真眼の極に入ったら','結果が出たら、<strong>成功</strong>か<strong>失敗</strong>を押します。成功して<strong>真バジリスクタイム</strong>に突入したら、下も押します。','.shin,.sbt','at'],
     ['AT中','ATが終わったら、終了画面','出た<strong>終了画面</strong>を押すとATが終わり、通常時の画面に戻ります。','[data-end]','at'],
     ['AT中','引き戻したら、巻物を押す','AT終了後'+BACKG+'G以内にATへ<strong>引き戻したときだけ</strong>押します。引き戻さなかったら、何も押しません。','[data-back],.bkr','back'],
-    ['見る・直す','当選履歴で見る・直す','<strong>G数・結果・金色のATの行</strong>は、押すと直せます。✕で消せます。','.wtbl tbody tr:nth-child(-n+3)','','h'],
+    ['見る・直す','当選履歴で見る・直す','<strong>G数・結果</strong>は、押すと直せます。<strong>金色のATの行</strong>を押すと、ATの中身を見られます。✕で消せます。','.wtbl tbody tr:nth-child(-n+3)','','h'],
     ['見る・直す','各種データで確率を見る','<strong>通常G数</strong>を押して、いまのG数を入れると確率が出ます。下には、小役ごとの当選率もあります。','#view>.cap:first-child .tgbox,#view>.cap:first-child .wrs','','r'],
     ['見る・直す','押し間違えたら「取り消す」','カウント画面の下の<strong>「取り消す」</strong>で、直前の操作を戻せます。','.undo',''],
     ['そのほか','メモを書く','右端の<strong>「メモ」</strong>を押すか、画面を左にスワイプすると開きます。台番号や気づいたことを書けます。','#memoh',''],
