@@ -290,6 +290,12 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 @media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
 @media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot b{font-size:16px}}
 @media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
+/* 引き戻しの右の、AT回数を分母にした割合 */
+.bkr{grid-column:2/4;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 10px;padding:5px 4px;text-align:center;background:#120b10d9;border-radius:8px;box-shadow:0 0 0 1px #6b5a55;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bkr small{width:100%;font:800 11px/1.2 var(--gothic);color:#f3e6d2}.bkr span{font:800 15px/1.15 var(--gothic);color:#f3e6d2}.bkr i{margin:0 1px;font-style:normal;font-weight:700;color:#a59a94}
+.bkr b{font:900 17px/1.15 var(--gothic);color:#a59a94}.bkr.on b{color:#6fe0d6}
+@media (max-height:700px){.bkr{padding:2px 4px}}
+@media (max-width:355px){.bkr small{font-size:10px}.bkr{column-gap:6px}.bkr span{font-size:12.5px}.bkr b{font-size:14.5px}}
 </style>
 </head>
 <body data-s="0">
@@ -443,8 +449,10 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     if(pending())return '<div class="ask"><span>開眼チャレンジの<br>結果は？</span><button class="red" data-res="1">成功</button><button class="grey" data-res="0">失敗</button></div>';
     return ''}
   // 引き戻しの行。AT終了のあと、次の当たりを入れるまで、謎当たりの下に出す。引き戻したときだけ巻物を押す（失敗は押さない。2026-12-24 ユーザー指示）
-  function backRow(){if(!askBack())return '';var n=backs().w;
-    return '<div class="row5 bk"><button class="fuda" data-back="1" aria-label="引き戻し '+n+'回。押すと1回足す"><span class="n">引き戻し<small>AT終了後'+BACKG+'G以内</small></span><i class="sho"></i><span class="c">'+n+'</span></button></div>'}
+  function backRow(){if(!askBack())return '';var n=backs().w,all=atCount();
+    return '<div class="row5 bk"><button class="fuda" data-back="1" aria-label="引き戻し '+n+'回。押すと1回足す"><span class="n">引き戻し<small>AT終了後'+BACKG+'G以内</small></span><i class="sho"></i><span class="c">'+n+'</span></button>'+
+      // AT回数を分母にした引き戻しの割合（2026-12-26 ユーザー指示。各種データの成功率は、結果が決まった分だけが分母）
+      '<div class="bkr'+(n?' on':'')+'"><small>引き戻し / AT回数</small><span>'+n+'<i>/</i>'+all+'</span><b>'+ballPct(n,all)+'</b></div></div>'}
   function vNormal(){
     var h=askBar(),ta=0,tc=0,tb=0;
     MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);ta+=c;tc+=nHit(r,S.s,true);tb+=nHit(r,S.s,false);
