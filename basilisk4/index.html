@@ -313,6 +313,16 @@ body.memo-open .memop{transform:none;visibility:visible}
 .dft{margin:11px 0 6px;font:800 15px/1.3 var(--mincho);color:#f3e2b4;text-shadow:0 0 3px #1d0000,0 1px 2px #1d0000}
 table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table.rt.df th{color:#fff}.dft.two{margin-top:15px}
 @media (max-width:355px){table.rt.df th:first-child{width:42%}table.rt.df td.rnd{padding-left:5px;letter-spacing:-.03em}}
+/* 高確の示唆演出の一覧 */
+.stc .how{padding-right:64px}.ensb{position:absolute;right:4px;bottom:0;padding:1px 5px 6px}.ensb span{display:block;padding:4px 7px;border:1px solid #e8c46a;border-radius:9px;background:#2a1318;color:#ffe2a0;font:800 11px/1.25 var(--gothic);text-align:center;white-space:nowrap}
+.sheet .ensl{margin:0 0 9px;font-size:13.5px;color:var(--ink)}.ensl b{color:#ffd98a}
+.ens{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);margin:0;border:1px solid #6b5158;border-radius:10px;overflow:hidden;font-size:13px;line-height:1.5}
+.ens dt,.ens dd{margin:0;padding:8px 7px;border-top:1px solid #54444b}.ens dt:first-of-type,.ens dd:first-of-type{border-top:0}
+.ens dt{background:color-mix(in srgb,var(--e) 42%,#17131a);font-weight:800;font-size:12px;color:#fff}.ens dd{background:#120e15;color:#eadcd2}.ens dd b{display:inline-block;color:#ffd98a}
+.ens.s1{--e:#c2501f}.ens.s2{--e:#1f7ba3}
+.ensa{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border:1px solid #e8c46a;border-radius:12px;background:#2a1318;color:#ffe2a0;font:800 14px/1.3 var(--gothic);text-decoration:none}
+.sheet .ensn{margin:8px 0 2px;text-align:center;font-size:11.5px}
+@media (max-width:355px){.stc .how{padding-right:56px}.ensb{right:1px;padding-left:2px}.ensb span{padding:3px 4px;font-size:10px}.ens dt{padding:7px 6px;font-size:11.5px}.ens dd{padding:7px;font-size:12px}}
 </style>
 </head>
 <body data-s="0">
@@ -463,7 +473,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     return '<button class="hit '+(cz?'cz':'bt')+(n?' has':'')+(q?' wp':'')+'" '+attr+'><b>'+n+'</b>'+label+(q?'<i class="pc">'+q+'</i>':'')+'</button>'}
   function vCount(){
     if(S.at)return '<div class="athd"><b>AT中</b><small>'+(inAt()&&!segs().closed.slice(-1)[0].orphan?atCount()+'回目のAT':'当選の記録なし')+'</small></div>'+vAt()+'<button class="swap" data-a="tonm">‹ 通常時のカウントへ</button>';
-    return cap('いまの状態','<div class="states" role="group" aria-label="いまの状態">'+STATES.map(function(n,i){return '<button data-state="'+i+'" aria-pressed="'+(S.s===i)+'"><b>'+n+'</b><small>'+HINT[i]+'</small></button>'}).join('')+'</div>'+how('今の状態を選んでください','状態が変わったら、その都度選び直します',1),'cnt')+
+    return cap('いまの状態','<div class="states" role="group" aria-label="いまの状態">'+STATES.map(function(n,i){return '<button data-state="'+i+'" aria-pressed="'+(S.s===i)+'"><b>'+n+'</b><small>'+HINT[i]+'</small></button>'}).join('')+'</div>'+how('今の状態を選んでください','状態が変わったら、その都度選び直します',1)+'<button class="ensb" data-a="ens" aria-label="高確の示唆演出の一覧を見る"><span>高確の<br>演出一覧</span></button>','cnt stc')+
       vNormal()+'<button class="swap'+(inAt()?' now':'')+'" data-a="toat">'+(inAt()?'ATのカウントへ戻る ›':'ATのカウントへ ›')+'</button>';
   }
   // 結果がまだの開眼があるときだけ出る。G数と確率は各種データで見る（2026-12-23 ユーザー指示でこの画面から外した）
@@ -635,9 +645,34 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   var CL='<button class="close" data-a="close">やめる</button>';
   function padHTML(v){return '<p class="num">'+(v||'0')+'<small>G</small></p><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-n="'+n+'">'+n+'</button>'}).join('')+'<button class="w" data-n="c">消す</button><button data-n="0">0</button><button class="w" data-n="b">1字戻す</button></div>'}
   function gRow(){return '<button class="gin" data-a="pad"><span>当たったG数（前回のATから）</span>'+(P.v?'<b>'+P.v+'G</b>':'<b class="ex">例 123</b>')+'</button>'}
+  // 高確A・高確Bの示唆演出（解析サイトの情報をユーザーが2026-12-26に共有。画像は権利の都合で載せず、文字だけ）
+  var HZ='<b>ハズレ</b>',RB='<b>通常リプレイ</b>か<b>共通ベル</b>',HRB='<b>ハズレ</b>・<b>通常リプレイ</b>・<b>共通ベル</b>のどれか';
+  var ENS=[null,[
+    ['ステージチェンジ','土岐峠へ移行'],
+    ['弦之介アクション<br>（朧アクション）','リール始動時か、第3停止で告知'],
+    ['刑部酒樽<br>（朱絹打ち水）','第3停止の酒樽沢山（水瓶から陣五郎）で、'+HRB],
+    ['甲賀キャラセリフ<br>（伊賀キャラセリフ）','青文字で、'+HRB],
+    ['お胡夷と左衛門','導入時のチャンスパターン（釣りをする将監）で'+HZ],
+    ['地虫占い','第1停止の「平凡」で'+HZ+'<br>第3停止の「平凡」で'+RB],
+    ['小四郎木彫り','「フクロウ」で、'+HRB],
+    ['夜叉丸と蛍火','「白」で'+RB+'<br>第3停止の夜叉丸セリフ「白文字」で'+HZ]
+  ],[
+    ['土岐峠背景変化','「鳥」で'+HZ+'<br>（背景で小さい鳥が飛ぶパターン!?）'],
+    ['弦之介アクション<br>（朧アクション）','演出導入後（バストアップ）、<b>何もなし</b>'],
+    ['刑部酒樽<br>（朱絹打ち水）','第3停止の酒樽沢山（水瓶から陣五郎）「白」で'+RB],
+    ['お胡夷と左衛門','「クナイ」で'+HZ],
+    ['地虫占い','第3停止の「平凡」で'+HZ],
+    ['甲賀（伊賀）背景変化','「雷」以外で'+HZ],
+    ['小四郎木彫り','第3停止の「カエル」で'+HZ],
+    ['夜叉丸と蛍火','「土産なし」で'+HZ],
+    ['予告音','予告音が鳴って、<b>何もなし</b>']
+  ]];
+  function ensHTML(s){return '<h3>高確の示唆演出</h3><div class="seg">'+[1,2].map(function(i){return '<button data-ens="'+i+'" aria-pressed="'+(s===i)+'" style="--c:'+SCOL[i]+'">'+STATES[i]+'</button>'}).join('')+'</div>'+
+    '<p class="ensl">下の演出が出たら、<b>'+(s===1?'高確A以上':'高確B')+'か前兆中</b>が濃厚です</p><dl class="ens s'+s+'">'+ENS[s].map(function(e){return '<dt>'+e[0]+'</dt><dd>'+e[1]+'</dd>'}).join('')+'</dl><a class="ensa" href="https://chonborista.com/slot/universal-slot/269375/#kokaku-'+(s===1?'a':'b')+'-shisa" target="_blank" rel="noopener">演出の画像を見る（ちょんぼりすた）↗</a><p class="ensn">参考: ちょんぼりすた。公式発表ではありません。</p>'}
   function drawSheet(){
     var h;$('toast').classList.remove('on');
     if(P.web)h=WEBASK+CL;
+    else if(P.ens)h=ensHTML(P.ens)+CL.replace('やめる','閉じる');
     else if(P.ask)h='<h3>'+P.ask.title+'</h3><p style="margin-bottom:14px">'+P.ask.msg+'</p><button class="big red" data-a="askok">'+P.ask.ok+'</button>'+CL;
     else if(P.ced)h='<h3>当選契機</h3>'+causeBtns('data-cr',byId(P.ced).r,isCz(byId(P.ced).k))+CL;
     else if(P.red)h='<h3>開眼チャレンジの結果</h3>'+resBtns('data-rr')+CL;
@@ -898,6 +933,8 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(A==='gok')saveG();
     else if(A==='kai'){P.k='kai';drawSheet()}
     else if(A==='close')closeSheet();
+    else if(A==='ens'){P={ens:S.s===2?2:1};drawSheet()}
+    else if(d.ens){P={ens:+d.ens,top:P&&P.top};drawSheet();$('sheet').scrollTop=0}
     else if(A==='askok'){var fn=P.ask.fn;closeSheet();fn()}
     else if(A==='hmore'){histShow+=HIST_STEP;render()}
     else if(A==='log'){logOpen=!logOpen;render()}
