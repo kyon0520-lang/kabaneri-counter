@@ -278,6 +278,18 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 .shin .edr{margin:0;gap:4px}.shin .mn{width:36px;font-size:14px}.shin .edr .tile{gap:2px;padding-left:9px;padding-right:8px}
 .ends [aria-pressed=true]{background:color-mix(in srgb,var(--f) 34%,#120e15)}
 .edr .tile[data-bonus] .bars i{width:min(24px,6vw)}@media (max-width:374px){.edr .tile[data-bonus] .bars{display:none}.edr .tile[data-bonus]{padding-left:12px}}@media (max-width:355px){.shin .edr .n{font-size:14px}.shin .edr .c{font-size:22px}.shin .mn{width:32px}}
+/* 玉の下の当選率 */
+.hit.wp{font-size:11px;line-height:1.1;padding-bottom:15px}.hit.wp b{font-size:20px;line-height:1}
+.hit .pc{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);min-width:46px;padding:1px 5px;border-radius:9px;background:#120b10;border:1px solid #6b5a55;color:#cfc2b8;font:800 12.5px/1.25 var(--gothic);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:none}
+.hit.has .pc{border-color:var(--hg);color:#fff}.hit.cz.has .pc{color:#ffdf8a}.hit.bt.has .pc{color:#ffb3a6}
+@media (max-height:700px){.hit.wp{font-size:9.5px;padding-bottom:12px}.hit.wp b{font-size:16px}.hit .pc{font-size:12px;line-height:1.15}}
+/* 小役3つの合算の行 */
+.row5.tot{align-items:center;margin-top:7px;padding:4px 0;background:#120b10d9;border-radius:8px;box-shadow:0 0 0 1px #6b5a55}
+.tot span{padding-left:14px;font:800 14px/1.2 var(--mincho);color:#f3e6d2;white-space:nowrap}.tot small{margin-left:8px;font:700 12px/1 var(--gothic);color:#cfc2b8}
+.tot b{text-align:center;font:900 17px/1.15 var(--gothic);font-variant-numeric:tabular-nums;color:#a59a94}.tot .cz.on{color:#ffc93c}.tot .bt.on{color:#ff8370}
+@media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
+@media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot small{margin-left:5px;font-size:11px}.tot b{font-size:16px}}
+@media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
 </style>
 </head>
 <body data-s="0">
@@ -417,7 +429,10 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
   function bar(name,n,all,col){return '<div class="hb"><span>'+name+'</span><div class="ht"><i style="width:'+(all?n*100/all:0)+'%;--b:'+col+'"></i></div><span><b>'+(all?(n*100/all).toFixed(1)+'%':'—')+'</b><small>'+n+' / '+all+'</small></span></div>'}
 
   // ---- カウント ----
-  function hitBtn(cz,n,attr,label){return '<button class="hit '+(cz?'cz':'bt')+(n?' has':'')+'" '+attr+'><b>'+n+'</b>'+label+'</button>'}
+  // all を渡すと、玉の下に当選率（いまの状態の 当選÷出た回数）を出す（2026-12-26 ユーザー指示）
+  function ballPct(n,all){return all?(n===0||n>=all?(n?100:0):(n*100/all).toFixed(1))+'%':'—'}
+  function hitBtn(cz,n,attr,label,all){var q=all==null?'':ballPct(n,all);
+    return '<button class="hit '+(cz?'cz':'bt')+(n?' has':'')+(q?' wp':'')+'" '+attr+'><b>'+n+'</b>'+label+(q?'<i class="pc">'+q+'</i>':'')+'</button>'}
   function vCount(){
     if(S.at)return '<div class="athd"><b>AT中</b><small>'+(inAt()&&!segs().closed.slice(-1)[0].orphan?atCount()+'回目のAT':'当選の記録なし')+'</small></div>'+vAt()+'<button class="swap" data-a="tonm">‹ 通常時のカウントへ</button>';
     return cap('いまの状態','<div class="states" role="group" aria-label="いまの状態">'+STATES.map(function(n,i){return '<button data-state="'+i+'" aria-pressed="'+(S.s===i)+'"><b>'+n+'</b><small>'+HINT[i]+'</small></button>'}).join('')+'</div>'+how('変わったら押す。回数は状態ごとに記録'),'cnt')+
@@ -431,10 +446,12 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
   function backRow(){if(!askBack())return '';var n=backs().w;
     return '<div class="row5 bk"><button class="fuda" data-back="1" aria-label="引き戻し '+n+'回。押すと1回足す"><span class="n">引き戻し<small>AT終了後'+BACKG+'G以内</small></span><i class="sho"></i><span class="c">'+n+'</span></button></div>'}
   function vNormal(){
-    var h=askBar();
-    MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);
+    var h=askBar(),ta=0,tc=0,tb=0;
+    MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);ta+=c;tc+=nHit(r,S.s,true);tb+=nHit(r,S.s,false);
       h+='<div class="row5"><button class="fuda'+(r===1&&c>99?' w':'')+'" data-role="'+r+'" aria-label="'+n+' '+c+'回。押すと1回足す">'+ICON[r]+'<span class="n">'+n+'</span><i class="sho"></i><span class="c'+(c>99?' s':'')+'">'+c+'</span></button>'+
-      hitBtn(true,nHit(r,S.s,true),'data-hit="'+r+'" data-cz="1" aria-label="'+n+'からCZ"','CZ')+hitBtn(false,nHit(r,S.s,false),'data-hit="'+r+'" data-cz="0" aria-label="'+n+'から直撃"','直撃')+'</div>'});
+      hitBtn(true,nHit(r,S.s,true),'data-hit="'+r+'" data-cz="1" aria-label="'+n+'からCZ '+nHit(r,S.s,true)+'回"','CZ',c)+hitBtn(false,nHit(r,S.s,false),'data-hit="'+r+'" data-cz="0" aria-label="'+n+'から直撃 '+nHit(r,S.s,false)+'回"','直撃',c)+'</div>'});
+    // 小役3つを合わせた、CZだけ・直撃だけの当選率（いまの状態。2026-12-26 ユーザー指示）
+    h+='<div class="row5 tot"><span>小役3つの合算<small>'+ta+'回</small></span><b class="cz'+(tc?' on':'')+'" aria-label="CZの合算">'+ballPct(tc,ta)+'</b><b class="bt'+(tb?' on':'')+'" aria-label="直撃の合算">'+ballPct(tb,ta)+'</b></div>';
     return cap('小役カウント',h+how('出たら左の小役、当たったら右の玉を押す'),'cnt')+cap('その他の当選','<div class="row5"><div class="lab o"><span><b>それ以外の当選</b><small>弱チェリー・天井など</small></span><i class="sho"></i></div>'+hitBtn(true,nHit(OTHER,S.s,true),'data-hit="5" data-cz="1" aria-label="それ以外の小役からCZ"','CZ')+hitBtn(false,nHit(OTHER,S.s,false)+num(function(e){return e.t==='ceil'&&e.s===S.s}),'data-hit="5" data-cz="0" aria-label="それ以外の小役から直撃"','直撃')+'</div>'+
       '<div class="row5"><div class="lab"><span><b>謎当たり</b><small>高確B・小役なし</small></span><i class="sho"></i></div>'+hitBtn(true,nMys(true),'data-mys="cz"','謎CZ')+hitBtn(false,nMys(false),'data-mys="bt"','謎直撃')+'</div>'+backRow()+how(askBack()?'当たったら右の玉、引き戻しは巻物を押す':'当たった時だけ右の玉を押す（出た回数は不要）'),'cnt')+undoRow();
   }
@@ -707,7 +724,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
     theme:['背景テーマ',function(){return '<div class="mgroup">'+SKINS.map(function(s){return mrow('data-skin="'+s[0]+'"',s[1],s[0]===skinNow()?'✓ 使用中':'',s[0]==='custom')}).join('')+'</div>'+(bgImg()?'<div class="mgroup">'+mrow('data-a="bgpick"','画像を選び直す')+mrow('data-a="bgclear"','選んだ画像を消す','',0,'danger')+'</div>':'')+'<p class="note">自分の画像は、この端末にだけ残ります。</p>'}],
     tr:['記録の引き継ぎ',function(){return '<div class="mgroup"><div class="mpad">機種変更などで、保存した実戦の記録を別の端末に移せます。登録は要りません。</div>'+mrow('data-a="trout"','記録を書き出す（ファイル）<small>保存した実戦 '+SES.length+'件を、ファイルに保存します</small>')+mrow('data-a="trin"','ファイルから読み込む<small>いまの記録に足します。同じ実戦は重ねません</small>')+'</div><p class="note">ファイルにはメモの中身も入ります。数え途中のカウントは移りません。</p>'}],
     man:['取扱説明書',function(){return [['小役が出たら','<li>上の「いまの状態」で、状態（通常・高確A・高確B）を選びます。</li><li>巻物・強チェリー・強ベルが出たら、その名前のボタンを押します。その状態の回数が1つ増えます。</li><li>弱チェリーやチャンスベルなど、ほかの小役は数えなくて大丈夫です。</li>'],
-      ['CZ・直撃に当たったら','<li>当たった小役の行の「CZ」か「直撃」を押します。ほかの小役・プレミアムビッグボーナス・天井で当たったら「それ以外の当選」の行を押し、当選契機を選びます。</li><li>小役のボタンを押し忘れていても大丈夫です。出た回数も自動で1回足します。</li><li>小役が出たときの状態は自動で決まります。違うときだけ「変更する」で直します。</li><li>当たったG数を入れます。G数は前回のATからの数字です。</li><li>CZは開眼か破幻を選びます。開眼は、続けて成功・失敗を選びます。CZが終わってから入れるときは「結果はあとで入れる」を押します。</li><li>小役なしで当たったら、いちばん下の「謎CZ」「謎直撃」を押します。</li>'],
+      ['CZ・直撃に当たったら','<li>当たった小役の行の「CZ」か「直撃」を押します。ほかの小役・プレミアムビッグボーナス・天井で当たったら「それ以外の当選」の行を押し、当選契機を選びます。</li><li>小役のボタンを押し忘れていても大丈夫です。出た回数も自動で1回足します。</li><li>玉の下の%は、いまの状態での当選率（当選した回数÷小役が出た回数）です。下の「小役3つの合算」は、巻物・強チェリー・強ベルを合わせた、CZと直撃それぞれの当選率です。</li><li>小役が出たときの状態は自動で決まります。違うときだけ「変更する」で直します。</li><li>当たったG数を入れます。G数は前回のATからの数字です。</li><li>CZは開眼か破幻を選びます。開眼は、続けて成功・失敗を選びます。CZが終わってから入れるときは「結果はあとで入れる」を押します。</li><li>小役なしで当たったら、いちばん下の「謎CZ」「謎直撃」を押します。</li>'],
       ['ATに入ったら','<li>ATに当たると、自動でATの画面になります。</li><li>画面の下のボタンで、通常時の画面とATの画面を行き来できます。</li><li>ATに入ったときの開始画面を押します。1回のATに1つで、別の画面を押すと入れ替わります。</li><li>ボーナスに当たるたびに、種類を押します。</li><li>「真眼の極」に入ったら、成功か失敗を押します。</li><li>ATが終わったら、出た終了画面を押します。通常時の画面に戻ります。</li>'],
       ['引き戻し','<li>AT終了画面を記録すると、「その他の当選」の謎当たりの下に「引き戻し」の巻物が出ます。AT終了後'+BACKG+'G以内にATへ引き戻したときだけ押します。引き戻さなかったときは、何も押しません。</li><li>小役からのCZや直撃で当たったときは、いつもどおり小役の行から入れます。G数が'+BACKG+'G以内なら、自動で引き戻しに数えます。</li><li>引き戻しのG数は、当選履歴で入れられます（入れなくてもかまいません）。</li>'],
       ['ゲーム数と確率','<li>やめるときや途中で確率を見たいときは、「各種データ」の「通常G数」を押して、いまのG数を入れます。</li><li>前の人の続きから打つときは「打ち始めのG数」も入れます。</li><li>G数が抜けた当たりは、確率の計算から外れます。当選履歴であとから入れられます。</li>'],
