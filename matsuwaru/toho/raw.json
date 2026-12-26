@@ -50690,5 +50690,98 @@
   ],
   "unassigned": [],
   "listed": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/27/072010",
+  "articleDate": "2026-12-27",
+  "targetDate": "2026-12-26",
+  "postDate": "2026-12-25",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2136424200848207994",
+  "title": "12月26日のマルハン新宿東宝ビルまとめ✏️6のつく日は末尾6を最優先で！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "アナザー末尾4",
+    "matched": false,
+    "keyword": "クワトロ",
+    "chain": [
+     "クワトロ"
+    ],
+    "raw": "・クワトロ",
+    "result": null
+   },
+   {
+    "machine": "沖ドキゴージャス",
+    "matched": false,
+    "keyword": "黒",
+    "chain": [
+     "黒",
+     "ブラック",
+     "図柄にブラック"
+    ],
+    "raw": "黒→ブラック→図柄にブラック",
+    "result": null
+   },
+   {
+    "machine": "モンハンライズ",
+    "matched": false,
+    "keyword": "29分投稿",
+    "chain": [
+     "29分投稿",
+     "肉"
+    ],
+    "raw": "29分投稿→肉",
+    "result": null
+   },
+   {
+    "machine": "ミスター",
+    "matched": false,
+    "keyword": "黒豚",
+    "chain": [
+     "黒豚",
+     "ブラック",
+     "ミスター"
+    ],
+    "raw": "黒豚→ブラック→ミスター",
+    "result": null
+   },
+   {
+    "machine": "アバサー",
+    "matched": false,
+    "keyword": "29分投稿",
+    "chain": [
+     "29分投稿",
+     "ぷくぅ"
+    ],
+    "raw": "29分投稿→ぷくぅ",
+    "result": null
+   },
+   {
+    "machine": "戦国恋姫",
+    "matched": false,
+    "keyword": "クーポン",
+    "chain": [
+     "クーポン",
+     "ポンポンチャンス"
+    ],
+    "raw": "クーポン→ポンポンチャンス",
+    "result": null
+   },
+   {
+    "machine": "ディスク2",
+    "matched": false,
+    "keyword": "のり",
+    "chain": [
+     "のり",
+     "ノリノリ"
+    ],
+    "raw": "のり→ノリノリ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": []
  }
 ]
