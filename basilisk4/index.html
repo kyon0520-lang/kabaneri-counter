@@ -285,10 +285,10 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 @media (max-height:700px){.hit.wp{font-size:9.5px;padding-bottom:12px}.hit.wp b{font-size:16px}.hit .pc{font-size:12px;line-height:1.15}}
 /* 小役3つの合算の行 */
 .row5.tot{align-items:center;margin-top:7px;padding:4px 0;background:#120b10d9;border-radius:8px;box-shadow:0 0 0 1px #6b5a55}
-.tot span{padding-left:14px;font:800 14px/1.2 var(--mincho);color:#f3e6d2;white-space:nowrap}.tot small{margin-left:8px;font:700 12px/1 var(--gothic);color:#cfc2b8}
+.tot span{padding-left:14px;font:800 14px/1.2 var(--mincho);color:#f3e6d2;white-space:nowrap}
 .tot b{text-align:center;font:900 17px/1.15 var(--gothic);font-variant-numeric:tabular-nums;color:#a59a94}.tot .cz.on{color:#ffc93c}.tot .bt.on{color:#ff8370}
 @media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
-@media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot small{margin-left:5px;font-size:11px}.tot b{font-size:16px}}
+@media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot b{font-size:16px}}
 @media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
 </style>
 </head>
@@ -451,7 +451,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
       h+='<div class="row5"><button class="fuda'+(r===1&&c>99?' w':'')+'" data-role="'+r+'" aria-label="'+n+' '+c+'回。押すと1回足す">'+ICON[r]+'<span class="n">'+n+'</span><i class="sho"></i><span class="c'+(c>99?' s':'')+'">'+c+'</span></button>'+
       hitBtn(true,nHit(r,S.s,true),'data-hit="'+r+'" data-cz="1" aria-label="'+n+'からCZ '+nHit(r,S.s,true)+'回"','CZ',c)+hitBtn(false,nHit(r,S.s,false),'data-hit="'+r+'" data-cz="0" aria-label="'+n+'から直撃 '+nHit(r,S.s,false)+'回"','直撃',c)+'</div>'});
     // 小役3つを合わせた、CZだけ・直撃だけの当選率（いまの状態。2026-12-26 ユーザー指示）
-    h+='<div class="row5 tot"><span>小役3つの合算<small>'+ta+'回</small></span><b class="cz'+(tc?' on':'')+'" aria-label="CZの合算">'+ballPct(tc,ta)+'</b><b class="bt'+(tb?' on':'')+'" aria-label="直撃の合算">'+ballPct(tb,ta)+'</b></div>';
+    h+='<div class="row5 tot"><span>小役3つの合算</span><b class="cz'+(tc?' on':'')+'" aria-label="CZの合算">'+ballPct(tc,ta)+'</b><b class="bt'+(tb?' on':'')+'" aria-label="直撃の合算">'+ballPct(tb,ta)+'</b></div>';
     return cap('小役カウント',h+how('出たら左の小役、当たったら右の玉を押す'),'cnt')+cap('その他の当選','<div class="row5"><div class="lab o"><span><b>それ以外の当選</b><small>弱チェリー・天井など</small></span><i class="sho"></i></div>'+hitBtn(true,nHit(OTHER,S.s,true),'data-hit="5" data-cz="1" aria-label="それ以外の小役からCZ"','CZ')+hitBtn(false,nHit(OTHER,S.s,false)+num(function(e){return e.t==='ceil'&&e.s===S.s}),'data-hit="5" data-cz="0" aria-label="それ以外の小役から直撃"','直撃')+'</div>'+
       '<div class="row5"><div class="lab"><span><b>謎当たり</b><small>高確B・小役なし</small></span><i class="sho"></i></div>'+hitBtn(true,nMys(true),'data-mys="cz"','謎CZ')+hitBtn(false,nMys(false),'data-mys="bt"','謎直撃')+'</div>'+backRow()+how(askBack()?'当たったら右の玉、引き戻しは巻物を押す':'当たった時だけ右の玉を押す（出た回数は不要）'),'cnt')+undoRow();
   }
