@@ -711,7 +711,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['予告音','予告音が鳴って、<b>何もなし</b>']
   ]];
   function ensHTML(s){return '<h3>高確の示唆演出</h3><div class="seg">'+[1,2].map(function(i){return '<button data-ens="'+i+'" aria-pressed="'+(s===i)+'" style="--c:'+SCOL[i]+'">'+STATES[i]+'</button>'}).join('')+'</div>'+
-    '<p class="ensl">下の演出が出たら、<b>'+(s===1?'高確A以上':'高確B')+'か前兆中</b>が濃厚です</p><dl class="ens s'+s+'">'+ENS[s].map(function(e){return '<dt>'+e[0]+'</dt><dd>'+e[1]+'</dd>'}).join('')+'</dl><a class="ensa" href="https://chonborista.com/slot/universal-slot/269375/#kokaku-'+(s===1?'a':'b')+'-shisa" target="_blank" rel="noopener">演出の画像を見る（ちょんぼりすた）↗</a><p class="ensn">参考: ちょんぼりすた。公式発表ではありません。</p>'}
+    '<p class="ensl">下の演出が出たら、<b>'+(s===1?'高確A以上':'高確B')+'か前兆中</b>が濃厚です</p><dl class="ens s'+s+'">'+ENS[s].map(function(e){return '<dt>'+e[0]+'</dt><dd>'+e[1]+'</dd>'}).join('')+'</dl><a class="ensa" href="https://chonborista.com/slot/universal-slot/269375/#kokaku-'+(s===1?'a':'b')+'-shisa" target="_blank" rel="noopener">演出の画像を見る</a><p class="ensn">参考: ちょんぼりすた</p>'}
   function drawSheet(){$('toast').classList.remove('on');$('sheet').innerHTML=sheetHTML();$('shade').hidden=false;place()}
   function sheetHTML(){
     var h;
