@@ -50783,5 +50783,154 @@
   ],
   "unassigned": [],
   "listed": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/28/080747",
+  "articleDate": "2026-12-28",
+  "targetDate": "2026-12-27",
+  "postDate": "2026-12-26",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2136786640370909566",
+  "title": "12月27日のマルハン新宿東宝ビルまとめ✏️36台設置のヴヴヴ2を筆頭に全体的に高稼働な機種多数！！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ヴヴヴ2",
+    "matched": false,
+    "keyword": "文中に「オススメです」",
+    "chain": [
+     "文中に「オススメです」",
+     "オススメ機種から"
+    ],
+    "raw": "文中に「オススメです」→オススメ機種から",
+    "result": null
+   },
+   {
+    "machine": "マイジャグV",
+    "matched": false,
+    "keyword": "迷子",
+    "chain": [
+     "迷子",
+     "マイⅤ（ゴ）"
+    ],
+    "raw": "迷子→マイⅤ（ゴ）",
+    "result": null
+   },
+   {
+    "machine": "ゼーガペイン",
+    "matched": false,
+    "keyword": "ステーキ8切れ",
+    "chain": [
+     "ステーキ8切れ",
+     "8台機種"
+    ],
+    "raw": "ステーキ8切れ→8台機種",
+    "result": null
+   },
+   {
+    "machine": "ゼーガペイン",
+    "matched": false,
+    "keyword": "⑧ステーキ1.5倍",
+    "chain": [
+     "⑧ステーキ1.5倍",
+     "8台機種"
+    ],
+    "raw": "⑧ステーキ1.5倍→8台機種",
+    "result": null
+   },
+   {
+    "machine": "アサルトリリィ",
+    "matched": false,
+    "keyword": "金から定食",
+    "chain": [
+     "金から定食",
+     "唐揚げ",
+     "トリ（アサル「トリ」ィ）"
+    ],
+    "raw": "金から定食→唐揚げ→トリ（アサル「トリ」ィ）",
+    "result": null
+   },
+   {
+    "machine": "GGO",
+    "matched": false,
+    "keyword": "ご（G）はんお（O）かわり自（G）由",
+    "chain": [
+     "ご（G）はんお（O）かわり自（G）由",
+     "GOG",
+     "GGO"
+    ],
+    "raw": "ご（G）はんお（O）かわり自（G）由→GOG→GGO",
+    "result": null
+   },
+   {
+    "machine": "タコスロ",
+    "matched": false,
+    "keyword": "ステーキ8切れ",
+    "chain": [
+     "ステーキ8切れ",
+     "タコの足8本"
+    ],
+    "raw": "ステーキ8切れ→タコの足8本",
+    "result": null
+   },
+   {
+    "machine": "エウレカ",
+    "matched": false,
+    "keyword": "7の日",
+    "chain": [
+     "7の日",
+     "セブン"
+    ],
+    "raw": "7の日→セブン",
+    "result": null
+   },
+   {
+    "machine": "鏡",
+    "matched": false,
+    "keyword": "おかわり自由",
+    "chain": [
+     "おかわり自由",
+     "自由の女神"
+    ],
+    "raw": "おかわり自由→自由の女神",
+    "result": null
+   },
+   {
+    "machine": "鏡",
+    "matched": false,
+    "keyword": "金太郎",
+    "chain": [
+     "金太郎",
+     "サラリーマン金太郎"
+    ],
+    "raw": "金太郎→サラリーマン金太郎",
+    "result": null
+   },
+   {
+    "machine": "化物語",
+    "matched": false,
+    "keyword": "1.5倍",
+    "chain": [
+     "1.5倍",
+     "倍倍"
+    ],
+    "raw": "1.5倍→倍倍",
+    "result": null
+   },
+   {
+    "machine": "化物語",
+    "matched": false,
+    "keyword": "迷子",
+    "chain": [
+     "迷子",
+     "まよいマイマイ"
+    ],
+    "raw": "迷子→まよいマイマイ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": []
  }
 ]
