@@ -50932,5 +50932,123 @@
   ],
   "unassigned": [],
   "listed": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/29/075627",
+  "articleDate": "2026-12-29",
+  "targetDate": "2026-12-28",
+  "postDate": "2026-12-27",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2137149051418350058",
+  "title": "12月28日のマルハン新宿東宝ビルまとめ✏️年の瀬のリニューアルオープン！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴッド",
+    "matched": false,
+    "keyword": "GIANT GIANT",
+    "chain": [
+     "GIANT GIANT",
+     "GG（ゴッドゲーム）"
+    ],
+    "raw": "GIANT GIANT→GG（ゴッドゲーム）",
+    "result": null
+   },
+   {
+    "machine": "ハッピーVⅢ",
+    "matched": false,
+    "keyword": "ジャイアントコーン",
+    "chain": [
+     "ジャイアントコーン",
+     "しあわせのチョコだまり",
+     "幸せ"
+    ],
+    "raw": "ジャイアントコーン→しあわせのチョコだまり→幸せ",
+    "result": null
+   },
+   {
+    "machine": "Lハナビ",
+    "matched": false,
+    "keyword": "丼",
+    "chain": [
+     "丼",
+     "ドン"
+    ],
+    "raw": "丼→ドン",
+    "result": null
+   },
+   {
+    "machine": "からくり2",
+    "matched": false,
+    "keyword": "とうがらし",
+    "chain": [
+     "とうがらし",
+     "辛い"
+    ],
+    "raw": "とうがらし→辛い",
+    "result": null
+   },
+   {
+    "machine": "防振り",
+    "matched": false,
+    "keyword": "痛手",
+    "chain": [
+     "痛手",
+     "痛いのは嫌なので"
+    ],
+    "raw": "痛手→痛いのは嫌なので",
+    "result": null
+   },
+   {
+    "machine": "邪神ちゃん",
+    "matched": false,
+    "keyword": "こんびにで2個",
+    "chain": [
+     "こんびにで2個",
+     "2台機種（増台）"
+    ],
+    "raw": "こんびにで2個→2台機種（増台）",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "ジャイアン",
+    "chain": [
+     "ジャイアン",
+     "ドラえもん"
+    ],
+    "raw": "ジャイアン→ドラえもん",
+    "result": null
+   },
+   {
+    "machine": "東リべ",
+    "matched": false,
+    "keyword": "リサーチ",
+    "chain": [
+     "リサーチ",
+     "REサーチ"
+    ],
+    "raw": "リサーチ→REサーチ",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "マーケット",
+    "chain": [
+     "マーケット",
+     "まー！血統",
+     "馬"
+    ],
+    "raw": "マーケット→まー！血統→馬",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "この日はバラを含めて9機種が強い！"
+  ]
  }
 ]
