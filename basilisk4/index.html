@@ -25,7 +25,7 @@
     {id,g,t:'hit',k:'kai'|'ha'|'bt',r,s,ref?,G?} 小役からの当選。ref=当たった小役の記録（「それ以外の当選」にはない）、G=前回のATからのG数
     {id,g,t:'mys',k:'kai'|'ha'|'bt',G?}          謎当たり（高確Bだけ）
     {id,g,t:'ceil',k:'ceil',s?,G?}               天井
-    {id,g,t:'back',ok,G?}                        引き戻し（AT終了後32G以内の当選）。ok=trueは当選、falseは失敗
+    {id,g,t:'back',ok,G?}                        引き戻し。2026-12-29 に入力・表示をやめた（ユーザー指示）。前に入れた記録を読むためだけに残す
     {id,g,t:'res',ok,ref}                        開眼チャレンジの結果。ref=当選の記録
     {id,g,t:'g',n} / {id,g,t:'start',n}          いまのG数（上書き）／打ち始めのG数（最初の区間だけ）
     {id,g,t:'open',o}                            AT開始画面（直前のATに付く。1回のATに1つ）
@@ -35,7 +35,7 @@
   g が同じ記録は1回の操作で入ったもの。「取り消す」と履歴の✕は g ごとに消す。
   初当たり確率: ATに当たるたびに区間を区切り、区間ごとの最後のG数を足す（CZで止まらないので二重に足さない）。
     G数が入っていない区間は、G数も当たりも確率から外す。AT初当たり=直撃・謎直撃・天井・破幻（失敗でもAT）・開眼の成功。
-    引き戻しで入ったATは、AT初当たりに入れない（連荘の続きのため）。G数は通常G数に入れる。
+    AT終了後32G以内のATは、AT初当たりに入れない（連荘の続きのため。集計サーバーも同じ）。G数は通常G数に入れる。
     同じ小役でCZと直撃が同時に当たったときは、AT初当たり1回と数える。
 -->
 <style>
@@ -145,7 +145,7 @@ h1{margin:0}
 .lab{--pp:#c9ae7e;--rc:#6b3fb0;position:relative;display:flex;align-items:center;gap:7px;padding:0 17px 0 20px;color:#1a0d06}
 .lab b,.lab small{display:block}
 .lab>*{position:relative;white-space:nowrap;text-shadow:0 0 3px var(--pp),0 0 3px var(--pp),0 0 5px var(--pp),0 0 7px var(--pp)}
-.lab.o{--rc:#363a47}.row5.bk .fuda{--rc:#1f7f7a}.row5.bk .n{flex:none;line-height:1.2;white-space:nowrap}.row5.bk .n small{display:block;font:700 11px/1.3 var(--gothic);letter-spacing:0}.card.cnt.cap{margin-top:22px;padding-top:18px}
+.lab.o{--rc:#363a47}.card.cnt.cap{margin-top:22px;padding-top:18px}
 .card.cnt .states{margin:0}.card.cnt .states button{min-height:46px;padding:2px 0}
 .card.cnt .row5:last-child{margin-bottom:0}.card.cnt+.undo{border:1px solid #54444b}.lab b{font:900 16px/1.3 var(--mincho)}.lab small{font-size:11px;font-weight:700;line-height:1.3;color:#3a1c0c}
 
@@ -175,7 +175,7 @@ h1{margin:0}
 .wtbl td.nt{text-align:left;font-weight:700}
 .wtbl td.wxc{padding:0}.wx{width:100%;height:46px;color:var(--sub);font-size:15px}
 .wchip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
-.wchip.kai{background:linear-gradient(#f0ce7c,#bd8d2c);color:#251800}.wchip.ha{background:linear-gradient(#8f5fd0,#54309a);color:#fff}.wchip.back{background:linear-gradient(#2f8f8a,#17595a);color:#fff}.wtg .wchip{margin-left:8px}.wchip.bt,.wchip.ceil{background:linear-gradient(#d22c33,#8b0f18);color:#fff}
+.wchip.kai{background:linear-gradient(#f0ce7c,#bd8d2c);color:#251800}.wchip.ha{background:linear-gradient(#8f5fd0,#54309a);color:#fff}.wchip.bt,.wchip.ceil{background:linear-gradient(#d22c33,#8b0f18);color:#fff}
 .wchip.s0{background:#565b69;color:#fff}.wchip.s1{background:#c2501f;color:#fff}.wchip.s2{background:#1f7ba3;color:#fff}
 .wres{display:block;margin-top:3px;font-size:11px;font-weight:800}.wres.ok{color:#ffb35c}.wres.ng{color:var(--sub)}.wres.q{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 .wtbl tr.wat td{background:#4a3310;color:#ffeec2;text-align:left;padding:8px 10px;font-size:12.5px;line-height:1.7}.wat b{font:900 15px var(--mincho);margin-right:8px}
@@ -243,6 +243,7 @@ body.menu-open .menu{position:fixed;inset:0;z-index:9;overflow-y:auto;display:fl
 a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{color:#e8c46a;font-weight:700;font-size:12px}.news h3{margin:2px 0 6px}.news ul{margin:0;padding-left:1.2em}.news li{margin:3px 0}
 .mrow .t{flex:1;min-width:0}.mrow .t small{display:block;font-size:12px;color:#dccbc4}.mrow .mv{font-size:12.5px;color:#dccbc4}.mrow i{font-style:normal;color:var(--sub)}
 .mrow.danger .t{color:#ffb9ac;font-weight:800}
+.mrow.cstats{background:#1f56c8b8}.mrow.cstats .t{color:#d6e7ff;font-weight:900;-webkit-text-stroke:.35px #d6e7ff}.mrow.cstats i{color:#d6e7ff}
 .mpad{padding:12px 14px;font-size:13.5px;line-height:1.7}.mpad p{margin:0 0 8px}.mpad>b{display:block;font-size:14px}
 .mpad ol{margin:0;padding-left:1.5em}.mpad li{margin-bottom:6px}.mpad h3{margin:0 0 6px;font:900 17px var(--mincho);color:var(--gold)}
 .sdhead{padding:10px 14px;border-radius:12px;background:#0a080ed9;border:1px solid #6b5158}.sdhead b{display:block;font:900 18px var(--mincho)}.sdhead span{font-size:13px;color:#f0e6dc}
@@ -286,8 +287,6 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 /* 小役の玉（縁・想・恋）は出さない（2026-12-24 ユーザー決定）。戻すときはこの3行を消す */
 .row5 .fuda svg{display:none}
 @media (min-width:356px){.row5 .fuda .n{font-size:18.5px;margin-left:5px}}
-@media (max-width:389px){.row5.bk .n small{font-size:10px}}
-@media (max-width:355px){.row5.bk .n small{font-size:9.5px}.row5.bk .fuda .c{font-size:20px}}
 @media (min-width:356px) and (max-width:389px){.row5 .fuda.w .n{font-size:16px;margin-left:2px}}
 @media (max-width:389px){[data-bonus] .n{font-size:15.5px}.bars i{width:8.6vw}}@media (max-width:355px){[data-bonus] .n{font-size:14px}.bars i{width:7.4vw}}
 @media (max-width:355px){.card.cnt .opens .tile{padding:3px 5px}.opens .n{font-size:14px}.opens .c{font-size:19px}}
@@ -312,12 +311,6 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 @media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
 @media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot b{font-size:16px}}
 @media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
-/* 引き戻しの右の、AT回数を分母にした割合 */
-.bkr{grid-column:2/4;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 10px;padding:5px 4px;text-align:center;background:#120b10d9;border-radius:8px;box-shadow:0 0 0 1px #6b5a55;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bkr small{width:100%;font:800 11px/1.2 var(--gothic);color:#f3e6d2}.bkr span{font:800 15px/1.15 var(--gothic);color:#f3e6d2}.bkr i{margin:0 1px;font-style:normal;font-weight:700;color:#a59a94}
-.bkr b{font:900 17px/1.15 var(--gothic);color:#a59a94}.bkr.on b{color:#6fe0d6}
-@media (max-height:700px){.bkr{padding:2px 4px}}
-@media (max-width:355px){.bkr small{font-size:10px}.bkr{column-gap:6px}.bkr span{font-size:12.5px}.bkr b{font-size:14.5px}}
 /* 打ちながら書くメモ（カバネリと同じ形: 右端のつまみか左スワイプで開く） */
 .memoh{position:fixed;right:0;top:38%;z-index:8;width:21px;padding:11px 0;border:1px solid #a98a4a;border-right:0;border-radius:9px 0 0 9px;background:#2a1318f2;color:#eadcd2;font:700 11.5px/1.3 var(--gothic);text-align:center}
 .memoh::before{content:"";position:absolute;inset:-6px 0}
@@ -461,9 +454,6 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     if(!l)return v.g>BACKG?false:null;
     if(!l.G||l.G>BACKG)return false;
     return v.at?true:null}
-  function backs(){var a=segs(),o={n:0,w:0};a.closed.concat([a.cur]).forEach(function(v){if(v.back!=null){o.n++;if(v.back)o.w++}});return o}
-  // 引き戻しの結果を聞く行を出すか（AT終了のあと、まだ何も当たっていないとき）
-  function askBack(){var a=segs(),l=a.closed[a.closed.length-1];return !!(l&&l.end&&!a.cur.rows.length&&!a.cur.nb)}
   function firstCount(){return segs().closed.filter(function(v){return v.at&&!v.back}).length}
   function stats(){
     var a=segs(),o={g:0,cz:0,at:0,bt:0,my:0,myc:0,myb:0,out:0,first:!a.closed.some(function(v){return !v.orphan}),cur:a.cur};
@@ -505,11 +495,6 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function askBar(){
     if(pending())return '<div class="ask"><span>開眼チャレンジの<br>結果は？</span><button class="red" data-res="1">成功</button><button class="grey" data-res="0">失敗</button></div>';
     return ''}
-  // 引き戻しの行。AT終了のあと、次の当たりを入れるまで、謎当たりの下に出す。引き戻したときだけ巻物を押す（失敗は押さない。2026-12-24 ユーザー指示）
-  function backRow(){if(!askBack())return '';var n=backs().w,all=atCount();
-    return '<div class="row5 bk"><button class="fuda" data-back="1" aria-label="引き戻し '+n+'回。押すと1回足す"><span class="n">引き戻し<small>AT終了後'+BACKG+'G以内</small></span><i class="sho"></i><span class="c">'+n+'</span></button>'+
-      // AT回数を分母にした引き戻しの割合（2026-12-26 ユーザー指示。各種データの成功率は、結果が決まった分だけが分母）
-      '<div class="bkr'+(n?' on':'')+'"><small>引き戻し / AT回数</small><span>'+n+'<i>/</i>'+all+'</span><b>'+ballPct(n,all)+'</b></div></div>'}
   function vNormal(){
     var h=askBar(),ta=0,tc=0,tb=0;
     MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);ta+=c;tc+=nHit(r,S.s,true);tb+=nHit(r,S.s,false);
@@ -518,7 +503,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     // 小役3つを合わせた、CZだけ・直撃だけの当選率（いまの状態。2026-12-26 ユーザー指示）
     h+='<div class="row5 tot"><span>小役3つの合算</span><b class="cz'+(tc?' on':'')+'" aria-label="CZの合算 '+ballPct(tc,ta)+'"><i>CZ</i>'+ballPct(tc,ta)+'</b><b class="bt'+(tb?' on':'')+'" aria-label="直撃の合算 '+ballPct(tb,ta)+'"><i>直撃</i>'+ballPct(tb,ta)+'</b></div>';
     return cap('小役カウント',h+how('小役が出たら、左の小役ボタンを押します','その小役でCZや直撃に当たったら、右の玉も押します'),'cnt')+cap('その他の当選','<div class="row5"><div class="lab o"><span><b>それ以外の当選</b><small>弱チェリー・天井など</small></span><i class="sho"></i></div>'+hitBtn(true,nHit(OTHER,S.s,true),'data-hit="5" data-cz="1" aria-label="それ以外の小役からCZ"','CZ')+hitBtn(false,nHit(OTHER,S.s,false)+num(function(e){return e.t==='ceil'&&e.s===S.s}),'data-hit="5" data-cz="0" aria-label="それ以外の小役から直撃"','直撃')+'</div>'+
-      '<div class="row5"><div class="lab"><span><b>謎当たり</b><small>高確B・小役なし</small></span><i class="sho"></i></div>'+hitBtn(true,nMys(true),'data-mys="cz"','謎CZ')+hitBtn(false,nMys(false),'data-mys="bt"','謎直撃')+'</div>'+backRow()+how('上の3つ以外で当たったら、右の玉を押します',askBack()?'ATに引き戻したら、引き戻しの巻物を押します':'当たった時だけでOK。出た回数は数えません'),'cnt')+undoRow();
+      '<div class="row5"><div class="lab"><span><b>謎当たり</b><small>高確B・小役なし</small></span><i class="sho"></i></div>'+hitBtn(true,nMys(true),'data-mys="cz"','謎CZ')+hitBtn(false,nMys(false),'data-mys="bt"','謎直撃')+'</div>'+how('上の3つ以外で当たったら、右の玉を押します','当たった時だけでOK。出た回数は数えません'),'cnt')+undoRow();
   }
   function vEdit(){var b=segs().closed[ED];
     return '<div class="athd ed"><b>'+(b.orphan?'AT（当選の記録なし）':(ED+1)+'回目のAT')+'を直す</b><small>押すとすぐ保存</small></div>'+vAt(true)+'<button class="swap now" data-a="edend">‹ 直し終わる（当選履歴へ戻る）</button>'}
@@ -556,7 +541,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     var from=show?Math.max(0,bl.length-show):0,nc=edit?4:3;
     var h='<table class="wtbl"><thead><tr><th>G数</th><th>当たり</th><th>契機</th>'+(edit?'<th aria-label="消す"></th>':'')+'</tr></thead><tbody>';
     bl.slice(from).forEach(function(b,i){
-      h+='<tr class="wtg"><td colspan="'+nc+'"><span class="wno">'+(from+i+1)+'回目</span>'+(b.back&&b!==a.cur?'<span class="wchip back">引き戻し</span>':'')+'</td></tr>';
+      h+='<tr class="wtg"><td colspan="'+nc+'"><span class="wno">'+(from+i+1)+'回目</span>'+'</td></tr>';
       b.rows.forEach(function(e){var r=e.k==='kai'?resOf(e):null,s=e.t==='mys'?2:e.s;
         var g='<b>'+(e.G?fmtN(e.G):'—')+'</b>',res=e.k==='kai'?(r?(r.ok?'成功':'失敗'):'結果 未入力'):e.k==='ha'?'AT当選':'AT当選',rc=e.k==='kai'?(r?(r.ok?'ok':'ng'):'q'):'ok';
         h+='<tr><td class="g">'+(edit?'<button data-ged="'+e.id+'" aria-label="G数を直す">'+g+'<small>'+(e.G?'直す':'入れる')+'</small></button>':g)+'</td>'+
@@ -607,8 +592,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     h+=cap('ボーナス',BONUS.map(function(b,i){return i===2&&!nBon(2)?'':bar(b[0],nBon(i),bA,b[2][2])}).join(''));
     h+=cap('真眼の極',bar('成功',nShin(true),nShin(true)+nShin(false),'linear-gradient(90deg,#b98422,#ffe08a)')+bar('失敗',nShin(false),nShin(true)+nShin(false),'#7d7f8c')+bar('真BT突入',nSbt(),nShin(true),'linear-gradient(90deg,#8b0f18,#ff6a5c)')+'<p class="note">真BT突入は、真眼の極に成功したうち、真バジリスクタイムに突入した割合です。</p>');
     h+=cap('AT終了画面',ENDS.map(function(e,i){return bar(e[0]+'<small>'+e[1]+'</small>',nEnd(i),eA,e[2])}).join(''));
-    var bk=backs();
-    return h+cap('引き戻し',bar('成功',bk.w,bk.n,'linear-gradient(90deg,#17595a,#5fd0c6)')+'<p class="note">AT終了後'+BACKG+'G以内に当たった割合です。引き戻さずに次の当たりを入れると、失敗に数えます。引き戻しで入ったATは、AT初当たりの回数と確率に入れていません。</p>');
+    return h;
   }
 
   // ---- 描く ----
@@ -752,8 +736,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   }
   function record(k,res){
     var G=+P.v||0,n0=won(),w,plus='';
-    if(P.back)w=add({t:'back',ok:true,k:'back'});
-    else if(P.mys)w=add({t:'mys',k:k});
+    if(P.mys)w=add({t:'mys',k:k});
     else if(P.r===OTHER&&P.c===CEIL)w=add({t:'ceil',k:'ceil',s:P.s});
     else if(P.r===OTHER)w=add({t:'hit',k:k,r:P.c,s:P.s});
     else{
@@ -763,7 +746,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     }
     if(G)w.G=G;
     if(res)add({t:'res',ok:res==='1',ref:w.id},w.g);   // 取り消すと、当選と結果が一緒に消える
-    var m=(P.back?'':P.mys?'高確B　':STATES[P.s]+'　')+text(w)+(res?(res==='1'?' 成功':' 失敗'):'')+(G?'　'+G+'G':'')+plus;
+    var m=(P.mys?'高確B　':STATES[P.s]+'　')+text(w)+(res?(res==='1'?' 成功':' 失敗'):'')+(G?'　'+G+'G':'')+plus;
     closeSheet();toAt(n0);done(m);
   }
   function toAt(n0){if(won()>n0){S.at=true;S.tab='c';window.scrollTo(0,0)}}   // ATに当たったら、AT中の画面に切り替える
@@ -777,10 +760,10 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   window.__shareRecords=function(){return ld(SKEY,[]).filter(function(x){return x&&x.t>0&&Array.isArray(x.ev)}).map(function(x){
     var o={id:'bs_'+Number(x.t).toString(36),machine:'basilisk4',ev:cleanEv(x.ev).map(function(e){delete e.g;return e})};
     if(x.setting){o.setting=String(x.setting);if(x.evidence)o.evidence=x.evidence}return o}).filter(function(o){return o.ev.length})};
-  function cloudMenu(){if(!nh('cloud')&&!DEV)return '';var st=cloudSt||{},ok=st.signedIn&&!st.needsSignIn;
-    return sec('みんなの共有',mrow('data-cl="intro"','みんなの共有の説明を見る','',1)+(ok||DEV?mrow('data-cl="stats"','みんなの共有を見る','',1):'')+
-      mrow('data-cl="toggle"','実戦を共有する',st.needsSignIn?'ログインし直す':st.consent?'オン':'オフ')+
-      (st.consent&&!st.needsSignIn?mrow('data-cl="past"','過去の実戦も共有する'):'')+(st.signedIn?mrow('data-cl="delete"','共有のアカウントを削除','',0,'danger'):''))}
+  function cloudMenu(){if(!nh('cloud')&&!DEV)return '';var st=cloudSt||{};
+    return sec('みんなの共有',(st.consent?'':mrow('data-cl="intro"','みんなの共有の説明を見る','',1))+mrow('data-cl="stats"','みんなの共有を見る','',1,'cstats')+
+      mrow('data-cl="toggle"','実戦を共有する',st.consent?'オン':'オフ')+
+      (st.consent?mrow('data-cl="past"','過去の実戦も共有する'):'')+(st.signedIn?mrow('data-cl="delete"','共有のアカウントを削除','',0,'danger'):''))}
   function cloudTap(a){if(!DEV){cloud(a);return}
     if(a==='stats')location.href='http://'+location.hostname+':8769/';else toast('ここはアプリの中で動きます')}
   setTimeout(function(){cloud('ready')},0);
@@ -819,19 +802,51 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function mlink(u,t,out){return '<a class="mrow" href="'+u+'"'+(out?' target="_blank" rel="noopener"':'')+'><span class="t">'+t+'</span><i>›</i></a>'}
   // お知らせ。新しいものを上に足す
   var NEWS=[
-    ['更新　2026年12月26日','カウンターを使いやすくしました',['小役ごとのCZ・直撃の当選率を、カウント画面でいつも見られるようにしました','打ちながら書けるメモを付けました（右端の「メモ」）','高確A・高確Bの示唆演出の一覧を付けました','各種データに「設定差がある合算」を足しました','引き戻しの回数と割合を、AT回数と一緒に出すようにしました','背景を「青と赤の炎」に変えました。「背景テーマ」で自分の画像も選べます','使い方を順番に案内するチュートリアルを付けました（メニューの「ヘルプ」）','当選履歴で、ATの行を押すと中身を細かく見られるようにしました','取扱説明書を画像付きにしました','真眼の極に成功したあと、真バジリスクタイムに突入したかも数えられるようにしました']],
+    ['更新　2026年12月26日','カウンターを使いやすくしました',['小役ごとのCZ・直撃の当選率を、カウント画面でいつも見られるようにしました','打ちながら書けるメモを付けました（右端の「メモ」）','高確A・高確Bの示唆演出の一覧を付けました','各種データに「設定差がある合算」を足しました','背景を「青と赤の炎」に変えました。「背景テーマ」で自分の画像も選べます','使い方を順番に案内するチュートリアルを付けました（メニューの「ヘルプ」）','当選履歴で、ATの行を押すと中身を細かく見られるようにしました','取扱説明書を画像付きにしました','真眼の極に成功したあと、真バジリスクタイムに突入したかも数えられるようにしました']],
     ['公開　2026年12月24日','バジリスク4カウンターのウェブ版を公開しました',['小役からのCZ・直撃を、通常・高確A・高確Bに分けて数えられます','ATの開始画面・ボーナス・真眼の極・終了画面も記録できます','無料で、登録なしで使えます']]
   ];
+  function HELP(){return mrow('data-a="tut"','チュートリアル','',1)+mrow('data-mp="man"','取扱説明書','',1)+mrow('data-mp="news"','お知らせ','',1)}
+
+  // ---- アプリ版のつなぎ（iPhoneアプリの中でだけ働く。ウェブ版では何も出さない・何もしない）。並びと中身は番長と同じ ----
+  // 購入（store）・振動（haptic）・記録の引き継ぎ（backup）・写真（photo）・ご意見と版（feedback）は、アプリ本体（Swift）に頼む
+  var APPNEWS=[['公開　2026年12月','バジリスク4カウンターを公開しました',['小役からのCZ・直撃を、通常・高確A・高確Bに分けて数えられます','ATの開始画面・ボーナス・真眼の極・終了画面も記録できます','「みんなの共有」にも対応しています']]];
+  var HAPK='app.haptics.off',NEWSK='basilisk4.news',storeSt=null,verSt=null;
+  function redraw(){if(document.body.classList.contains('menu-open')&&page==='root')drawMenu()}
+  function hapOff(){try{return localStorage.getItem(HAPK)==='1'}catch(e){return false}}
+  function hap(k){var h=nh('haptic');if(h&&!hapOff())h.postMessage({kind:k})}
+  function checkVer(){var f=nh('feedback');if(f){verSt=null;f.postMessage({action:'version'})}}
+  // アプリ本体から呼ばれる（名前は番長と共通。アプリ本体の作りを共用しているため）
+  window.__storeState=function(st){storeSt=st;redraw()};
+  window.__appVersion=function(r){if(r){verSt=r;redraw()}};
+  window.__banImport=function(text){trText(text)};
+  window.__banNews=function(list){sv(NEWSK,list||[]);if(document.body.classList.contains('menu-open')&&page==='news')drawMenu()};
+  window.__photoSaved=function(ok){toast(ok?'写真に保存しました':'保存できませんでした。設定で、写真への追加を許可してください')};
+  function appNews(){return ld(NEWSK,[]).map(function(n){return '<div class="mgroup news"><div class="mpad"><small>'+(n.tag==='fix'?'修正':n.tag==='feat'?'公開':'お知らせ')+(n.date?'　'+esc(n.date):'')+'</small><h3>'+esc(n.title||'')+'</h3><p style="white-space:pre-line">'+esc(n.body||'')+'</p>'+(/^https:\/\//.test(n.url||'')?'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.buttonLabel||'開く')+' ›</a></p>':'')+'</div></div>'}).join('')}
+  function appMenu(){var st=storeSt||{},r=verSt,old=!!(r&&r.ok&&r.outdated);
+    return sec('操作',mrow('data-app="hap"','ボタンの振動',hapOff()?'オフ':'オン'))+
+      sec('広告フリー版',mrow('data-app="purchase"'+(st.removed?' disabled':''),'広告フリー版にする',st.removed?'購入済み':st.available?esc(st.price||''):'確認中')+mrow('data-app="restore"','購入を復元'))+
+      sec('ご意見・応援',mrow('data-app="mail"','ご意見・ご要望を送る（メール）')+mrow('data-app="review"','App Storeでレビューを書く'))+
+      sec('アプリ情報',mrow('data-app="version"','現在のバージョン',!r?'確認中…':esc(r.current)+(!r.ok?'（最新か確認できませんでした）':old?'（最新ではありません・最新 '+esc(r.latest)+'）':'（最新です）'))+(old?mrow('data-app="update"','アップデートする','',1,'danger'):'')+mrow('data-app="site"','みんなのスロットのHP','',1))}
+  function appTap(a){
+    if(a==='hap'){try{localStorage.setItem(HAPK,hapOff()?'0':'1')}catch(e){}hap('miss');drawMenu()}
+    else if(a==='purchase'||a==='restore'){if(nh('store'))nh('store').postMessage({action:a})}
+    else if(a==='version'){checkVer();drawMenu()}
+    else if(nh('feedback'))nh('feedback').postMessage({action:a})}
+  // 記録のボタンを押したときの振動（当たり=win、失敗=miss、小役=count、ボーナス・開始画面・終了画面=self）
+  document.addEventListener('click',function(e){if(!nh('haptic'))return;var b=e.target.closest&&e.target.closest('button');if(!b||b.disabled||b.closest('.tz'))return;var d=b.dataset;
+    if(d.role)hap('count');else if(d.kr||d.rec||d.sbt)hap('win');else if(d.res||d.shin)hap((d.res||d.shin)==='1'?'win':'miss');else if(d.bonus||d.open||d.end)hap('self')},true);
+  setTimeout(function(){if(nh('store'))nh('store').postMessage({action:'ready'})},0);
+
   function sec(t,rows){return '<div class="msec">'+t+'</div><div class="mgroup">'+rows+'</div>'}
   function memoBox(x){return '<div class="mgroup"><label class="mpad" style="display:block"><b>メモ（任意）</b><textarea class="memo" id="memo" maxlength="2000" placeholder="台番号、ホール、気づいたことなど">'+esc(x.memo||'')+'</textarea></label></div>'}
   var PAGES={
     root:['メニュー',function(){return sec('実戦',mrow('data-a="msave"','この実戦を保存')+mrow('data-mp="sess"','実戦履歴',SES.length+'件',1))+cloudMenu()+
       sec('設定',mrow('data-mp="theme"','背景テーマ',SKINS.filter(function(s){return s[0]===skinNow()})[0][1],1))+
       sec('リセット',mrow('data-a="reset"','全リセット','',0,'danger'))+sec('データ',mrow('data-mp="tr"','記録の引き継ぎ','',1))+
-      sec('ご意見・応援',mlink('mailto:info@minnanoslot.com?subject='+encodeURIComponent('【バジリスク4カウンター】ご意見・ご要望'),'ご意見・ご要望を送る（メール）'))+
-      sec('ヘルプ',mrow('data-a="tut"','チュートリアル','',1)+mrow('data-mp="man"','取扱説明書','',1)+mrow('data-mp="news"','お知らせ','',1))+
-      sec('みんなのスロット',mlink('https://minnanoslot.com/','みんなのスロットのHP',1))}],
-    news:['お知らせ',function(){return NEWS.map(function(n){return '<div class="mgroup news"><div class="mpad"><small>'+n[0]+'</small><h3>'+n[1]+'</h3><ul>'+n[2].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></div>'}).join('')}],
+      (nh('feedback')?appMenu()+sec('ヘルプ',HELP()):sec('ご意見・応援',mlink('mailto:info@minnanoslot.com?subject='+encodeURIComponent('【バジリスク4カウンター】ご意見・ご要望'),'ご意見・ご要望を送る（メール）'))+
+      sec('ヘルプ',HELP())+
+      sec('みんなのスロット',mlink('https://minnanoslot.com/','みんなのスロットのHP',1)))}],
+    news:['お知らせ',function(){return (nh('feedback')?appNews():'')+(nh('feedback')?APPNEWS:NEWS).map(function(n){return '<div class="mgroup news"><div class="mpad"><small>'+n[0]+'</small><h3>'+n[1]+'</h3><ul>'+n[2].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></div>'}).join('')}],
     save:['この実戦を保存',function(){return '<div class="sdhead"><b>この実戦を保存します</b><span>'+sum()+'</span></div><div class="mgroup"><div class="mpad"><b>設定</b>分からなければ「不明」のままで保存できます。'+setChips(sel)+'</div></div>'+memoBox(sel)+
       '<div class="acts"><button class="big" data-mp="root">キャンセル</button><button class="big red" data-a="sok">保存する</button></div><p class="note">保存すると、カウントは0に戻ります。設定とメモは、あとから実戦履歴でも直せます。</p>'}],
     sess:['実戦履歴',function(){return '<div class="mgroup">'+(SES.length?SES.map(function(x,i){return on(x.ev,function(){return mrow('data-sess="'+i+'"',fmtT(x.t)+'<small>'+setLabel(x)+(x.memo?'<span class="smemo">メモ: '+esc(x.memo.slice(0,60))+'</span>':'')+'</small>','AT '+atCount()+'回 ・ CZ '+(nKind('kai')+nKind('ha'))+'回',1)})}).reverse().join(''):'<div class="empty">まだ保存した実戦はありません</div>')+'</div>'}],
@@ -854,7 +869,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
       else{
         add({t:'end',e:0});R(4,0,5);R(1,0,3);R(3,0,6);R(1,1,2);H(3,0,'bt',142);
         add({t:'open',o:1});add({t:'bonus',b:0});add({t:'end',e:1});
-        if(kind!=='back'){R(4,0,4);R(1,0,2);add({t:'hit',k:'ha',r:0,s:0,G:97});add({t:'open',o:0});add({t:'bonus',b:0});add({t:'end',e:0});R(4,0,2);var y=add({t:'mys',k:'kai',G:58});add({t:'res',ok:false,ref:y.id},y.g)}
+        R(4,0,4);R(1,0,2);add({t:'hit',k:'ha',r:0,s:0,G:97});add({t:'open',o:0});add({t:'bonus',b:0});add({t:'end',e:0});R(4,0,2);var y=add({t:'mys',k:'kai',G:58});add({t:'res',ok:false,ref:y.id},y.g)
       }
       EV=S.ev;return f()
     }finally{S=k[0];ED=k[1];P=k[2];rateCz=k[3];EV=S.ev}
@@ -868,7 +883,6 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     hit:[function(){return demo('',function(){return pick(vCount(),'.stc~.cnt')})},['[data-hit="4"][data-cz="1"]','[data-hit="4"][data-cz="0"]','[data-hit="5"][data-cz="1"]','[data-mys=cz]','.tot b'],'CZと直撃の玉'],
     form:[function(){return demo('',function(){return sheetFig({r:4,cz:true,c:OTHER,s:0,v:'186',k:'kai',nw:true})})},['.strow button','.gin','.pair','[data-kr="1"]','.later'],'巻物からCZに当たったときの入力画面'],
     at:[function(){return demo('at',function(){return vCount()})},['[data-open="0"]','[data-bonus="0"]','[data-shin="1"]','[data-sbt]','[data-end="0"]','.swap'],'ATの画面'],
-    back:[function(){return demo('back',function(){return pick(vCount(),'.stc+.cnt+.cnt')})},['[data-back]','.bkr'],'引き戻しの巻物'],
     ens:[function(){return demo('',function(){return pick(vCount(),'.stc')+sheetFig({ens:1})})},['.ensb span','.sheet .seg','.ensa'],'高確の演出一覧'],
     prob:[function(){return demo('',function(){return pick(vRates(true),'.cap:nth-of-type(1)')})},['.tgbox','.wrs'],'各種データの当選率'],
     rate:[function(){return demo('',function(){return pick(vRates(true),'.cap:nth-of-type(2)')})},['.seg','.rt.df','.rt:not(.df)'],'小役からの当選率'],
@@ -883,13 +897,12 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['CZ・直撃に当たったら','hit',['その小役で<b>CZ</b>に当たったら、同じ行のCZの玉を押します。','<b>直撃</b>なら、直撃の玉を押します。','ほかの小役・プレミアムビッグボーナス・天井で当たったら、<b>それ以外の当選</b>の行を押して、当選契機を選びます。','小役なしで当たったら、<b>謎CZ・謎直撃</b>を押します。','巻物・強チェリー・強ベルを合わせた、CZと直撃それぞれの当選率です。'],['小役のボタンを押し忘れていても大丈夫です。出た回数も自動で1回足します。','玉の下の%は、いまの状態での当選率（当選した回数÷小役が出た回数）です。']],
     ['当選の中身を入れる','form',['小役が出たときの状態は、自動で決まります。違うときだけ<b>「変更する」</b>で直します。','当たった<b>G数</b>を入れます。前回のATからの数字です。','CZは、<b>開眼か破幻</b>を選びます。','開眼は、続けて<b>成功・失敗</b>を選びます。','CZが終わってから結果を入れるときは、<b>「結果はあとで入れる」</b>を押します。'],['破幻は、選ぶとそのまま記録されます。']],
     ['ATに入ったら','at',['ATに入ったときの<b>開始画面</b>を押します。1回のATに1つで、別の画面を押すと入れ替わります。','<b>ボーナス</b>に当たるたびに、種類を押します。','<b>真眼の極</b>に入ったら、成功か失敗を押します。','成功して<b>真バジリスクタイム</b>に突入したら、ここも押します。突入しなかったときは、押しません。','ATが終わったら、出た<b>終了画面</b>を押します。通常時の画面に戻ります。','通常時の画面とATの画面を行き来できます。'],['ATに当たると、自動でこの画面になります。']],
-    ['引き戻し','back',['AT終了後'+BACKG+'G以内にATへ引き戻したときだけ、<b>引き戻し</b>の巻物を押します。引き戻さなかったときは、何も押しません。','引き戻した回数と、AT回数に対する割合です。'],['この行は、AT終了画面を記録すると出ます。','小役からのCZや直撃で当たったときは、いつもどおり小役の行から入れます。G数が'+BACKG+'G以内なら、自動で引き戻しに数えます。','引き戻しのG数は、当選履歴で入れられます（入れなくてもかまいません）。']],
     ['高確の演出一覧','ens',['<b>「高確の演出一覧」</b>を押すと、高確を示唆する演出の一覧が開きます。','<b>高確A・高確B</b>を切り替えます。','実際の画像は、参考元のページで見られます。'],[]],
     ['ゲーム数と確率','prob',['やめるときや、途中で確率を見たいときは、<b>「通常G数」</b>を押して、いまのG数を入れます。','AT初当たりやCZなどの確率です。'],['前の人の続きから打つときは「打ち始めのG数」も入れます。','G数が抜けた当たりは、確率の計算から外れます。当選履歴であとから入れられます。']],
     ['小役からの当選率','rate',['<b>CZ・直撃</b>を切り替えます。','設定差がある小役と状態を合わせた当選率です。','小役ごと・状態ごとの当選率です。'],['下の小さい数字は「当選 / 出た回数」です。']],
     ['メモ','memo',['右端の<b>「メモ」</b>を押すか、画面を左にスワイプすると開きます。右にスワイプすると閉じます。'],['書いた内容はすぐに残り、実戦を保存すると、その実戦の記録に付きます。あとから実戦履歴で直せます。','メモは端末の中だけに残り、みんなの共有には送りません。']],
     ['実戦の保存','save',['打ち終わったら、メニューの<b>「この実戦を保存」</b>を押します。設定とメモを付けて保存でき、カウントは0に戻ります。','保存した実戦は、<b>「実戦履歴」</b>で見られます。設定とメモは、あとからでも直せます。','機種変更のときは、<b>「記録の引き継ぎ」</b>で別の端末に移せます。'],[]]].concat(nh('cloud')||DEV?[
-    ['みんなの共有','',['メニューの「実戦を共有する」をオンにすると、保存した実戦の数字が、みんなの集計に加わります。無料です。','送るのは、設定とその根拠、数えた記録だけです。メモと日時は送りません。','「みんなの共有を見る」で、設定ごとの当選率や終了画面の割合を見られます。','送ったあとに設定を直すと、集計も直ります。'],[]]]:[],[
+    ['みんなの共有','',['メニューの「実戦を共有する」をオンにすると、保存した実戦の数字が、みんなの集計に加わります。','送るのは、設定とその根拠、数えた記録だけです。メモと日時は送りません。','共有をオンにしている間は、「みんなの共有を見る」で、設定ごとの当選率や終了画面の割合を見られます。','送ったあとに設定を直すと、集計も直ります。'],[]]]:[],[
     ['間違えたら','fix',['カウントの画面の下にある<b>「取り消す」</b>で、直前の操作を戻せます。','前の記録は、当選履歴の<b>✕</b>で消せます。','<b>G数</b>を入れたり、直したりできます。','開眼の<b>成功・失敗</b>を直せます。','「それ以外の当選」の<b>当選契機</b>を直せます。','金色の<b>ATの行</b>を押すと、開始画面・ボーナス・真眼の極・終了画面が出ます。<b>「このATを直す」</b>で数え直せます。'],[]]])}
   function manHTML(){
     var L=manList();
@@ -913,7 +926,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function go(p){keepMemo();page=p;drawMenu(true)}
   function keepMemo(){var m=$('memo');if(!m)return;if(page==='save'){sel.memo=m.value;if((S.memo||'')!==m.value){S.memo=m.value;sv(KEY,S);memoMark()}}else if(page==='sd'&&SES[sessIx]&&(SES[sessIx].memo||'')!==m.value){SES[sessIx].memo=m.value;saveSes()}}
   function saveSes(){var ok=sv(SKEY,SES);if(ok){cloud('sessionsChanged');webSend()}if(!ok)toast('保存できませんでした。端末の空き容量を確認してください');return ok}
-  function openMenu(){page='root';document.body.classList.add('menu-open');$('menubtn').setAttribute('aria-expanded','true');drawMenu(true)}
+  function openMenu(){page='root';checkVer();document.body.classList.add('menu-open');$('menubtn').setAttribute('aria-expanded','true');drawMenu(true)}
   function closeMenu(){keepMemo();document.body.classList.remove('menu-open');$('menubtn').setAttribute('aria-expanded','false');$('menu').innerHTML='';render()}
   function saveNow(){var rec={t:Date.now(),ev:S.ev};if(sel.setting)rec.setting=sel.setting;if(sel.evidence)rec.evidence=sel.evidence;if(sel.memo)rec.memo=sel.memo;SES.push(rec);
       if(!saveSes()){SES.pop();return}S=blank();sel={};page='root';closeMenu();done('保存しました。実戦履歴で見られます')}
@@ -927,9 +940,10 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
 
   // 記録の引き継ぎ
   function trExport(){if(!SES.length){toast('保存した実戦がまだありません');return}
-    var d=new Date(),z=function(n){return ('0'+n).slice(-2)},a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({app:TR_APP,version:1,exportedAt:d.toISOString(),state:{sessions:SES}})],{type:'application/json'}));
-    a.download='basilisk4-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.baslot';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+    var d=new Date(),z=function(n){return ('0'+n).slice(-2)},a=document.createElement('a'),body=JSON.stringify({app:TR_APP,version:1,exportedAt:d.toISOString(),state:{sessions:SES}}),name='basilisk4-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.baslot';
+    if(nh('backup')){nh('backup').postMessage({action:'exportText',text:body,name:name});return}   // アプリ: 共有メニューを開く
+    a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+    a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
   // 読み込んだ記録は、この画面が使う形のものだけを通す
   function cleanEv(ev){var int=function(v,max){return Number.isInteger(v)&&v>=0&&v<=max},ids={};
     return ev.map(function(e){
@@ -947,15 +961,16 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
       else if(e.t==='sbt'){var sf=ids[e.ref];ok=!!sf&&sf.t==='shin'&&sf.ok&&!sf.used;o.ref=e.ref;if(ok)sf.used=1}
       else if(e.t==='end'){ok=int(e.e,4);o.e=e.e}
       if(!ok)return null;if(isWin(o)&&int(e.G,9999)&&e.G)o.G=e.G;ids[o.id]={t:o.t,ok:o.ok};return o}).filter(Boolean)}
-  $('trfile').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var fr=new FileReader();fr.onload=function(){
-    var o;try{o=JSON.parse(fr.result)}catch(x){toast('このファイルは読み込めません');return}
+  $('trfile').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var fr=new FileReader();fr.onload=function(){trText(fr.result)};fr.readAsText(f)};
+  function trText(txt){
+    var o;try{o=JSON.parse(txt)}catch(x){toast('このファイルは読み込めません');return}
     if(!o||o.app!==TR_APP||!o.state||!Array.isArray(o.state.sessions)){toast('バジリスク4カウンターの記録のファイルではありません');return}
     var have={};SES.forEach(function(x){have[x.t]=1});
     var addS=o.state.sessions.filter(function(x){return x&&Number.isFinite(x.t)&&Array.isArray(x.ev)&&!have[x.t]&&(have[x.t]=1)}).map(function(x){
       var r={t:x.t,ev:cleanEv(x.ev)};if([1,2,3,4,5,6].indexOf(x.setting)>=0){r.setting=x.setting;if(EVID.some(function(v){return v[0]===x.evidence}))r.evidence=x.evidence}
       if(typeof x.memo==='string')r.memo=x.memo.slice(0,2000);if(/^[0-9a-f]{32}$/.test(x.w)&&/^bw_[0-9a-f]{16}$/.test(x.sid)){r.w=x.w;r.sid=x.sid}return r});
     if(!addS.length){toast('新しく足す実戦はありませんでした');return}
-    ask(addS.length+'件の実戦を足しますか？','いまの端末の記録は、そのまま残ります。','足す',function(){SES=SES.concat(addS).sort(function(a,b){return a.t-b.t});if(saveSes())toast(addS.length+'件を読み込みました');drawMenu()})};fr.readAsText(f)};
+    ask(addS.length+'件の実戦を足しますか？','いまの端末の記録は、そのまま残ります。','足す',function(){SES=SES.concat(addS).sort(function(a,b){return a.t-b.t});if(saveSes())toast(addS.length+'件を読み込みました');drawMenu()})}
 
   // ---- 写真に保存（番長と同じ形。白地の画像をキャンバスに描く） ----
   var PF='"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif',INK='#2b2820',SUBC='#6a675b';
@@ -966,7 +981,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     function tx(t,x,y,f,c,al){g.font=f+' '+PF;g.fillStyle=c;g.textAlign=al||'left';g.fillText(t,x,y)}
     function wrap(t,w,f){g.font=f+' '+PF;var o=[],l='';t.split('').forEach(function(c){if(l&&g.measureText(l+c).width>w){o.push(l);l=c}else l+=c});if(l)o.push(l);return o}
     function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h);g.lineWidth=3;g.strokeStyle=INK;g.strokeRect(x,y,w,h)}
-    var items=[];bl.forEach(function(b,i){items.push({no:i+1,bk:b.back&&b!==a.cur,h:70});b.rows.forEach(function(e){items.push({e:e,h:104})});
+    var items=[];bl.forEach(function(b,i){items.push({no:i+1,h:70});b.rows.forEach(function(e){items.push({e:e,h:104})});
       if(b!==a.cur){var t=atSum(b);if(b.end)t.push('終了画面 '+ENDS[b.end.e][0]);var L=wrap('AT　'+t.join(' ・ '),W-120,'700 30px');items.push({at:L,h:36+L.length*42})}});
     var top=640,H=top+66+items.reduce(function(n,i){return n+i.h},0)+40,k=Math.min(1,14000/H);
     cv.width=Math.round(W*k);cv.height=Math.round(H*k);g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,W,H);
@@ -975,7 +990,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     [['AT初当たり',s.at,firstCount(),'#a87a10'],['CZ',s.cz,nKind('kai')+nKind('ha'),'#8a5a10'],['小役から直撃',s.bt,num(function(e){return e.t==='hit'&&e.k==='bt'}),'#a01019'],['謎当たり',s.my,nMys(true)+nMys(false),'#5a34a0']].forEach(function(v,i){var x=40+(i%2)*510,y=280+(i>>1)*166;box(x,y,490,146,'#f4f1e8');tx(v[0],x+24,y+46,'700 28px',SUBC);tx(prob(s.g,v[1]),x+24,y+116,'900 58px',v[3]);tx(v[2]+'回',x+466,y+112,'800 36px',INK,'right')});
     var y=top;box(40,y,W-80,66,'#7a141c');[['G数',160],['当たり',480],['契機',850]].forEach(function(c){tx(c[0],c[1],y+44,'700 30px','#fff','center')});y+=66;
     items.forEach(function(it){
-      if(it.no){box(40,y,W-80,it.h,'#e8e2d2');tx(it.no+'回目'+(it.bk?'　引き戻し':''),66,y+47,'800 32px',INK)}
+      if(it.no){box(40,y,W-80,it.h,'#e8e2d2');tx(it.no+'回目',66,y+47,'800 32px',INK)}
       else if(it.at){box(40,y,W-80,it.h,'#fbeec6');it.at.forEach(function(l,i){tx(l,60,y+48+i*42,'700 30px','#4a3208')})}
       else{var e=it.e,r=e.k==='kai'?resOf(e):null;box(40,y,W-80,it.h,'#fff');box(40,y,240,it.h,'#f4f1e8');g.strokeRect(280,y,400,it.h);
         tx(e.G?fmtN(e.G)+'G':'—',160,y+66,'900 40px',INK,'center');tx(HIT[e.k],480,y+46,'800 34px',e.k==='ha'?'#5a34a0':e.k==='kai'?'#8a5a10':'#a01019','center');
@@ -995,7 +1010,6 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(d.cl)cloudTap(d.cl);
     else if(d.role){add({t:'role',r:+d.role,s:S.s});done()}
     else if(d.hit){var r=+d.hit,cz=d.cz==='1',o=openRole(r,cz);P={r:r,cz:cz,c:OTHER,s:o?o.s:S.s,v:lastG(r,cz),nw:true};drawSheet()}
-    else if(d.back){P={back:true,v:lastG()};record('back')}
     else if(d.mys){P={mys:true,cz:d.mys==='cz',v:lastG(),nw:true};drawSheet()}
     else if(d.res){var q=pending(),n0=won();if(q){add({t:'res',ok:d.res==='1',ref:q.id});toAt(n0);done('開眼チャレンジ '+(d.res==='1'?'成功':'失敗'))}}
     else if(d.bonus){add({t:'bonus',b:+d.bonus});done()}
@@ -1020,7 +1034,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(d.rec)record(d.rec);
     else if(d.del){var x=byId(+d.del);ask('この記録を消しますか？','「'+text(x)+'」を消します。'+(isWin(x)?'この当たりで入ったATのボーナスと終了画面も、一緒に消えます。':x.t==='role'?'この小役からの当選も、一緒に消えます。':''),'消す',function(){del(x.id)})}
     else if(d.rate){rateCz=d.rate==='1';if(document.body.classList.contains('menu-open'))drawMenu();else render()}
-    else if(d.photo){var x2=d.photo==='live'?{t:Date.now(),ev:S.ev}:SES[+d.photo];toast('画像を作っています…');photo(x2).then(function(u){var a=document.createElement('a');a.href=u;a.download='basilisk4-result.png';document.body.appendChild(a);a.click();a.remove();toast('画像を保存しました')}).catch(function(){toast('画像を作れませんでした')})}
+    else if(d.photo){var x2=d.photo==='live'?{t:Date.now(),ev:S.ev}:SES[+d.photo];toast('画像を作っています…');photo(x2).then(function(u){if(nh('photo')){nh('photo').postMessage({data:u.slice(u.indexOf(',')+1)});return}var a=document.createElement('a');a.href=u;a.download='basilisk4-result.png';document.body.appendChild(a);a.click();a.remove();toast('画像を保存しました')}).catch(function(){toast('画像を作れませんでした')})}
     else if(d.mp)go(d.mp);
     else if(d.sess){sessIx=+d.sess;go('sd')}
     else if(d.skin){if(d.skin==='custom'&&!bgImg()){$('bgfile').click();return}sv(SKIN_KEY,d.skin);applySkin();drawMenu()}
@@ -1049,7 +1063,8 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(A==='reset')ask('全リセットしますか？','いまのカウントと当選履歴とメモを、保存せずにすべて消します。元に戻せません。保存した実戦は残ります。','リセットする',function(){S=blank();EV=S.ev;closeMenu();done('リセットしました')});
     else if(A==='tut')startTut();
     else if(A==='trout')trExport();
-    else if(A==='trin')$('trfile').click();
+    else if(A==='trin'){if(nh('backup'))nh('backup').postMessage({action:'importFile'});else $('trfile').click()}
+    else if(d.app)appTap(d.app);
     else if(A==='bgpick')$('bgfile').click();
     else if(A==='bgclear')ask('選んだ画像を消しますか？','背景は「青と赤の炎（標準）」に戻ります。','消す',function(){try{localStorage.removeItem(BG_KEY)}catch(e){}sv(SKIN_KEY,'fire');applySkin();drawMenu()});
   });
@@ -1068,7 +1083,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   applySkin();render();
   // ---- はじめての人向けのチュートリアル（番長と同じ形）。説明書と同じ見本の記録で画面を描くだけで、本当の記録には触らない ----
   var TUT_KEY='basilisk4.tut.v1',tut=null;
-  // [章, 見出し, 説明, 光らせる所, 見本（''=通常時 at=AT中 back=AT終了のすぐあと）, タブ, 入力画面を出すか]
+  // [章, 見出し, 説明, 光らせる所, 見本（''=通常時 at=AT中）, タブ, 入力画面を出すか]
   var TUT=[
     ['通常時','まず、いまの状態を選ぶ','必ず最初に、<strong>通常・高確A・高確B</strong>から今の状態を選びます。状態が変わったら、その都度選び直します。','.stc .states',''],
     ['通常時','高確か迷ったら、演出一覧','<strong>「高確の演出一覧」</strong>を押すと、高確Aと高確Bを示唆する演出を確かめられます。','.ensb span',''],
@@ -1080,7 +1095,6 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['AT中','ボーナスに当たったら','当たるたびに、<strong>図柄のそろい方</strong>で種類を選んで1回押します。','.tile[data-bonus]','at'],
     ['AT中','真眼の極に入ったら','結果が出たら、<strong>成功</strong>か<strong>失敗</strong>を押します。成功して<strong>真バジリスクタイム</strong>に突入したら、下も押します。','.shin,.sbt','at'],
     ['AT中','ATが終わったら、終了画面','出た<strong>終了画面</strong>を押すとATが終わり、通常時の画面に戻ります。','[data-end]','at'],
-    ['AT中','引き戻したら、巻物を押す','AT終了後'+BACKG+'G以内にATへ<strong>引き戻したときだけ</strong>押します。引き戻さなかったら、何も押しません。','[data-back],.bkr','back'],
     ['見る・直す','当選履歴で見る・直す','<strong>G数・結果</strong>は、押すと直せます。<strong>金色のATの行</strong>を押すと、ATの中身を見られます。✕で消せます。','.wtbl tbody tr:nth-child(-n+3)','','h'],
     ['見る・直す','各種データで確率を見る','<strong>通常G数</strong>を押して、いまのG数を入れると確率が出ます。下には、小役ごとの当選率もあります。','#view>.cap:first-child .tgbox,#view>.cap:first-child .wrs','','r'],
     ['見る・直す','押し間違えたら「取り消す」','カウント画面の下の<strong>「取り消す」</strong>で、直前の操作を戻せます。','.undo',''],
@@ -1106,7 +1120,10 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   window.addEventListener('resize',function(){if(tut)drawTut()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')endTut()});
   // 初めて開いた人にだけ、自動で出す。もう記録がある人には出さない（メニューからはいつでも見られる）
-  if(!ld(TUT_KEY,0)&&!S.ev.length&&!SES.length)startTut();
+  // アプリでは、アプリ本体が「みんなの共有」の説明のあとに __banTutorialAuto() を呼ぶ（ここでは出さない）
+  function tutFirst(){if(ld(TUT_KEY,0)||S.ev.length||SES.length)return false;startTut();return true}
+  window.__banTutorialAuto=tutFirst;window.__banTutorialActive=function(){return !!tut};
+  if(!nh('cloud'))tutFirst();
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c71c6cecd8e04f668c0d4b7e50d706da"}'></script>
