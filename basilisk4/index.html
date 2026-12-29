@@ -27,7 +27,7 @@
     {id,g,t:'ceil',k:'ceil',s?,G?}               天井
     {id,g,t:'back',ok,G?}                        引き戻し。2026-12-29 に入力・表示をやめた（ユーザー指示）。前に入れた記録を読むためだけに残す
     {id,g,t:'res',ok,ref}                        開眼チャレンジの結果。ref=当選の記録
-    {id,g,t:'g',n} / {id,g,t:'start',n}          いまのG数（上書き）／打ち始めのG数（最初の区間だけ）
+    {id,g,t:'g',n} / {id,g,t:'start',n}          いまのG数（上書き）／座ったときのハマり（最初の区間だけ）
     {id,g,t:'open',o}                            AT開始画面（直前のATに付く。1回のATに1つ）
     {id,g,t:'shin',ok}                           真眼の極の成功・失敗（直前のATに付く）
     {id,g,t:'sbt',ref}                           真バジリスクタイムに突入。ref=成功した真眼の極の記録（1つの成功に1回まで）
@@ -472,7 +472,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function hasHit(id,cz){return S.ev.some(function(h){return h.t==='hit'&&h.ref===id&&isCz(h.k)===cz})}
   // まだ同じ種類の当たりが付いていない、いちばん新しい小役の記録（s を省くと全状態から）
   function openRole(r,cz,s){for(var i=S.ev.length-1;i>=0;i--){var e=S.ev[i];if(e.t==='role'&&e.r===r&&(s==null||e.s===s)&&!hasHit(e.id,cz))return e}return null}
-  function text(e){return e.t==='g'?'いまのG数 '+e.n+'G':e.t==='start'?'打ち始め '+e.n+'G':e.t==='res'?'開眼チャレンジ '+(e.ok?'成功':'失敗'):e.t==='role'?ROLES[e.r]:e.t==='hit'?ROLES[e.r]+' → '+HIT[e.k]:e.t==='mys'?'謎当たり → '+HIT[e.k]:e.t==='ceil'?'天井':e.t==='back'?'引き戻し '+(e.ok?'成功':'失敗'):e.t==='bonus'?BONUS[e.b][0]:e.t==='shin'?'真眼の極 '+(e.ok?'成功':'失敗'):e.t==='sbt'?'真バジリスクタイム突入':e.t==='open'?'開始画面 '+OPENS[e.o][0]:'終了画面 '+ENDS[e.e][0]}
+  function text(e){return e.t==='g'?'いまのG数 '+e.n+'G':e.t==='start'?'座ったときのハマり '+e.n+'G':e.t==='res'?'開眼チャレンジ '+(e.ok?'成功':'失敗'):e.t==='role'?ROLES[e.r]:e.t==='hit'?ROLES[e.r]+' → '+HIT[e.k]:e.t==='mys'?'謎当たり → '+HIT[e.k]:e.t==='ceil'?'天井':e.t==='back'?'引き戻し '+(e.ok?'成功':'失敗'):e.t==='bonus'?BONUS[e.b][0]:e.t==='shin'?'真眼の極 '+(e.ok?'成功':'失敗'):e.t==='sbt'?'真バジリスクタイム突入':e.t==='open'?'開始画面 '+OPENS[e.o][0]:'終了画面 '+ENDS[e.e][0]}
 
   // ---- 共通の部品 ----
   function logo(t){return '<div class="ctitle logo" data-t="'+t+'"><span>'+t+'</span></div>'}
@@ -700,13 +700,13 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     if(P.img)return '<h3>画像ができました</h3><img class="phimg" src="'+P.img+'" alt="実戦結果の画像"><p class="note">画像を長押しして「写真に保存」を選ぶと、写真に入ります。</p>'+(P.sh?'<button class="big red" data-a="share">共有メニューから保存する</button>':'')+'<button class="close" data-a="close">閉じる</button>';
     var h;
     if(P.ens)h=ensHTML(P.ens)+CL.replace('やめる','閉じる');
-    else if(P.ask)h='<h3>'+P.ask.title+'</h3><p style="margin-bottom:14px">'+P.ask.msg+'</p><button class="big red" data-a="askok">'+P.ask.ok+'</button>'+CL;
+    else if(P.ask)h='<h3>'+P.ask.title+'</h3><p style="margin-bottom:14px">'+P.ask.msg+'</p><button class="big red" data-a="'+(P.ask.rev?'askno">入れ直す':'askok">'+P.ask.ok)+'</button>'+(P.ask.rev?'<button class="close" data-a="askok">'+P.ask.ok+'</button>':P.ask.back?'<button class="close" data-a="askno">入れ直す</button>':CL);
     else if(P.ced)h='<h3>当選契機</h3>'+causeBtns('data-cr',byId(P.ced).r,isCz(byId(P.ced).k))+CL;
     else if(P.red)h='<h3>開眼チャレンジの結果</h3>'+resBtns('data-rr')+CL;
     else if(P.games||P.edit||P.pad){
-      h='<h3>'+(P.games?'ゲーム数':'当たったG数')+'</h3>';
-      if(P.games&&P.first)h+='<div class="seg">'+[['g','いまのG数'],['start','打ち始めのG数']].map(function(f){return '<button data-f="'+f[0]+'" aria-pressed="'+(P.f===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
-      h+='<p>'+(P.games&&P.f==='start'?'座ったときに、前回のATから何G回っていたか':'前回のATから何Gか（CZに当たっても0に戻さない）')+'</p>'+padHTML(P.v)+'<button class="big red" data-a="gok">決定</button>'+(P.pad?'':CL);
+      h='<h3>'+(P.only?'座ったときのハマり':P.games?'ゲーム数':'当たったG数')+'</h3>';
+      if(P.games&&P.first&&!P.only)h+='<div class="seg">'+[['g','いまのG数'],['start','座ったときのハマり']].map(function(f){return '<button data-f="'+f[0]+'" aria-pressed="'+(P.f===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
+      h+='<p>'+(P.games&&P.f==='start'?'座ったときに、前回のATから何G回っていたか<br>（台の総回転数ではありません）':'前回のATから何Gか（CZに当たっても0に戻さない）')+'</p>'+padHTML(P.v)+'<button class="big red" data-a="gok">決定</button>'+(P.pad?'':CL);
     }
     else if(P.mys)h='<h3>'+(P.cz?'謎CZ':'謎直撃')+'</h3>'+gRow()+(P.cz?czb():'<button class="big red" data-rec="bt">謎直撃を記録</button>')+CL;
     else{
@@ -726,18 +726,38 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   window.addEventListener('resize',function(){if(P){P.top=null;place()}});
   // 先に入れておくG数: 直前にG数を入れたとき、または同じ小役のCZと直撃を続けて入れるとき（同時当選）だけ
   function lastG(r,cz){var e=S.ev[S.ev.length-1];if(!e)return '';if(e.t==='g')return String(e.n||'');return e.t==='hit'&&(e.r===r||r===OTHER&&isOther(e.r))&&isCz(e.k)!==cz&&e.G?String(e.G):''}
+  // 座ったときのハマり。最初の区間（最初のATまで）だけに付く
+  function startN(){var e=S.ev.filter(function(e){return e.t==='start'})[0];return e?e.n:0}
+  function firstSeg(){var a=segs();return a.closed.filter(function(v){return !v.orphan})[0]||a.cur}
+  // 確認を出す。「入れ直す」で、入力の途中に戻る
+  function askBack(title,msg,ok,fn){var q=P;ask(title,msg,ok,fn);P.ask.back=q;drawSheet()}
+  // 当たったG数がハマり以下なら、どちらかが違う。ハマりを直したら、当たりの入力に戻る
+  function hitOk(G,id){
+    var st=startN(),v=firstSeg();
+    if(!G||!st||G>st||(id?!v.rows.some(function(e){return e.id===id}):v.at))return true;
+    var q=P;askBack('G数を確認してください','当たったG数（'+G+'G）が、座ったときのハマり（'+st+'G）以下になっています。どちらかを直してください。','座ったときのハマりを直す',function(){
+      P={games:true,first:true,only:true,f:'start',vals:{start:String(st)},v:String(st),nw:true,ret:q};drawSheet()});
+    return false;
+  }
   function saveG(){
     var n=+P.v||0;
     if(P.pad){P.pad=false;drawSheet();return}
-    if(P.edit){var e=byId(P.edit);if(e){if(n)e.G=n;else delete e.G}closeSheet();done(n?n+'Gを入れました':'G数を消しました');return}
+    if(P.edit){if(!hitOk(n,P.edit))return;var e=byId(P.edit);if(e){if(n)e.G=n;else delete e.G}closeSheet();done(n?n+'Gを入れました':'G数を消しました');return}
     P.vals[P.f]=P.v;var st=+P.vals.start||0,g=+P.vals.g||0,c=stats().cur;
-    if(g&&g<=st){toast('いまのG数は、打ち始めのG数より大きくしてください');return}
-    if(P.first&&st!==c.start){S.ev=S.ev.filter(function(e){return e.t!=='start'});if(st)S.ev.unshift({id:++S.seq,g:S.seq,t:'start',n:st})}
+    if(P.first&&st&&st!==startN()){
+      var ed=P.ret&&P.ret.edit,lo=firstSeg().rows.filter(function(e){return e.G&&e.G<=st&&e.id!==ed})[0];
+      if(lo){toast('座ったときのハマりは、当たったG数（'+lo.G+'G）より小さくしてください');return}
+      if(st>=2000&&!P.sure){P.f='start';P.v=P.vals.start;askBack('座ったときのハマり '+st+'G','台の総回転数ではなく、前回のATからのG数ですか？','はい、前回のATからのG数です',function(){P=q;P.sure=true;saveG()});var q=P.ask.back;P.ask.rev=true;drawSheet();return}
+    }
+    if(g&&g<=st){toast('いまのG数は、座ったときのハマりより大きくしてください');return}
+    if(P.first&&st!==startN()){S.ev=S.ev.filter(function(e){return e.t!=='start'});if(st)S.ev.unshift({id:++S.seq,g:S.seq,t:'start',n:st})}
+    if(P.only){var back=P.ret;done();P=back;P.top=null;drawSheet();toast('座ったときのハマりを直しました');return}
     if(g!==c.g||(g&&c.miss)){var l=S.ev[S.ev.length-1];if(l&&l.t==='g')S.ev.pop();if(g||c.g)add({t:'g',n:g})}
     closeSheet();done('ゲーム数を記録しました');
   }
   function record(k,res){
     var G=+P.v||0,n0=won(),w,plus='';
+    if(!hitOk(G))return;
     if(P.mys)w=add({t:'mys',k:k});
     else if(P.r===OTHER&&P.c===CEIL)w=add({t:'ceil',k:'ceil',s:P.s});
     else if(P.r===OTHER)w=add({t:'hit',k:k,r:P.c,s:P.s});
@@ -900,7 +920,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     ['当選の中身を入れる','form',['小役が出たときの状態は、自動で決まります。違うときだけ<b>「変更する」</b>で直します。','当たった<b>G数</b>を入れます。前回のATからの数字です。','CZは、<b>開眼か破幻</b>を選びます。','開眼は、続けて<b>成功・失敗</b>を選びます。','CZが終わってから結果を入れるときは、<b>「結果はあとで入れる」</b>を押します。'],['破幻は、選ぶとそのまま記録されます。']],
     ['ATに入ったら','at',['ATに入ったときの<b>開始画面</b>を押します。1回のATに1つで、別の画面を押すと入れ替わります。','<b>ボーナス</b>に当たるたびに、種類を押します。','<b>真眼の極</b>に入ったら、成功か失敗を押します。','成功して<b>真バジリスクタイム</b>に突入したら、ここも押します。突入しなかったときは、押しません。','ATが終わったら、出た<b>終了画面</b>を押します。通常時の画面に戻ります。','通常時の画面とATの画面を行き来できます。'],['ATに当たると、自動でこの画面になります。']],
     ['高確の演出一覧','ens',['<b>「高確の演出一覧」</b>を押すと、高確を示唆する演出の一覧が開きます。','<b>高確A・高確B</b>を切り替えます。','実際の画像は、参考元のページで見られます。'],[]],
-    ['ゲーム数と確率','prob',['やめるときや、途中で確率を見たいときは、<b>「通常G数」</b>を押して、いまのG数を入れます。','AT初当たりやCZなどの確率です。'],['前の人の続きから打つときは「打ち始めのG数」も入れます。','G数が抜けた当たりは、確率の計算から外れます。当選履歴であとから入れられます。']],
+    ['ゲーム数と確率','prob',['やめるときや、途中で確率を見たいときは、<b>「通常G数」</b>を押して、いまのG数を入れます。','AT初当たりやCZなどの確率です。'],['前の人の続きから打つときは、<b>「座ったときのハマり」</b>も入れます。座ったときに、前回のATから何G回っていたかです。台の総回転数ではありません。','G数が抜けた当たりは、確率の計算から外れます。当選履歴であとから入れられます。']],
     ['小役からの当選率','rate',['<b>CZ・直撃</b>を切り替えます。','設定差がある小役と状態を合わせた当選率です。','小役ごと・状態ごとの当選率です。'],['下の小さい数字は「当選 / 出た回数」です。']],
     ['メモ','memo',['右端の<b>「メモ」</b>を押すか、画面を左にスワイプすると開きます。右にスワイプすると閉じます。'],['書いた内容はすぐに残り、実戦を保存すると、その実戦の記録に付きます。あとから実戦履歴で直せます。','メモは端末の中だけに残り、みんなの共有には送りません。']],
     ['実戦の保存','save',['打ち終わったら、メニューの<b>「この実戦を保存」</b>を押します。設定とメモを付けて保存でき、カウントは0に戻ります。','保存した実戦は、<b>「実戦履歴」</b>で見られます。設定とメモは、あとからでも直せます。','機種変更のときは、<b>「記録の引き継ぎ」</b>で別の端末に移せます。'],[]]].concat(nh('cloud')||DEV?[
@@ -1067,6 +1087,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(A==='ens'){P={ens:S.s===2?2:1};drawSheet()}
     else if(d.mj){$('mj'+d.mj).scrollIntoView({block:'start'})}
     else if(d.ens){P={ens:+d.ens,top:P&&P.top};drawSheet();$('sheet').scrollTop=0}
+    else if(A==='askno'){P=P.ask.back;P.top=null;drawSheet()}
     else if(A==='askok'){var fn=P.ask.fn;closeSheet();fn()}
     else if(A==='hmore'){histShow+=HIST_STEP;render()}
     else if(A==='log'){logOpen=!logOpen;render()}
