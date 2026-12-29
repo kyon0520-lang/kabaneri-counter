@@ -1,22 +1,23 @@
 {
  "main": [
-  "シャンソンの日",
-  "福の日"
+  "地下鉄記念日",
+  "取引所大納会"
  ],
  "sub": [
-  "山田耕筰忌"
+  "横光利一忌",
+  "リサールの日（フィリピン）"
  ],
  "holiday": false,
- "date": "2026-12-29",
- "sourceUrl": "https://netlab.click/todayis/1229",
+ "date": "2026-12-30",
+ "sourceUrl": "https://netlab.click/todayis/1230",
  "chara": [
   [
-   "高山紗代子",
-   "アイドルマスターミリオンライブ"
+   "ロイド・ブレーム",
+   "マクロス⊿"
   ],
   [
-   "高鴨綾乃",
-   "咲-Saki-"
+   "エドウィン・フィッシャー",
+   "銀河英雄伝説"
   ]
  ],
  "charaUrl": "https://sulocale.sulopachinews.com/archives/209"
