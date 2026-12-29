@@ -1,13 +1,26 @@
 {
  "stores": {
   "toho": {
-   "latestArticle": "2026-12-29",
-   "latestDay": "2026-12-28",
-   "machines": 9,
-   "data": "2cda4b399683",
+   "latestArticle": "2026-12-30",
+   "latestDay": "2026-12-29",
+   "machines": 6,
+   "data": "d379bdd6ade6",
    "problems": [],
    "sync": [],
-   "pending": []
+   "pending": [
+    {
+     "name": "イニD",
+     "date": "2026-12-29",
+     "candidates": []
+    },
+    {
+     "name": "バジリスク4",
+     "date": "2026-12-29",
+     "candidates": [
+      "バジリスク"
+     ]
+    }
+   ]
   }
  }
 }

@@ -51050,5 +51050,143 @@
   "listed": [
    "この日はバラを含めて9機種が強い！"
   ]
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/30/071449",
+  "articleDate": "2026-12-30",
+  "targetDate": "2026-12-29",
+  "postDate": "2026-12-28",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2137511405465256071",
+  "title": "12月29日のマルハン新宿東宝ビルまとめ✏️9のつく日は様々な仕掛けあり！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "バジリスク4",
+    "matched": false,
+    "keyword": "13巻",
+    "chain": [
+     "13巻",
+     "巻",
+     "巻物"
+    ],
+    "raw": "13巻→巻→巻物",
+    "result": null
+   },
+   {
+    "machine": "バジリスク4",
+    "matched": false,
+    "keyword": "カグラバチ",
+    "chain": [
+     "カグラバチ",
+     "妖刀、妖術",
+     "バジリスク"
+    ],
+    "raw": "カグラバチ→妖刀、妖術→バジリスク",
+    "result": null
+   },
+   {
+    "machine": "かぐや様",
+    "matched": false,
+    "keyword": "ご愛顧",
+    "chain": [
+     "ご愛顧",
+     "愛"
+    ],
+    "raw": "ご愛顧→愛",
+    "result": null
+   },
+   {
+    "machine": "かぐや様",
+    "matched": false,
+    "keyword": "すき家",
+    "chain": [
+     "すき家",
+     "好きや",
+     "告白"
+    ],
+    "raw": "すき家→好きや→告白",
+    "result": null
+   },
+   {
+    "machine": "アバサー",
+    "matched": false,
+    "keyword": "今年最後の29日",
+    "chain": [
+     "今年最後の29日",
+     "ぷくぅ"
+    ],
+    "raw": "今年最後の29日→ぷくぅ",
+    "result": null
+   },
+   {
+    "machine": "イニD",
+    "matched": false,
+    "keyword": "店頭在庫（ポスター記載）",
+    "chain": [
+     "店頭在庫（ポスター記載）",
+     "頭"
+    ],
+    "raw": "店頭在庫（ポスター記載）→頭",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "かつお節",
+    "chain": [
+     "かつお節",
+     "武士"
+    ],
+    "raw": "かつお節→武士",
+    "result": null
+   },
+   {
+    "machine": "新鬼武者2",
+    "matched": false,
+    "keyword": "カグラバチ",
+    "chain": [
+     "カグラバチ",
+     "妖刀",
+     "刀"
+    ],
+    "raw": "カグラバチ→妖刀→刀",
+    "result": null
+   },
+   {
+    "machine": "ギアス",
+    "matched": false,
+    "keyword": "QRコード",
+    "chain": [
+     "QRコード"
+    ],
+    "raw": "・QRコード",
+    "result": null
+   },
+   {
+    "machine": "ジャグハナ末尾⑧",
+    "matched": false,
+    "keyword": "伝票番号80・卓番A",
+    "chain": [
+     "伝票番号80・卓番A"
+    ],
+    "raw": "・伝票番号80・卓番A",
+    "result": null
+   },
+   {
+    "machine": "ジャグハナ末尾⑧",
+    "matched": false,
+    "keyword": "カグラバチ",
+    "chain": [
+     "カグラバチ",
+     "ハチ"
+    ],
+    "raw": "カグラバチ→ハチ",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": []
  }
 ]

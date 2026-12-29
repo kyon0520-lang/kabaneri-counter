@@ -1,6 +1,31 @@
 {
  "lineup": "2026-12-29",
- "pending": [],
+ "pending": [
+  {
+   "name": "イニD",
+   "why": "unmatched",
+   "dates": [
+    "2026-12-29"
+   ],
+   "candidates": []
+  },
+  {
+   "name": "バジリスク4",
+   "why": "unmatched",
+   "dates": [
+    "2026-12-29"
+   ],
+   "candidates": [
+    {
+     "kind": "slot",
+     "target": "L/バジリスクIVXB",
+     "label": "バジリスク",
+     "official": "L/バジリスクIVXB",
+     "units": 22
+    }
+   ]
+  }
+ ],
  "machines": [
   "GGO",
   "Lディスク",
