@@ -311,6 +311,7 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 @media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
 @media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot b{font-size:16px}}
 @media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
+.phimg{display:block;max-width:100%;max-height:52vh;margin:10px auto 0;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 /* 打ちながら書くメモ（カバネリと同じ形: 右端のつまみか左スワイプで開く） */
 .memoh{position:fixed;right:0;top:38%;z-index:8;width:21px;padding:11px 0;border:1px solid #a98a4a;border-right:0;border-radius:9px 0 0 9px;background:#2a1318f2;color:#eadcd2;font:700 11.5px/1.3 var(--gothic);text-align:center}
 .memoh::before{content:"";position:absolute;inset:-6px 0}
@@ -696,6 +697,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     '<p class="ensl">下の演出が出たら、<b>'+(s===1?'高確A以上':'高確B')+'か前兆中</b>が濃厚です</p><dl class="ens s'+s+'">'+ENS[s].map(function(e){return '<dt>'+e[0]+'</dt><dd>'+e[1]+'</dd>'}).join('')+'</dl><a class="ensa" href="https://chonborista.com/slot/universal-slot/269375/#kokaku-'+(s===1?'a':'b')+'-shisa" target="_blank" rel="noopener">演出の画像を見る</a><p class="ensn">参考: ちょんぼりすた</p>'}
   function drawSheet(){$('toast').classList.remove('on');$('sheet').innerHTML=sheetHTML();$('shade').hidden=false;place()}
   function sheetHTML(){
+    if(P.img)return '<h3>画像ができました</h3><img class="phimg" src="'+P.img+'" alt="実戦結果の画像"><p class="note">画像を長押しして「写真に保存」を選ぶと、写真に入ります。</p>'+(P.sh?'<button class="big red" data-a="share">共有メニューから保存する</button>':'')+'<button class="close" data-a="close">閉じる</button>';
     var h;
     if(P.ens)h=ensHTML(P.ens)+CL.replace('やめる','閉じる');
     else if(P.ask)h='<h3>'+P.ask.title+'</h3><p style="margin-bottom:14px">'+P.ask.msg+'</p><button class="big red" data-a="askok">'+P.ask.ok+'</button>'+CL;
@@ -999,6 +1001,19 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
       y+=it.h});
     return cv.toDataURL('image/png')})})}
 
+  // ウェブ版の保存。ウェブページから写真へ直接は入れられないので、iPhoneは共有メニューの「画像を保存」を使う（2026-12-29）。
+  // 共有メニューを開けないときは、画像を画面に出して長押しで保存してもらう。それ以外の端末はダウンロード
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1,PHF=null;
+  function savePhoto(u){
+    if(!IOS){var a=document.createElement('a');a.href=u;a.download='basilisk4-result.png';document.body.appendChild(a);a.click();a.remove();toast('画像をダウンロードします');return}
+    var s=atob(u.slice(u.indexOf(',')+1)),n=s.length,b=new Uint8Array(n);while(n--)b[n]=s.charCodeAt(n);
+    PHF={u:u,f:null};try{PHF.f=new File([b],'basilisk4-result.png',{type:'image/png'});if(!navigator.canShare||!navigator.canShare({files:[PHF.f]}))PHF.f=null}catch(e){PHF.f=null}
+    $('toast').classList.remove('on');sharePhoto()}
+  function sharePhoto(){
+    var show=function(sh){P={img:PHF.u,sh:sh};drawSheet()},fail=function(e){if(!e||e.name!=='AbortError')show(true)};   // AbortError=本人が閉じた
+    if(!PHF.f){show(false);return}
+    try{navigator.share({files:[PHF.f]}).then(function(){if(P&&P.img)closeSheet()},fail)}catch(e){fail(e)}}
+
   // ---- 操作 ----
   document.addEventListener('click',function(ev){
     if(ev.target===$('shade')){closeSheet();return}
@@ -1034,7 +1049,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(d.rec)record(d.rec);
     else if(d.del){var x=byId(+d.del);ask('この記録を消しますか？','「'+text(x)+'」を消します。'+(isWin(x)?'この当たりで入ったATのボーナスと終了画面も、一緒に消えます。':x.t==='role'?'この小役からの当選も、一緒に消えます。':''),'消す',function(){del(x.id)})}
     else if(d.rate){rateCz=d.rate==='1';if(document.body.classList.contains('menu-open'))drawMenu();else render()}
-    else if(d.photo){var x2=d.photo==='live'?{t:Date.now(),ev:S.ev}:SES[+d.photo];toast('画像を作っています…');photo(x2).then(function(u){if(nh('photo')){nh('photo').postMessage({data:u.slice(u.indexOf(',')+1)});return}var a=document.createElement('a');a.href=u;a.download='basilisk4-result.png';document.body.appendChild(a);a.click();a.remove();toast('画像を保存しました')}).catch(function(){toast('画像を作れませんでした')})}
+    else if(d.photo){var x2=d.photo==='live'?{t:Date.now(),ev:S.ev}:SES[+d.photo];toast('画像を作っています…');photo(x2).then(function(u){if(nh('photo')){nh('photo').postMessage({data:u.slice(u.indexOf(',')+1)});return}savePhoto(u)}).catch(function(){toast('画像を作れませんでした')})}
     else if(d.mp)go(d.mp);
     else if(d.sess){sessIx=+d.sess;go('sd')}
     else if(d.skin){if(d.skin==='custom'&&!bgImg()){$('bgfile').click();return}sv(SKIN_KEY,d.skin);applySkin();drawMenu()}
@@ -1066,6 +1081,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
     else if(A==='trin'){if(nh('backup'))nh('backup').postMessage({action:'importFile'});else $('trfile').click()}
     else if(d.app)appTap(d.app);
     else if(A==='bgpick')$('bgfile').click();
+    else if(A==='share')sharePhoto();
     else if(A==='bgclear')ask('選んだ画像を消しますか？','背景は「青と赤の炎（標準）」に戻ります。','消す',function(){try{localStorage.removeItem(BG_KEY)}catch(e){}sv(SKIN_KEY,'fire');applySkin();drawMenu()});
   });
   document.addEventListener('change',function(e){if(e.target.id==='memo')keepMemo()});
