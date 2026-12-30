@@ -21,6 +21,12 @@
    "name": "eSAOファントムバレット",
    "action": "ignore",
    "at": "2026-12-24"
+  },
+  {
+   "name": "イニD",
+   "action": "slot",
+   "at": "2026-12-30",
+   "target": "L スマスロ頭文字D2nd YR"
   }
  ]
 }
