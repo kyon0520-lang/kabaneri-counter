@@ -4,15 +4,10 @@
    "latestArticle": "2026-12-30",
    "latestDay": "2026-12-29",
    "machines": 6,
-   "data": "c509e495a051",
+   "data": "0c6c2f0e5a3b",
    "problems": [],
    "sync": [],
    "pending": [
-    {
-     "name": "イニD",
-     "date": "2026-12-29",
-     "candidates": []
-    },
     {
      "name": "バジリスク4",
      "date": "2026-12-29",

@@ -2,14 +2,6 @@
  "lineup": "2026-12-30",
  "pending": [
   {
-   "name": "イニD",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-29"
-   ],
-   "candidates": []
-  },
-  {
    "name": "バジリスク4",
    "why": "unmatched",
    "dates": [
@@ -46,6 +38,7 @@
   "アズレン",
   "アバサー",
   "アレックス",
+  "イニD",
   "ウルミラ",
   "エウレカ",
   "カバネリ海門",
@@ -466,7 +459,7 @@
   {
    "official": "L スマスロ頭文字D2nd YR",
    "label": "スマスロ頭文字D2nd",
-   "owner": null,
+   "owner": "イニD",
    "units": 2
   },
   {
