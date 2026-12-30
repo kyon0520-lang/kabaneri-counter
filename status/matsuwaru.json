@@ -4,18 +4,10 @@
    "latestArticle": "2026-12-30",
    "latestDay": "2026-12-29",
    "machines": 6,
-   "data": "0c6c2f0e5a3b",
+   "data": "f3dfd82f0e49",
    "problems": [],
    "sync": [],
-   "pending": [
-    {
-     "name": "バジリスク4",
-     "date": "2026-12-29",
-     "candidates": [
-      "バジリスク"
-     ]
-    }
-   ]
+   "pending": []
   }
  }
 }

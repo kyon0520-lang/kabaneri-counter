@@ -1,23 +1,6 @@
 {
  "lineup": "2026-12-30",
- "pending": [
-  {
-   "name": "バジリスク4",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-29"
-   ],
-   "candidates": [
-    {
-     "kind": "slot",
-     "target": "L/バジリスクIVXB",
-     "label": "バジリスク",
-     "official": "L/バジリスクIVXB",
-     "units": 22
-    }
-   ]
-  }
- ],
+ "pending": [],
  "machines": [
   "GGO",
   "Lディスク",
@@ -61,6 +44,7 @@
   "ニューキンハナ",
   "ネオアイム",
   "ハッピー",
+  "バジリスク4",
   "バーサス",
   "ファンキー2",
   "マイジャグV",
@@ -165,7 +149,7 @@
   {
    "official": "L/バジリスクIVXB",
    "label": "バジリスク",
-   "owner": null,
+   "owner": "バジリスク4",
    "units": 22
   },
   {
