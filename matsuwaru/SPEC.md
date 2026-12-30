@@ -540,3 +540,17 @@ npx wrangler pages deploy . --project-name=kabaneri-counter --branch=main
 2026-05-23 / 2026-06-27 / 2026-08-06）。連想にも本文にもフロアの手がかりが無い日だが、
 **実際に両フロアで実施されていたとユーザーが確認済み（2026-09-02）。**
 両フロア扱いのままで正しいので、これ以上は追わなくてよい。
+
+---
+
+## 12. 取りこぼしと失敗の備え（2026-12-08）
+
+- **2つの出どころ**：示唆の解説（assoc）に加え、記事の「全系の一覧」（listed）も使う（2026-09-01以降）。知らない名前は足さずに確認待ち。
+- **確認待ち**：`data/matching.json`。撤去済み（`data/lineup_history.json` で判定）は含めない。
+  `minnanoslot.com/admin/matsuwaru` で決めると `data/name_decisions.json` にコミットされ、自動で作り直す。
+- **作品番号が違う名前は自動で結び付けない**（`names.py`）。
+- **点検と通知**：`health.py` が `status/matsuwaru.json` を作り、問題・確認待ちを GitHub の Issue で知らせる。
+  Cloudflare Worker（`dispatch-worker`）が 14:40 JST に本番の状態ファイルを確かめてメールする。
+- **デプロイ**：`deploy.sh` が4回まで試す。前の回が失敗していれば次の回で出し直す。
+- **試験**：`python3 matsuwaru/tests/test_parser.py`。解析器を直すときは、過去記事のフォルダ
+  （`/Users/Shared/kabaneri-counter/matsuwaru-article-cache/toho`・リポジトリ外）を引数に付けて読み直しも確かめる。

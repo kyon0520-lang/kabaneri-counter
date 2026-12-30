@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="海門カウンター">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのスロット">
+<meta property="og:title" content="カバネリ海門カウンター">
+<meta property="og:description" content="スマスロ カバネリ 海門決戦の発光率・規定pt・当選履歴を打ちながら数えるiPhoneアプリ（無料）。ウェブ版は終了し、記録はアプリに引き継げます。">
+<meta property="og:url" content="https://minnanoslot.com/kabaneri-unato/">
+<meta property="og:image" content="https://minnanoslot.com/kabaneri-unato/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="カバネリ海門カウンター">
+<meta name="twitter:description" content="スマスロ カバネリ 海門決戦の発光率・規定pt・当選履歴を打ちながら数えるiPhoneアプリ（無料）。ウェブ版は終了し、記録はアプリに引き継げます。">
+<meta name="twitter:image" content="https://minnanoslot.com/kabaneri-unato/ogp.png">
+<title>カバネリ海門カウンター（ウェブ版）</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0d1c2e;
+    --panel:#16283f;
+    --panel2:#1e3049;
+    --line:#2c4560;
+    --text:#e6f0fa;
+    --muted:#93aac4;
+    --red:#e2453c;
+    --green:#2fb56a;
+    --blue:#3b82f6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  /* display 指定のある要素にも hidden を効かせる */
+  [hidden]{display:none !important}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    background:transparent;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    padding:0 0 110px;
+  }
+
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(13,28,46,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  header .hbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .menubtn{
+    flex:0 0 auto;background:none;border:0;padding:8px 4px;cursor:pointer;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .menubtn i{display:block;width:20px;height:2px;border-radius:2px;background:var(--text)}
+  .mtabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:0 -16px -10px}
+  .mtabs button{
+    flex:1;background:none;border:0;border-bottom:2px solid transparent;
+    color:var(--muted);font-family:inherit;font-size:12.5px;padding:10px 2px;cursor:pointer;
+  }
+  .mtabs button.on{color:var(--text);font-weight:700;border-bottom-color:#3b82f6}
+
+  .menuscrim{display:none;position:fixed;inset:0;z-index:48;background:rgba(6,16,28,.5)}
+  body.menu-open .menuscrim{display:block}
+  .menu{display:none}
+  body.menu-open .menu{
+    position:fixed;z-index:49;top:calc(8px + env(safe-area-inset-top));right:10px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:6px;display:flex;flex-direction:column;min-width:170px;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  .menu button,.menu a{
+    background:none;border:0;color:var(--text);font-family:inherit;font-size:13.5px;
+    text-align:left;text-decoration:none;padding:12px 12px;border-radius:8px;cursor:pointer;
+  }
+  .menu button:active,.menu a:active{background:var(--panel2)}
+  
+  h1{font-size:15px;margin:0;letter-spacing:.02em;min-width:0}
+  /* サイト名。機種名より一段小さく、上に添える */
+  header .site{display:flex;align-items:center;gap:6px;margin:0 0 3px}
+  header .site .mk{width:11px;height:18px;flex:0 0 auto;display:block;color:var(--muted)}
+  header .site span{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+  header .htxt{flex:1;min-width:0}
+  .ghost{
+    background:rgba(30,48,73,.6);border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:8px 10px;font-size:12px;cursor:pointer;
+    white-space:nowrap;flex:0 0 auto;
+  }
+  .ghost:active{background:var(--panel2)}
+  a.ghost{text-decoration:none;display:inline-flex;align-items:center}
+  main{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+
+  .card{
+    background:rgba(22,40,63,.82);backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;
+  }
+  .card-head{
+    display:flex;align-items:center;gap:12px;padding:14px 14px 12px;
+  }
+  .icon{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:22px;font-weight:700;color:#fff;
+    box-shadow:0 0 0 2px rgba(255,255,255,.08) inset;
+  }
+  .icon.red{background:linear-gradient(160deg,#ff6b60,#c2201a);box-shadow:0 0 16px rgba(226,69,60,.45)}
+  .icon.green{background:linear-gradient(160deg,#57d992,#178c4c);box-shadow:0 0 16px rgba(47,181,106,.45)}
+  .icon.blue{background:linear-gradient(160deg,#6ea8ff,#1d5fd6);box-shadow:0 0 16px rgba(59,130,246,.45)}
+  .name{font-size:15px;font-weight:700;line-height:1.3;flex:1}
+  .name span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+
+  /* ＋／− 切り替え */
+  .mode{
+    display:flex;flex:0 0 auto;border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;background:var(--bg);
+  }
+  .mode button{
+    width:44px;height:38px;border:0;background:transparent;color:var(--muted);
+    font-size:20px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit;
+  }
+  .mode button:active{background:var(--panel2)}
+  .mode button.on{background:#2f6bd8;color:#fff}
+  .mode button.minus.on{background:#c2201a;color:#fff}
+  .card.minus{border-color:rgba(226,69,60,.55)}
+  .card.minus button.cnt .num{color:#ff8078}
+  .card.minus button.cnt .pt{visibility:hidden}
+
+  .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 14px 12px}
+
+  /* 数えるボタンと、その上にかぶせる触覚用の透明ラベル。
+     iPhone の触覚は指が直接触れた要素にしか出ないので、
+     ラベルでタップを受けてスイッチを切り替えている。
+     数えられない操作（0からマイナスなど）では .dead を付けて
+     ラベルを通り抜けさせ、震えないようにする */
+  .tapwrap{position:relative;display:grid;min-width:0}
+  .tapwrap > .hap{
+    position:absolute;inset:0;margin:0;border-radius:inherit;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tapwrap.dead > .hap{pointer-events:none}
+  /* ラベルが上にあるとボタン自身は押された状態にならないので、
+     縮む動きは外側で受ける */
+  .tapwrap:active > button.cnt{transform:scale(.95)}
+
+  button.cnt{
+    border:1px solid var(--line);background:var(--panel2);color:var(--text);
+    border-radius:11px;padding:12px 4px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-family:inherit;transition:transform .06s ease;
+  }
+  button.cnt:active{transform:scale(.95)}
+  button.cnt .lbl{font-size:12px;font-weight:600}
+  button.cnt .num{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  button.cnt .pt{font-size:10px;color:var(--muted)}
+  button.cnt.hi{border-color:rgba(224,178,74,.5)}
+  button.cnt.hi .lbl{color:#e8c06a;font-size:10px;white-space:nowrap}
+  .red button.cnt.glow{border-color:rgba(226,69,60,.6)}
+  .green button.cnt.glow{border-color:rgba(47,181,106,.6)}
+  .blue button.cnt.glow{border-color:rgba(59,130,246,.6)}
+  button.cnt.cz{border-style:dashed}
+
+  /* 銅藍は強制周期ボタンが増えるので5列 */
+  .blue .btns{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .blue button.cnt .lbl{font-size:11px}
+  .blue button.cnt.hi .lbl{font-size:8.5px;letter-spacing:-.04em}
+  button.cnt.force{
+    justify-content:center;gap:3px;
+    border-style:dashed;border-color:rgba(138,147,166,.55);
+  }
+  button.cnt.force .lbl{font-size:11px;color:#cfd6e4}
+  button.cnt.force .pt{font-size:9px}
+
+  /* 押せたときのフラッシュ。
+     ホールは明るく、手元を見ずに数えるので、はっきり色を乗せる。
+     数えられなかったとき（0からマイナスなど）は光らせない */
+  .card, #bellbtn{position:relative}
+  .card::after, #bellbtn::after{
+    content:'';position:absolute;inset:0;border-radius:inherit;
+    pointer-events:none;opacity:0;
+    background:rgba(var(--fl),.5);
+    box-shadow:inset 0 0 0 3px rgb(var(--fl)), inset 0 0 34px 6px rgba(var(--fl),.65);
+  }
+  .card.flash::after, #bellbtn.flash::after{animation:tapflash .3s ease-out}
+  /* すぐ消え始めると視界の端では気づけないので、
+     一番明るいところを少し保ってから引く */
+  @keyframes tapflash{0%{opacity:1}45%{opacity:1}100%{opacity:0}}
+  .card.red{--fl:226,69,60}
+  .card.green{--fl:47,181,106}
+  .card.blue{--fl:59,130,246}
+  #bellbtn{--fl:224,178,74}
+  @media (prefers-reduced-motion: reduce){
+    .card.flash::after, #bellbtn.flash::after{animation-duration:.12s}
+  }
+  .haptic{
+    position:fixed;top:0;left:0;width:1px;height:1px;
+    opacity:0;pointer-events:none;z-index:-1;
+  }
+
+  /* 現在のポイント（突入ボタンで0に戻る） */
+  .now{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 14px 12px;padding:10px 14px;
+    background:rgba(6,18,32,.42);border:1px solid var(--line);border-radius:11px;
+  }
+  .now .k{font-size:11px;color:var(--muted);line-height:1.5}
+  .now .k small{display:block;font-size:9px;opacity:.85}
+  .now .brk{
+    display:block;margin:4px 0 3px;font-size:12px;color:var(--text);
+    font-variant-numeric:tabular-nums;
+  }
+  .now .brk b{font-weight:700;font-size:14px}
+  .now .brk i{font-style:normal;color:var(--muted);margin:0 6px}
+  .now .v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+  .now .v em{font-style:normal;font-size:13px;font-weight:500;color:var(--muted);margin-left:3px}
+  .red   .now .v{color:#ff8a80}
+  .green .now .v{color:#7fe0ab}
+  .blue  .now .v{color:#8fc0ff}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    border-top:1px solid var(--line);background:rgba(0,0,0,.18);
+  }
+  .stat{padding:10px 6px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .k{font-size:10px;color:var(--muted);margin-bottom:4px}
+  .stat .v{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .v em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400;margin-left:2px}
+
+  .total{
+    background:linear-gradient(180deg,rgba(28,50,78,.85),rgba(20,37,58,.85));
+    backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:14px;padding:14px;
+  }
+  .total h2{margin:0 0 12px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+  .total-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .tbox .k{font-size:11px;color:var(--muted)}
+  .tbox .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+  .tbox .v em{font-style:normal;font-size:12px;color:var(--muted);font-weight:400;margin-left:3px}
+  .tbox.wide{grid-column:1/-1;background:rgba(59,130,246,.10);border-color:rgba(59,130,246,.35)}
+  .tbox.wide .v{color:#8fc0ff}
+  .tbox.wide.rate{background:rgba(47,181,106,.10);border-color:rgba(47,181,106,.35)}
+  .tbox.wide.rate .v{color:#7fe0ab}
+  /* 銅藍を含めた合算は別の色にして、無名＋生駒と取り違えないようにする */
+  .total.all{border-color:rgba(232,192,106,.35)}
+  .total.all .tbox.wide{background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.35)}
+  .total.all .tbox.wide .v{color:#c4b5fd}
+  .total.all .tbox.wide.rate{background:rgba(232,192,106,.10);border-color:rgba(232,192,106,.35)}
+  .total.all .tbox.wide.rate .v{color:#e8c06a}
+  .formula{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  /* CZ突入ptの分布パネル */
+  .graphpanel{
+    display:none;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:12px;flex-direction:column;gap:10px;
+  }
+  .graphpanel.open{display:flex}
+  .graphpanel h2{margin:0;font-size:13px;font-weight:700}
+  .graphpanel .note{margin:0;font-size:10px;color:var(--muted);line-height:1.6}
+  .distwrap{overflow-x:auto}
+  table.dist{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}
+  table.dist th:nth-child(1), table.dist td:nth-child(1){width:52px}
+  table.dist th:nth-child(2), table.dist td:nth-child(2){width:78px}
+  table.dist th:nth-child(4), table.dist td:nth-child(4){width:58px}
+  table.dist th, table.dist td{border:1px solid var(--line);padding:5px 4px;text-align:center}
+  table.dist th{background:rgba(59,130,246,.16);font-size:10px;font-weight:600;white-space:nowrap}
+  table.dist td.range{color:var(--muted);white-space:nowrap}
+  table.dist td.cnt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  table.dist tr.hit td{background:rgba(59,130,246,.07)}
+  table.dist tfoot td{background:rgba(6,18,32,.42);font-weight:700}
+  td.dbar{padding:4px 6px}
+  .barwrap{display:flex;align-items:center;gap:6px}
+  .bartrack{
+    flex:1;min-width:0;height:12px;border-radius:3px;overflow:hidden;
+    background:rgba(255,255,255,.05);
+  }
+  .barfill{height:12px;border-radius:3px;background:linear-gradient(90deg,#2f6bd8,#8fc0ff)}
+  .barpct{
+    flex:0 0 34px;text-align:right;font-size:10px;
+    font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;
+  }
+
+  /* 実戦の保存ボタン */
+  .saverow{display:flex}
+  .saverow button{
+    flex:1;border-radius:12px;padding:13px 10px;font-family:inherit;cursor:pointer;
+    border:1px solid rgba(47,181,106,.5);background:rgba(47,181,106,.12);color:#7fe0ab;
+    font-size:15px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .saverow button .sub{font-size:10px;font-weight:400;color:var(--muted)}
+  .saverow button:active{transform:scale(.99)}
+
+  /* 履歴パネル */
+  .histpanel{
+    display:none;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:12px;flex-direction:column;gap:10px;
+  }
+  .histpanel.open{display:flex}
+  /* 規定pt分布グラフを見ているときは、カウンター側を隠す。
+     カードの入れ物は style 属性で display を持っているので !important が要る */
+  /* 合算値は専用のタブでだけ出す */
+  main > .total{display:none}
+  body.view-total main > *:not(.total){display:none !important}
+  body.view-total main > .total{display:block}
+  body.view-graph main > *:not(#graphpanel){display:none !important}
+  body.view-hist  main > *:not(#histpanel){display:none !important}
+  body.view-total .bar, body.view-graph .bar, body.view-hist .bar{display:none !important}
+  /* 履歴だけを出すときは、画面の真ん中に置く */
+  body.view-hist main{min-height:72svh;display:flex;flex-direction:column;justify-content:center}
+  .histpanel h2{margin:0;font-size:13px;font-weight:700}
+  .histpanel .note{margin:0;font-size:10px;color:var(--muted);line-height:1.6}
+  .histpanel h2 .cnt{
+    margin-left:8px;font-size:10px;font-weight:600;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .histlist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow-y:auto}
+  /* 開いた行は結果カードが入るので、上限で切れないよう広めに取る */
+  .histrow img.hcard{
+    display:block;width:100%;max-width:none;margin:4px 0 12px;
+    border-radius:10px;border:1px solid var(--line);
+  }
+  .histrow .hacts{display:flex;gap:8px;flex-wrap:wrap}
+  .histrow .hdist{margin:0 0 12px}
+  .histrow .hmemo{
+    white-space:pre-wrap;background:rgba(6,18,32,.42);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:12px;line-height:1.8;
+  }
+  .histrow .hdisth{font-size:11px;color:var(--muted);margin:0 0 6px}
+  .histrow{
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:9px 11px;cursor:pointer;
+  }
+  .histrow .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .histrow .dt{font-size:13px;font-weight:600}
+  .histrow .tag{
+    font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;flex:0 0 auto;
+    border:1px solid var(--line);color:var(--muted);letter-spacing:.04em;line-height:1.4;
+  }
+  /* 実戦履歴の絞り込み。設定ごとに1つずつ */
+  /* 8つが1行に収まる幅にしている。折り返すと行が2段になって嵩む */
+  .hfilter{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 2px}
+  .hfilter button{
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    font-family:inherit;font-size:12px;font-weight:700;line-height:1.4;
+    padding:5px 8px;border-radius:999px;cursor:pointer;letter-spacing:.02em;
+    min-width:28px;
+  }
+  .hfilter button.on{background:#2f6bd8;border-color:#2f6bd8;color:#fff}
+  .histempty{padding:18px 4px;text-align:center;font-size:12px;color:var(--muted)}
+
+  /* 設定ごとの色。結果カードのバッジと同じ配色。バッジと絞り込みで共用する */
+  .tag.s1,.hfilter button.on.s1{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#aab3c4}
+  .tag.s2,.hfilter button.on.s2{
+    background:linear-gradient(135deg,#d98d55,#a35a26 50%,#7c3f18);
+    border-color:rgba(255,214,170,.7);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);
+  }
+  .tag.s3,.hfilter button.on.s3{
+    background:linear-gradient(135deg,#f2f5f8,#aeb6c0 45%,#79828e);
+    border-color:rgba(255,255,255,.85);color:#2a3240;
+  }
+  .tag.s4,.hfilter button.on.s4{
+    background:linear-gradient(135deg,#ffe487,#e8b52f 45%,#a3760f);
+    border-color:rgba(255,236,168,.9);color:#4a3400;
+  }
+  /* 設定5はキリン柄。斑点は円で近づけている */
+  .tag.s5,.hfilter button.on.s5{
+    background-color:#e8b44a;
+    background-image:
+      radial-gradient(circle at 12% 32%, #8a5320 0 24%, transparent 25%),
+      radial-gradient(circle at 38% 70%, #8a5320 0 22%, transparent 23%),
+      radial-gradient(circle at 63% 28%, #8a5320 0 24%, transparent 25%),
+      radial-gradient(circle at 88% 66%, #8a5320 0 21%, transparent 22%);
+    border-color:rgba(255,236,180,.9);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  }
+  .tag.s6,.hfilter button.on.s6{
+    background:linear-gradient(90deg,#ff5b5b,#ffa23a 18%,#ffe14d 36%,#5ddb7a 54%,
+               #4aa8ff 72%,#8a6bff 88%,#ff6bd6);
+    border-color:rgba(255,255,255,.9);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  }
+  .histrow .detail{
+    display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+    font-size:11px;color:var(--muted);line-height:1.8;font-variant-numeric:tabular-nums;
+  }
+  .histrow.open .detail{display:block}
+  .histrow .detail .del{
+    margin-top:8px;background:transparent;border:1px solid rgba(226,69,60,.4);
+    color:#e2453c;border-radius:8px;padding:6px 12px;font-size:11px;
+    font-family:inherit;cursor:pointer;
+  }
+  .histempty{font-size:11px;color:var(--muted);text-align:center;padding:14px 0}
+
+  /* 保存シートの入力 */
+  .sheet .field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+  .sheet .field label{font-size:11px;color:var(--muted);font-weight:400}
+  .sheet .chips{display:flex;gap:5px;flex-wrap:wrap}
+  .sheet .chips button{
+    flex:0 0 auto;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:600;
+    border:1px solid var(--line);background:var(--panel2);color:var(--text);
+    font-family:inherit;cursor:pointer;
+  }
+  .sheet .chips button.on{background:#2f6bd8;border-color:#2f6bd8;color:#fff}
+  .sheet .review{
+    background:var(--bg);border:1px solid var(--line);border-radius:9px;
+    padding:9px 11px;font-size:11px;color:var(--muted);line-height:1.8;
+    font-variant-numeric:tabular-nums;margin-bottom:11px;
+  }
+  .sheet .review b{color:var(--text)}
+
+  /* 結果カード */
+  /* 結果カードは画面の幅いっぱいに見せる。中身が縦長なので余白を削る */
+  .sheet.cardsheet{
+    max-width:560px;max-height:100svh;overflow-y:auto;
+    padding:12px 10px 10px;border-radius:12px;
+  }
+  .sheet.cardsheet img{
+    width:100%;max-width:100%;height:auto;border-radius:10px;
+    border:1px solid var(--line);display:block;margin:0 auto 10px;
+  }
+  .sheet.cardsheet .hint{
+    font-size:10px;color:var(--muted);line-height:1.7;margin:0 0 11px;
+  }
+  .sheet .acts.stack{flex-direction:column}
+  .sheet .acts.stack button{width:100%}
+  .sheet .acts button.primary{background:#2f6bd8;border-color:#2f6bd8;color:#fff}
+  .sheet .acts button.ghostish{background:transparent;color:var(--muted)}
+  .histrow .detail .card{
+    margin-top:8px;margin-right:6px;background:transparent;border:1px solid rgba(59,130,246,.45);
+    color:#8fc0ff;border-radius:8px;padding:6px 12px;font-size:11px;
+    font-family:inherit;cursor:pointer;
+  }
+
+  /* 確認ダイアログ（ブラウザの confirm を使わない） */
+  #cardmodal{padding:10px}
+  /* ホーム画面への追加案内（iPhoneのSafariで初回だけ） */
+  .a2hs{
+    position:fixed;inset:0;z-index:60;background:var(--bg);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .a2hs[hidden]{display:none}
+  .a2hs-in{max-width:400px;margin:0 auto;position:relative}
+  .a2hs-x{
+    position:absolute;top:-8px;right:-6px;background:none;border:0;
+    color:var(--muted);font-size:22px;line-height:1;padding:6px 10px;
+    cursor:pointer;font-family:inherit;
+  }
+  .a2hs h2{font-size:21px;line-height:1.45;margin:0 0 16px;letter-spacing:.01em}
+  /* 理由を先に置く。手順だけ出しても、なぜ必要かが分からないと閉じられる */
+  .a2hs-why{
+    border:1px solid rgba(224,178,74,.45);background:rgba(224,178,74,.08);
+    border-radius:11px;padding:13px 14px;margin-bottom:20px;
+    font-size:12.5px;line-height:1.85;color:var(--text);
+  }
+  .a2hs-why b{display:block;color:#e8c06a;font-size:13px;margin-bottom:5px;line-height:1.6}
+  .a2hs-steps{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
+  .a2hs-steps li{display:flex;align-items:flex-start;gap:11px;font-size:13.5px;line-height:1.7}
+  .a2hs-steps .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;margin-top:1px;
+    background:#2f6bd8;color:#fff;font-size:12px;font-weight:700;
+    display:grid;place-items:center;
+  }
+  .a2hs-steps b{font-weight:700}
+  /* 共有ボタンの絵。文字で「共有ボタン」と書くより、形で探すほうが速い */
+  .a2hs-ic{
+    display:inline-grid;place-items:center;vertical-align:-5px;
+    width:22px;height:22px;border-radius:5px;background:var(--panel2);
+    border:1px solid var(--line);margin:0 2px;
+  }
+  .a2hs-ic svg{width:13px;height:13px;fill:none;stroke:#6aa8ff;stroke-width:1.8;
+               stroke-linecap:round;stroke-linejoin:round}
+  .a2hs-ok{
+    width:100%;background:#2f6bd8;border:1px solid #2f6bd8;color:#fff;
+    border-radius:11px;padding:14px;font-size:15px;font-weight:700;
+    font-family:inherit;cursor:pointer;
+  }
+  .a2hs-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.9}
+  .a2hs-note b{color:var(--text)}
+
+  
+
+  
+
+  .modal{
+    position:fixed;inset:0;z-index:50;padding:24px;
+    background:rgba(6,16,28,.72);backdrop-filter:blur(3px);
+    display:grid;place-items:center;
+  }
+  .modal[hidden]{display:none}
+  .sheet{
+    width:100%;max-width:320px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px;
+  }
+  .sheet p{margin:0 0 6px;font-size:14px;font-weight:700}
+  .sheet .sub{margin:0 0 14px;font-size:11px;color:var(--muted);font-weight:400;line-height:1.6}
+  .sheet .acts{display:flex;gap:8px}
+
+  /* ===== お知らせ（起動時ポップアップ） ===== */
+  .newsmodal{
+    position:fixed;inset:0;z-index:55;padding:24px;
+    background:rgba(6,16,28,.72);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .newsmodal[hidden]{display:none}
+  .newssheet{
+    width:100%;max-width:440px;background:var(--panel);
+    border:1px solid var(--line);border-radius:18px;
+    padding:18px 18px 20px;
+    max-height:82vh;overflow-y:auto;
+  }
+  .newshead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .newshead h2{font-size:16.5px;margin:0;letter-spacing:.02em;color:var(--text)}
+  .newshead .sub{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+  .newsx{
+    appearance:none;border:0;background:var(--panel2);color:var(--muted);
+    width:30px;height:30px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;
+    flex:0 0 auto;display:grid;place-items:center;
+  }
+  .newscard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 15px 13px;margin-top:14px}
+  .newsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .newstag{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:6px}
+  .newstag.fix{background:rgba(226,69,60,.16);color:#ff9c94}
+  .newstag.feat{background:rgba(47,181,106,.18);color:#6fe0a4}
+  .newsdate{font-size:11px;color:var(--muted)}
+  .newstitle{font-size:14.5px;font-weight:700;margin:0 0 8px;color:var(--text)}
+  .newslede{font-size:12.5px;color:#c3d2e6;margin:0 0 9px}
+  .newscard ul{margin:0;padding-left:1.15em}
+  .newscard li{font-size:12.5px;color:#c3d2e6;margin-bottom:5px}
+  .newsgo{
+    display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+    background:#2f6bd8;color:#fff;text-decoration:none;
+    font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:9px;
+  }
+  /* 公式バッジは周囲に、バッジの高さの1/4以上の余白を取る（Appleのガイドライン） */
+  .newsnotice{
+    margin:0 0 10px;padding:9px 11px;border-radius:9px;font-size:12.5px;font-weight:700;line-height:1.6;
+    background:rgba(226,69,60,.14);border:1px solid rgba(226,69,60,.38);color:#ffb4ad;
+  }
+  .newsbadge{display:inline-block;margin-top:8px;padding:10px 10px 10px 0;line-height:0}
+  .newsbadge img{display:block;height:40px;width:auto}
+  .newstr{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+  .newstr span{display:block;margin-bottom:2px}
+  .newstr button{
+    appearance:none;border:0;background:none;color:var(--blue);font-family:inherit;
+    font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;
+  }
+  
+  /* ウェブ版のカウンターは使えない。背景に画面は残し、案内のカードだけ操作できる */
+  body.stopped{overflow:hidden}
+  body.stopped #newsx{display:none}
+  body.stopped #trmodal{z-index:58}   /* 案内カード(55)の上、トースト(60)の下 */
+  
+  .newslink{text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .newslink a{font-size:12px;color:var(--blue);text-decoration:none;font-weight:700}
+  
+  /* 記録の引き継ぎでも使うので、当選履歴を外しても残す */
+  .wlbl{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:var(--text);letter-spacing:.04em;margin-top:10px;
+  }
+  .wlbl i{
+    flex:0 0 auto;font-style:normal;width:20px;height:20px;border-radius:50%;
+    background:#2f6bd8;color:#fff;font-size:11px;font-weight:700;
+    display:grid;place-items:center;
+  }
+  
+  /* ===== 打ちながら書くメモ ===== */
+  .memohandle{
+    position:fixed;right:0;top:38%;z-index:40;
+    background:var(--panel2);color:var(--muted);
+    border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;
+    padding:12px 6px;font-size:11px;line-height:1.25;letter-spacing:.08em;
+    cursor:pointer;font-family:inherit;
+  }
+  .memoscrim{display:none;position:fixed;inset:0;z-index:44;background:rgba(6,16,28,.5)}
+  body.memo-open .memoscrim{display:block}
+  .memopanel{
+    position:fixed;top:0;right:0;bottom:0;z-index:45;
+    width:min(86vw,420px);background:var(--panel);
+    border-left:1px solid var(--line);
+    padding:calc(14px + env(safe-area-inset-top)) 16px 16px;
+    display:flex;flex-direction:column;gap:10px;
+    transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.7,.3,1);
+  }
+  .memopanel.open{transform:none}
+  .memohd{display:flex;align-items:center;justify-content:space-between}
+  .memohd b{font-size:14px}
+  .memopanel textarea{
+    flex:1;min-height:40vh;resize:none;
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:16px;line-height:1.8;padding:12px;
+  }
+  .memopanel textarea:focus{outline:none;border-color:#3b82f6}
+  .memonote{margin:0;font-size:10.5px;color:var(--muted);line-height:1.7}
+  @media (prefers-reduced-motion:reduce){ .memopanel{transition:none} }
+
+  .linkbtn{
+    background:none;border:0;padding:0;color:#7fb0ff;font-size:11px;
+    text-decoration:underline;cursor:pointer;font-family:inherit;
+  }
+  /* 送信直後に出す、みんなとの比較 */
+  #cmp{
+    margin:2px 0 14px;border:1px solid var(--line);border-radius:10px;
+    background:rgba(6,18,32,.42);padding:12px 14px;
+  }
+  #cmp .n{font-size:11px;color:var(--muted);margin-bottom:8px}
+  #cmp .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0}
+  #cmp .row .k{color:var(--muted)}
+  #cmp .row .v{font-variant-numeric:tabular-nums}
+  #cmp .row .v b{font-size:14px}
+  #cmp .row .v i{font-style:normal;color:var(--muted);margin-left:8px}
+  .sheet.consent ul{margin:6px 0 14px;padding-left:1.2em;font-size:11px;color:var(--muted);line-height:1.7}
+  /* 引き継ぎ */
+  .tract{border-top:1px solid var(--line);padding:14px 0 4px}
+  .tract input{
+    width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+    color:var(--text);font-family:inherit;font-size:18px;letter-spacing:.16em;
+    text-align:center;padding:12px;margin-bottom:8px;
+  }
+  .tract input:focus{outline:none;border-color:#3b82f6}
+  .tract button{
+    width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:14px;font-weight:700;padding:12px;
+    cursor:pointer;margin-bottom:6px;
+  }
+  .tract button.primary{background:#2f6bd8;border-color:#2f6bd8;color:#fff}
+  .trnote{border-top:1px solid var(--line);padding-top:12px}
+  .sheet .acts button{
+    flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;
+    font-family:inherit;cursor:pointer;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);
+  }
+  .sheet .acts button.danger{background:#c2201a;border-color:#c2201a;color:#fff}
+
+  .toast{
+    position:fixed;left:0;right:0;bottom:88px;margin:0 auto;width:max-content;z-index:60;
+    background:rgba(30,48,73,.97);border:1px solid var(--line);color:var(--text);
+    padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.6;
+    max-width:94%;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .toast[hidden]{display:none}
+  .toast span{white-space:nowrap}
+  .toast button{
+    flex:0 0 auto;white-space:nowrap;
+    background:transparent;border:1px solid var(--line);
+    color:#8fc0ff;border-radius:7px;padding:5px 9px;font-size:11px;
+    font-family:inherit;cursor:pointer;
+  }
+
+  /* 下段ベル（画面下に固定） */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(11,24,40,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+    display:flex;gap:12px;align-items:center;justify-content:center;
+  }
+  .bell{display:flex;gap:8px;align-items:center;width:100%;max-width:560px}
+  .bell .mode{flex:0 0 auto;height:38px}
+  /* 左が＋、右が−。外側の角だけ丸める */
+  .bell .mode .plus{border-radius:10px 0 0 10px}
+  .bell .mode-r .minus{border-radius:0 10px 10px 0}
+  .bell button.cnt{border-radius:0}
+  .bell .tapwrap{flex:1;min-width:0}
+  .bell button.cnt{
+    padding:8px 4px;gap:3px;
+    border-color:rgba(224,178,74,.55);
+  }
+  .bell button.cnt .lbl{color:#e8c06a;font-size:11px;white-space:nowrap}
+  .bell button.cnt .num{font-size:20px}
+  .bell button.cnt .pt{font-size:9px}
+  .bell .gwrap{flex:0 0 86px;display:flex;flex-direction:column;gap:3px}
+  .bell .glbl{font-size:9px;color:var(--muted);text-align:center}
+  .bell input{
+    width:100%;height:32px;border-radius:9px;padding:0 6px;
+    border:1px solid rgba(224,178,74,.4);background:var(--bg);color:var(--text);
+    font-size:16px;font-family:inherit;font-variant-numeric:tabular-nums;text-align:center;
+  }
+  .bell input::-webkit-outer-spin-button,
+  .bell input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .bell .rate{
+    flex:0 0 58px;text-align:right;font-variant-numeric:tabular-nums;
+    font-size:18px;font-weight:800;color:#e8c06a;line-height:1.15;
+  }
+  .bell .rate em{font-style:normal;font-size:9px;color:var(--muted);font-weight:400;display:block}
+
+  .bell button.cnt.minusmode{border-color:rgba(226,69,60,.55)}
+  .bell button.cnt.minusmode .num{color:#ff8078}
+
+  /* リセット（銅藍カードの下） */
+  .resetrow{display:flex;gap:10px}
+  .resetrow button{
+    flex:1;border-radius:10px;padding:10px 8px;font-size:14px;font-weight:600;
+    font-family:inherit;cursor:pointer;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  }
+  .resetrow button .sub{font-size:10px;font-weight:400;color:var(--muted)}
+  .resetrow button:active{transform:scale(.98)}
+  .resetrow button.cur{flex:1.6;border-color:rgba(224,178,74,.45)}
+  .resetrow button.cur .main{color:#e8c06a}
+  .resetrow button.danger{background:transparent;color:#e2453c;border-color:rgba(226,69,60,.4)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="htxt">
+      <div class="site">
+        <svg class="mk" viewBox="0 0 60 96" aria-hidden="true">
+          <g transform="translate(30,48)">
+            <g transform="translate(0,-34) rotate(-8)" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round">
+              <path d="M -26 6 A 26 10 0 0 0 26 6"></path>
+              <line x1="-26" y1="0" x2="-26" y2="6"></line>
+              <line x1="26" y1="0" x2="26" y2="6"></line>
+              <ellipse rx="26" ry="10"></ellipse>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+              <ellipse rx="22" ry="8"></ellipse>
+              <line x1="-22" y1="0" x2="-22" y2="5"></line><line x1="22" y1="0" x2="22" y2="5"></line>
+              <path d="M -22 5 A 22 8 0 0 0 22 5"></path>
+              <line x1="-24" y1="5" x2="-24" y2="12"></line><line x1="20" y1="5" x2="20" y2="12"></line>
+              <path d="M -24 12 A 22 8 0 0 0 20 12"></path>
+              <line x1="-21" y1="12" x2="-21" y2="18"></line><line x1="23" y1="12" x2="23" y2="18"></line>
+              <path d="M -21 18 A 22 8 0 0 0 23 18"></path>
+              <line x1="-24" y1="18" x2="-24" y2="25"></line><line x1="20" y1="18" x2="20" y2="25"></line>
+              <path d="M -24 25 A 22 8 0 0 0 20 25"></path>
+              <line x1="-22" y1="25" x2="-22" y2="31"></line><line x1="22" y1="25" x2="22" y2="31"></line>
+              <path d="M -22 31 A 22 8 0 0 0 22 31"></path>
+              <line x1="-23" y1="31" x2="-23" y2="36"></line><line x1="21" y1="31" x2="21" y2="36"></line>
+              <path d="M -23 36 A 22 8 0 0 0 21 36"></path>
+            </g>
+          </g>
+        </svg>
+        <span>みんなのスロット</span>
+      </div>
+      <h1>カバネリ海門カウンター</h1>
+    </div>
+    <button class="menubtn" id="menubtn" aria-label="メニュー" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <div class="mtabs" id="maintabs">
+    <button data-main="count" class="on">入力</button>
+    <button data-main="total">合算値</button>
+    <button data-main="graph">規定pt分布グラフ</button>
+  </div>
+</header>
+
+<div class="menuscrim" id="menuscrim"></div>
+<nav class="menu" id="menu">
+  <button id="histbtn">実戦履歴</button>
+  
+  <button id="trbtn">記録の引き継ぎ</button>
+  <a id="appbtn" href="https://apps.apple.com/jp/app/apple-store/id6834330259?pt=129723733&ct=site-oldweb&mt=8" target="_blank" rel="noopener">iPhoneアプリ版（App Store）</a>
+  <a id="manualbtn" href="../manual.html" target="_blank" rel="noopener">取扱説明書</a>
+  <a id="newsbtn" href="../news.html" target="_blank" rel="noopener">お知らせ</a>
+</nav>
+
+<main>
+  <section class="graphpanel" id="graphpanel">
+    <h2>CZ突入時のポイント分布</h2>
+    <div class="distwrap">
+      <table class="dist">
+        <thead>
+          <tr><th>規定pt</th><th>ポイント数</th><th>振り分け</th><th>CZ突入pt</th></tr>
+        </thead>
+        <tbody id="distbody"></tbody>
+        <tfoot>
+          <tr><td colspan="2">平均</td><td id="distavg">—</td><td class="cnt" id="distn">0</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">無名・生駒のCZ突入を押したときの現在のポイントを1件ずつ記録しています（銅藍の周期突入は含みません）。全リセットで消えます。</p>
+
+    <h2>周期突入時のポイント分布（銅藍）</h2>
+    <div class="distwrap">
+      <table class="dist">
+        <thead>
+          <tr><th>規定pt</th><th>ポイント数</th><th>振り分け</th><th>周期突入pt</th></tr>
+        </thead>
+        <tbody id="bluedistbody"></tbody>
+        <tfoot>
+          <tr><td colspan="2">平均</td><td id="bluedistavg">—</td><td class="cnt" id="bluedistn">0</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">銅藍の周期突入を押したときの現在のポイントを1件ずつ記録しています。規定ptは解析により判明した最大14ptに合わせ、2pt刻みにしています。全リセットで消えます。</p>
+  </section>
+
+  <section class="histpanel" id="histpanel">
+    <h2>実戦履歴<span class="cnt" id="hs-n">0</span></h2>
+    <div class="hfilter" id="hfilter">
+      <button data-set="all" class="on">すべて</button>
+      <button data-set="6" class="s6">6</button>
+      <button data-set="5" class="s5">5</button>
+      <button data-set="4" class="s4">4</button>
+      <button data-set="3" class="s3">3</button>
+      <button data-set="2" class="s2">2</button>
+      <button data-set="1" class="s1">1</button>
+      <button data-set="none">不明</button>
+    </div>
+        <div class="histlist" id="histlist"></div>
+    <p class="note">行をタップすると内訳が開きます。<br><span id="ptundorow" hidden>過去のCZ突入ptは、新しい仕組みに換算してあります。<button class="linkbtn" id="ptundo">換算前に戻す</button></span></p>
+  </section>
+
+  <!-- カード群をJSで描画 -->
+  <div id="cards-top" style="display:flex;flex-direction:column;gap:14px"></div>
+
+  <section class="total">
+    <h2>合計（無名 ＋ 生駒）</h2>
+    <div class="total-grid">
+      <div class="tbox wide rate">
+        <div class="k">平均発光率</div>
+        <div class="v" id="t-rate">—<em>%</em></div>
+        <div class="formula">無名・生駒の発光回数 ÷ 出現回数（非発光 ＋ 発光）／ 高確発光は含みません</div>
+      </div>
+      <div class="tbox wide">
+        <div class="k">CZ 1回あたりの平均ポイント</div>
+        <div class="v" id="t-avg">—<em>pt / CZ</em></div>
+        <div class="formula">無名・生駒のCZ突入時に記録されたポイントの平均／数え途中の現在のポイントは含みません</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="total all">
+    <h2>合計（無名 ＋ 生駒 ＋ 銅藍）</h2>
+    <div class="total-grid">
+      <div class="tbox wide rate">
+        <div class="k">平均発光率</div>
+        <div class="v" id="a-rate">—<em>%</em></div>
+        <div class="formula">3キャラの発光回数 ÷ 出現回数（非発光 ＋ 発光）／ 高確発光は含みません</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cards-bottom" style="display:flex;flex-direction:column;gap:14px"></div>
+
+  <div class="saverow">
+    <button id="savebtn">
+      <span class="main">この実戦を保存</span>
+      <span class="sub">履歴に残す・カウントは選んでリセット</span>
+    </button>
+  </div>
+
+  <div class="resetrow">
+    <button class="cur" id="curreset">
+      <span class="main">現在ポイントリセット</span>
+      <span class="sub">（有利区間リセット時）</span>
+    </button>
+    <button class="danger" id="reset2">
+      <span class="main">全リセット</span>
+    </button>
+  </div>
+</main>
+
+<div class="bar">
+  <div class="bell">
+    <!-- 数える場所を＋と−の間に置く。押し間違いを減らすため -->
+    <div class="mode" id="bellmode">
+      <button class="plus on" data-mode="1" aria-label="プラス">＋</button>
+    </div>
+    <!-- 透明ラベルで指のタップを受けて震わせる（カードのボタンと同じ作り） -->
+    <div class="tapwrap" id="bellwrap">
+      <button class="cnt" id="bellbtn">
+        <span class="lbl">下段ベル</span><span class="num" id="bellnum">0</span><span class="pt">回</span>
+      </button>
+      <label class="hap" for="hapticsw" aria-hidden="true"></label>
+    </div>
+    <div class="mode mode-r" id="bellmode2">
+      <button class="minus" data-mode="-1" aria-label="マイナス">−</button>
+    </div>
+    <div class="gwrap">
+      <span class="glbl">現在のG数</span>
+      <input type="number" id="games" inputmode="numeric" min="0" max="99999" step="1" placeholder="0" aria-label="現在のG数">
+    </div>
+    <div class="rate" id="bellrate">—<em>確率</em></div>
+  </div>
+</div>
+
+<div class="newsmodal" id="newsmodal" hidden>
+  <div class="newssheet" role="dialog" aria-modal="true" aria-labelledby="newstitle">
+    <div class="newshead">
+      <div>
+        <h2 id="newstitle">お知らせ</h2>
+        <p class="sub">カウンターの修正・追加をお伝えします</p>
+      </div>
+      <button class="newsx" id="newsx" aria-label="閉じる">✕</button>
+    </div>
+    <div id="newslist"></div>
+    <div class="newslink"><a href="../news.html" target="_blank" rel="noopener">これまでのお知らせを見る</a></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <p id="mtitle">すべてのカウントを 0 に戻します</p>
+    <p class="sub">無名・生駒・銅藍のすべての回数と、下段ベル・G数が消えます。</p>
+    <div class="acts">
+      <button id="mcancel">キャンセル</button>
+      <button id="mok" class="danger">リセットする</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="savemodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+    <p id="stitle">この実戦を保存します</p>
+    <div class="review" id="sreview"></div>
+    <div class="field">
+      <label>設定（わかれば・任意）</label>
+      <div class="chips" id="setchips">
+        <button data-set="">不明</button>
+        <button data-set="1">1</button>
+        <button data-set="2">2</button>
+        <button data-set="3">3</button>
+        <button data-set="4">4</button>
+        <button data-set="5">5</button>
+        <button data-set="6">6</button>
+      </div>
+    </div>
+    <div class="field" id="evfield" hidden>
+      <label>その根拠</label>
+      <div class="chips" id="evchips">
+        <button data-ev="public">設定公開</button>
+        <button data-ev="confirmed">確定演出</button>
+        <button data-ev="guess">推測</button>
+      </div>
+    </div>
+    <div class="acts">
+      <button id="scancel">キャンセル</button>
+      <button id="sok" class="danger" style="background:#2f6bd8;border-color:#2f6bd8;color:#fff">保存する</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="savedmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <p>保存しました</p>
+    <p class="sub" id="savedsub"></p>
+    
+    <div class="acts stack">
+      <button class="primary" id="mkcard">結果カードを作る</button>
+      <button id="clearafter">カウントを0にする</button>
+      <button class="ghostish" id="savedclose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- 打ちながら書くメモ。横スワイプか右端のつまみで開く -->
+<div class="memoscrim" id="memoscrim"></div>
+<aside class="memopanel" id="memopanel" aria-hidden="true">
+  <div class="memohd">
+    <b>メモ</b>
+    <button class="linkbtn" id="memoclose">閉じる</button>
+  </div>
+  <textarea id="memotext" placeholder="台番号、ホール、気づいたことなど" maxlength="2000"></textarea>
+  <p class="memonote">この実戦の記録と一緒に、<b>この端末の中だけ</b>に残ります。</p>
+</aside>
+<button class="memohandle" id="memohandle" aria-label="メモを開く">メ<br>モ</button>
+
+<div class="modal" id="trmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h2>記録の引き継ぎ</h2>
+    <p class="sub">保存した実戦の記録を、iPhoneアプリ版に移せます。登録は要りません。</p>
+
+    <div class="tract">
+      <button class="primary" id="trexport">記録を書き出す（ファイル）</button>
+      <p class="sub">いまの端末の実戦の記録を、ファイルに保存します。このファイルを、アプリの「記録の引き継ぎ」→「ファイルから読み込む」で選ぶと、記録が移ります。同じ実戦は重ならず、足されます。</p>
+    </div>
+
+    <p class="sub trnote">ファイルには<b>メモの中身も入ります</b>。店舗名など人に見せたくないことを書いている場合は、ファイルの扱いにご注意ください。移せるのは保存済みの実戦だけで、数え途中のカウントは移りません。</p>
+    <div class="acts stack"><button class="ghostish" id="trclose">閉じる</button></div>
+  </div>
+</div>
+
+
+
+<div class="modal" id="cardmodal" hidden>
+  <div class="sheet cardsheet" role="dialog" aria-modal="true">
+    <p>結果カード</p>
+    <img id="cardimg" alt="この実戦の結果カード">
+    <p class="hint" id="cardhint">画像を長押しすると「写真に追加」できます。</p>
+    <div class="acts stack">
+      <button class="primary" id="cardshare">シェアする</button>
+      <button class="ghostish" id="cardclose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- iPhone の Safari で初めて開いたときだけ出す案内。
+     Safari とホーム画面アプリでは保存先が分かれるので、
+     記録を保存しはじめる前に気づいてもらう -->
+<div class="a2hs" id="a2hs" hidden>
+  <div class="a2hs-in" role="dialog" aria-modal="true" aria-labelledby="a2hstitle">
+    <button class="a2hs-x" id="a2hsx" aria-label="閉じる">×</button>
+
+    <h2 id="a2hstitle">先にホーム画面へ<br>追加してください</h2>
+
+    <div class="a2hs-why">
+      <b>Safariで保存した記録は、ホーム画面のアプリからは見えません</b>
+      同じiPhoneの同じサイトでも、<strong>Safariとホーム画面のアプリでは保存先が別々</strong>になります。あとから追加すると、それまでの実戦の記録が見当たらなくなります。先に追加しておけば、この行き違いは起きません。
+    </div>
+
+    <ol class="a2hs-steps" id="a2hssteps"></ol>
+
+    <button class="a2hs-ok" id="a2hsok">わかりました</button>
+    <p class="a2hs-note">数えるだけならこのままでも使えます。保存した記録があとから見えなくなるだけです。<span id="a2hstr" hidden>すでに保存した記録は、メニューの<b>「記録の引き継ぎ」</b>で移せます。</span></p>
+  </div>
+</div>
+
+
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- iPhone を震わせるための隠しスイッチ。
+     iOS は navigator.vibrate に対応していないが、Safari はスイッチ型の
+     チェックボックスを切り替えたときだけ「ポコ」という触覚を返す。
+     数えるボタンに重ねた透明ラベル（.hap）がこのスイッチを相手にしている。
+     表示すると邪魔なので透明にするが、display:none にすると触覚が
+     鳴らなくなるので、画面内に置いたままにすること -->
+<input type="checkbox" switch id="hapticsw" class="haptic" tabindex="-1" aria-hidden="true">
+
+<script>
+/* 無名・生駒のポイント。2026-11-13の解析で、発光・高確発光など=10pt（最大100pt）と判明したため
+   15→10に変更した（非発光=1ptのまま）。高確発光もポイントは発光と同じ（発光率には入れない）。
+   すでに保存した実戦（czPointsBy を持たない古い記録）の概算だけは、当時の15ptのまま計算する */
+const NO_PT = 1, GLOW_PT = 10, HI_PT = 10;
+const OLD_GLOW_PT = 15, OLD_HI_PT = 15;
+
+/* 銅藍のポイント計算が誤っていたため2026-09-07の解析で判明、修正した
+   （非発光=1ptのまま、発光・高確=15pt→2pt）。すでに数えている人の値が
+   途中で変わらないよう、当日の0時（端末のローカル日付）を境に切り替える。
+   呼ぶたびに日付を見るので、開きっぱなしのページでも日をまたげば自動で切り替わる。 */
+const BLUE_PT_FIX_DATE = '2026-09-07';
+function localDateStr(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+       + '-' + String(d.getDate()).padStart(2, '0');
+}
+function charPt(id){
+  if (id === 'blue' && localDateStr() >= BLUE_PT_FIX_DATE) return { no:1, glow:2, hi:2 };
+  if (id === 'blue') return { no:1, glow:15, hi:15 };     // 修正日より前の端末日付のときだけ
+  return { no:NO_PT, glow:GLOW_PT, hi:HI_PT };
+}
+
+const CHARS = [
+  { id:'red',   cls:'red',   mark:'無', name:'無名', sub:'赤', hit:'CZ突入',   avg:'平均 pt/CZ' },
+  { id:'green', cls:'green', mark:'生', name:'生駒', sub:'緑', hit:'CZ突入',   avg:'平均 pt/CZ' },
+  { id:'blue',  cls:'blue',  mark:'銅', name:'銅藍', sub:'青', hit:'周期突入', avg:'平均 pt/周期', force:true },
+];
+
+// 合計の「平均 pt/CZ」に含めるキャラ（無名＝赤 と 生駒＝緑 のみ）
+const AVG_IDS = ['red', 'green'];
+
+const KEY = 'kabaneri-cz-counter-v1';
+let state;
+let czPtv = 2;       // 保存してある突入ptの換算状況（2=新しい仕組み）
+let czLog = [];      // CZ突入時のポイント記録
+let bell = { n:0, g:0 };   // 下段ベルの回数と現在のG数
+const WIN_MODES = { normal:'通常', through:'駆け抜け後', upper:'上位後', reset:'リセット後' };
+
+let memo = '';             // 実戦中のメモ。端末内だけに残し、送信はしない
+let wins = [];             // 当選履歴。{g, mode, via:'cycle'|'cz', cycle, cz, bonus}
+let winMode = 'normal';    // いま見ている／記録する状態
+// キャラごとの ＋/− モード（起動時は必ず ＋）
+const mode = { red:1, green:1, blue:1 };
+
+// no/glow/cz は通算。cur* は突入ボタンで0に戻る現在値、last* はその取り消し用
+function blank(){
+  const s = {};
+  CHARS.forEach(c => s[c.id] = {
+    no:0, glow:0, hi:0, cz:0,
+    curNo:0, curGlow:0, curHi:0,
+    lastNo:0, lastGlow:0, lastHi:0,
+    lost:0        // 有利区間リセットで消えたポイント（合計から差し引く）
+  });
+  return s;
+}
+
+// 保存データ・バックアップデータを安全な形に整える
+function normalize(raw){
+  const s = blank();
+  CHARS.forEach(c => {
+    const v = raw && raw[c.id];
+    if (v) s[c.id] = {
+      no:+v.no||0, glow:+v.glow||0, hi:+v.hi||0, cz:+v.cz||0,
+      curNo:+v.curNo||0, curGlow:+v.curGlow||0, curHi:+v.curHi||0,
+      lastNo:+v.lastNo||0, lastGlow:+v.lastGlow||0, lastHi:+v.lastHi||0,
+      lost:+v.lost||0
+    };
+  });
+  return s;
+}
+
+function load(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (raw && raw.state) {
+      state = normalize(raw.state);
+      czLog = Array.isArray(raw.czLog)
+        ? raw.czLog.filter(r => r && isFinite(+r.pt)).map(r => ({ c:String(r.c || ''), pt:+r.pt }))
+        : [];
+      bell = { n:Math.max(0, +(raw.bell && raw.bell.n) || 0),
+               g:Math.max(0, +(raw.bell && raw.bell.g) || 0) };
+      czPtv = +raw.ptv || 1;
+      memo = typeof raw.memo === 'string' ? raw.memo.slice(0, 2000) : '';
+      wins = Array.isArray(raw.wins) ? raw.wins.filter(w => w && isFinite(+w.g)).slice(0, 500) : [];
+      winMode = (WIN_MODES[raw.winMode] || raw.winMode === 'all') ? raw.winMode : 'normal';
+      return;
+    }
+  } catch(e){}
+  state = blank();
+  czLog = [];
+  bell = { n:0, g:0 };
+  memo = '';
+  wins = [];
+  winMode = 'normal';
+}
+
+let saveFailed = false;
+
+function save(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ptv:PTV, state, czLog, bell, memo, wins, winMode }));
+    saveFailed = false;
+  } catch(e) {
+    // 押すたびに出すとうるさいので、失敗し始めた1回だけ知らせる
+    if (!saveFailed) {
+      saveFailed = true;
+      toast('カウントを保存できませんでした。端末の空き容量をご確認ください');
+    }
+  }
+}
+
+/* 保存領域が本当に使えるか（読み書きして確かめる） */
+function storageWorks(){
+  try {
+    const k = '__kbn_test__';
+    localStorage.setItem(k, '1');
+    const ok = localStorage.getItem(k) === '1';
+    localStorage.removeItem(k);
+    return ok;
+  } catch(e) { return false; }
+}
+
+/* ---------- 押した合図（フラッシュ＋触覚） ---------- */
+
+/* Android は Vibration API で震わせる。
+   iOS は対応していないので、数えるボタンに重ねた透明のラベル
+   （.hap）が指のタップを直接受けて震える。Safari の触覚は
+   「人が実際に触れた要素」にしか出ないので、ここから呼んでも鳴らない。
+   仕組みは buildCards の .tapwrap を参照 */
+function buzz(){
+  if (navigator.vibrate) navigator.vibrate(12);
+}
+
+/* 枠を一瞬光らせる。連打しても頭から出し直すため、
+   いったんクラスを外してから付け直す */
+function flash(el){
+  if (!el) return;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+
+/* 押せたことを、目と手の両方に返す */
+function tapOk(el){
+  flash(el);
+  buzz();
+}
+
+/* マイナスなのに0のボタンは、押しても数えられない。
+   触覚だけ返ると「入った」と勘違いさせるので、
+   重ねたラベルを通り抜けさせて震えないようにする */
+function syncDead(id){
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  if (!card) return;
+  const minus = mode[id] === -1;
+  ['no', 'glow', 'hi', 'cz'].forEach(k => {
+    const w = card.querySelector(`button.cnt.${k}`).closest('.tapwrap');
+    w.classList.toggle('dead', minus && state[id][k] === 0);
+  });
+}
+
+function buildCards(){
+  /* 数えるボタンは、透明のラベルをかぶせた状態で置く。
+     指が触れるのはラベルのほうで、その下で隠しスイッチが切り替わり、
+     iPhone が「ポコ」と震える。押した合図はこのラベル頼みなので、
+     ボタンを直に置き換えないこと */
+  const tap = (inner, dead = '') => `
+        <div class="tapwrap${dead}">
+          ${inner}
+          <label class="hap" for="hapticsw" aria-hidden="true"></label>
+        </div>`;
+
+  const cardHtml = c => { const p = charPt(c.id); return `
+    <section class="card ${c.cls}" data-id="${c.id}">
+      <div class="card-head">
+        <div class="icon ${c.cls}">${c.mark}</div>
+        <div class="name">${c.name}<span>${c.sub}のアイコン</span></div>
+        <div class="mode">
+          <button class="plus on" data-mode="1" aria-label="プラス">＋</button>
+          <button class="minus"   data-mode="-1" aria-label="マイナス">−</button>
+        </div>
+      </div>
+      <div class="btns">
+        ${tap(`<button class="cnt no"   data-type="no">
+          <span class="lbl">非発光</span><span class="num" data-v="no">0</span><span class="pt">+${p.no}pt</span>
+        </button>`)}
+        ${tap(`<button class="cnt glow" data-type="glow">
+          <span class="lbl">発光</span><span class="num" data-v="glow">0</span><span class="pt">+${p.glow}pt</span>
+        </button>`)}
+        ${tap(`<button class="cnt hi" data-type="hi">
+          <span class="lbl">高確発光など</span><span class="num" data-v="hi">0</span><span class="pt">+${p.hi}pt</span>
+        </button>`)}
+        ${tap(`<button class="cnt cz"   data-type="cz">
+          <span class="lbl">${c.hit}</span><span class="num" data-v="cz">0</span><span class="pt">回</span>
+        </button>`)}
+        ${c.force ? tap(`<button class="cnt force">
+          <span class="lbl">強制周期</span><span class="pt">150,300G</span>
+        </button>`) : ''}
+      </div>
+      <div class="now">
+        <div class="k">現在のポイント
+          <span class="brk">非発光 <b data-v="curNo">0</b><i>／</i>発光 <b data-v="curGlow">0</b><i>／</i>高確 <b data-v="curHi">0</b></span>
+          <small>${c.hit}で0に戻ります</small>
+        </div>
+        <div class="v" data-v="cur">0<em>pt</em></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">発光率</div><div class="v" data-v="rate">—</div></div>
+        <div class="stat"><div class="k">${c.avg}</div><div class="v" data-v="avg">—</div></div>
+      </div>
+    </section>
+  `; };
+
+  const paint = (el, chars) =>
+    document.getElementById(el).innerHTML = chars.map(cardHtml).join('');
+
+  paint('cards-top',    CHARS.filter(c => AVG_IDS.includes(c.id)));
+  paint('cards-bottom', CHARS.filter(c => !AVG_IDS.includes(c.id)));
+
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+
+    card.addEventListener('click', e => {
+      const modeBtn = e.target.closest('.mode button');
+      if (modeBtn) { setMode(id, +modeBtn.dataset.mode); return; }
+
+      // 触覚用のラベルが上に乗っているので、押されたのがラベルでも
+      // 下のボタンを取り出せるようにする
+      const wrap = e.target.closest('.tapwrap');
+      const btn = wrap ? wrap.querySelector('button.cnt') : e.target.closest('button.cnt');
+      if (!btn) return;
+
+      // 強制周期：現在のポイントだけ無効にする（回数・発光率はそのまま）
+      if (btn.classList.contains('force')) { dropPoints([id]); tapOk(card); return; }
+
+      add(id, btn.dataset.type);
+    });
+  });
+}
+
+function setMode(id, m){
+  mode[id] = m;
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  card.classList.toggle('minus', m === -1);
+  card.querySelector('.mode .plus').classList.toggle('on', m === 1);
+  card.querySelector('.mode .minus').classList.toggle('on', m === -1);
+  syncDead(id);
+}
+
+function add(id, type){
+  const s = state[id], d = mode[id];
+
+  if (type === 'cz') {
+    if (d === 1) {                      // 突入 → 現在のポイントを0に
+      { const p = charPt(id); czLog.push({ c:id, pt: s.curNo * p.no + s.curGlow * p.glow + s.curHi * p.hi }); }
+      s.lastNo = s.curNo; s.lastGlow = s.curGlow; s.lastHi = s.curHi;
+      s.curNo = 0; s.curGlow = 0; s.curHi = 0;
+      s.cz++;
+    } else {                            // 押し間違い → 直前のリセットも取り消す
+      if (s.cz === 0) return;
+      s.cz--;
+      s.curNo += s.lastNo; s.curGlow += s.lastGlow; s.curHi += s.lastHi;  // 取り消し後に数えた分も残す
+      s.lastNo = 0; s.lastGlow = 0; s.lastHi = 0;
+      for (let i = czLog.length - 1; i >= 0; i--) {      // 記録も1件取り消す
+        if (czLog[i].c === id) { czLog.splice(i, 1); break; }
+      }
+    }
+  } else {
+    const next = s[type] + d;
+    if (next < 0) return;               // 0 未満にはしない
+    s[type] = next;
+    const cur = { no:'curNo', glow:'curGlow', hi:'curHi' }[type];
+    s[cur] = Math.max(0, s[cur] + d);
+  }
+
+  tapOk(document.querySelector(`.card[data-id="${id}"]`));
+  render(); save();
+}
+
+/* 確認ダイアログ（confirm はサンドボックス環境で無視されるため自前で用意） */
+const modal = document.getElementById('modal');
+const openReset  = () => { modal.hidden = false; };
+const closeReset = () => { modal.hidden = true; };
+
+function doReset(){
+  closeReset();
+  state = blank();
+  czLog = [];
+  bell = { n:0, g:0 };
+  memo = '';
+  wins = [];
+  document.getElementById('memotext').value = '';
+  document.getElementById('games').value = '';
+  setBellMode(1);
+  CHARS.forEach(c => setMode(c.id, 1));
+  
+  render(); save();
+  toast( 'カウントをリセットしました' );
+}
+
+document.getElementById('mok').addEventListener('click', doReset);
+document.getElementById('mcancel').addEventListener('click', closeReset);
+modal.addEventListener('click', e => { if (e.target === modal) closeReset(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReset(); });
+
+/* 画面内メッセージ（alert の代わり） */
+let toastTimer;
+function toast(msg, action, label){
+  const el = document.getElementById('toast');
+  el.textContent = '';
+  const text = document.createElement('span');
+  text.textContent = msg;
+  el.appendChild(text);
+  if (action) {
+    const b = document.createElement('button');
+    b.textContent = label || '元に戻す';
+    b.addEventListener('click', () => { el.hidden = true; action(); });
+    el.appendChild(b);
+  }
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, action ? 6000 : 2600);
+}
+
+/* ---------- CZ突入時のポイント分布 ---------- */
+const DIST_STEP = 10, DIST_MAX = 100;
+const DIST_ROWS = [10,20,30,40,50,60,70,80,90,100];
+
+// 銅藍は周期突入。規定ptの最大は解析で判明した14pt、2pt刻み（取説参照）
+const BLUE_DIST_STEP = 2, BLUE_DIST_MAX = 14;
+const BLUE_DIST_ROWS = [2,4,6,8,10,12,14];
+
+function distIndex(pt, step = DIST_STEP, max = DIST_MAX, rowsLen = DIST_ROWS.length){
+  if (pt >= max) return rowsLen - 1;
+  const i = Math.floor(pt / step) - 1;
+  return i;                       // 0未満なら「◯pt未満」
+}
+
+/* ポイントの配列から、分布の表の中身を作る。
+   規定pt分布グラフと実戦履歴の両方で同じ見た目を使うための共通処理。
+   opts.step/max/rows を渡すと、無名・生駒（10pt刻み）以外の刻みでも使える */
+function distRowsHtml(pts, opts = {}){
+  const step = opts.step || DIST_STEP;
+  const max = opts.max || DIST_MAX;
+  const rows = opts.rows || DIST_ROWS;
+  const counts = new Array(rows.length).fill(0);
+  let under = 0;
+  pts.forEach(pt => {
+    const i = distIndex(pt, step, max, rows.length);
+    if (i < 0) under++; else counts[i]++;
+  });
+
+  const total = pts.length;
+  const pct = n => total ? n / total * 100 : 0;
+  const maxPct = Math.max(pct(under), ...counts.map(pct), 1);
+
+  const row = (label, range, n) => {
+    const p = pct(n);
+    const w = (p / maxPct * 100).toFixed(1);
+    return `<tr class="${n ? 'hit' : ''}">
+      <td>${label}</td>
+      <td class="range">${range}</td>
+      <td class="dbar"><div class="barwrap">
+        <div class="bartrack"><div class="barfill" style="width:${n ? w : 0}%"></div></div>
+        <span class="barpct">${p.toFixed(1)}%</span>
+      </div></td>
+      <td class="cnt">${fmt(n)}</td>
+    </tr>`;
+  };
+
+  let html = under ? row(`${step}pt未満`, `0〜${step - 1}`, under) : '';
+  html += rows.map((b, i) =>
+    row(`${b}pt`, i === rows.length - 1 ? `${b}以上` : `${b}〜${b + step - 1}`, counts[i])
+  ).join('');
+  return html;
+}
+
+
+
+/* 分布の表をまるごと組み立てる（見出し行つき）。実戦履歴の中で使う */
+function distTableHtml(pts){
+  return `<div class="distwrap"><table class="dist">
+    <thead><tr><th>規定pt</th><th>ポイント数</th><th>振り分け</th><th>CZ突入pt</th></tr></thead>
+    <tbody>${distRowsHtml(pts)}</tbody>
+  </table></div>`;
+}
+
+function renderDist(){
+  const rows = czLog.filter(r => AVG_IDS.includes(r.c));   // 銅藍は含めない
+  document.getElementById('distbody').innerHTML = distRowsHtml(rows.map(r => r.pt));
+
+  const total = rows.length;
+  const avg = total ? rows.reduce((a, r) => a + r.pt, 0) / total : 0;
+  document.getElementById('distavg').textContent = total ? `${avg.toFixed(1)}pt` : '—';
+  document.getElementById('distn').textContent = `${fmt(total)}回`;
+
+  // 銅藍の周期突入だけの分布（2pt刻み・最大14pt）
+  const blueRows = czLog.filter(r => r.c === 'blue');
+  document.getElementById('bluedistbody').innerHTML =
+    distRowsHtml(blueRows.map(r => r.pt), { step: BLUE_DIST_STEP, max: BLUE_DIST_MAX, rows: BLUE_DIST_ROWS });
+
+  const blueTotal = blueRows.length;
+  const blueAvg = blueTotal ? blueRows.reduce((a, r) => a + r.pt, 0) / blueTotal : 0;
+  document.getElementById('bluedistavg').textContent = blueTotal ? `${blueAvg.toFixed(1)}pt` : '—';
+  document.getElementById('bluedistn').textContent = `${fmt(blueTotal)}回`;
+}
+
+/* 入力と規定pt分布グラフの切り替え。履歴と取説はメニューから開く */
+let mainView = 'count';
+
+function applyMainView(){
+  document.getElementById('graphpanel').classList.toggle('open', mainView === 'graph');
+  document.getElementById('histpanel').classList.toggle('open', mainView === 'hist');
+  // 1画面に1つの役割だけを出す
+  ['count', 'total', 'graph', 'hist'].forEach(v =>
+    document.body.classList.toggle('view-' + v, mainView === v));
+  document.querySelectorAll('#maintabs button')
+    .forEach(b => b.classList.toggle('on', b.dataset.main === mainView));
+}
+
+document.getElementById('maintabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mainView = b.dataset.main;
+  applyMainView();
+});
+
+const menuEl = document.getElementById('menu');
+const menuScrim = document.getElementById('menuscrim');
+function openMenu(){
+  document.body.classList.add('menu-open');
+  document.getElementById('menubtn').setAttribute('aria-expanded', 'true');
+}
+function closeMenu(){
+  document.body.classList.remove('menu-open');
+  document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
+}
+document.getElementById('menubtn').addEventListener('click', () => {
+  document.body.classList.contains('menu-open') ? closeMenu() : openMenu();
+});
+menuScrim.addEventListener('click', closeMenu);
+document.getElementById('manualbtn').addEventListener('click', closeMenu);
+document.getElementById('newsbtn').addEventListener('click', closeMenu);
+
+/* 有利区間リセット：現在のポイントを0にして、その分を通算ポイントからも差し引く。
+   非発光・発光・高確発光・CZ突入の回数はそのまま残す。 */
+function dropPoints(ids){
+  const snap = {};
+  let dropped = 0;
+  ids.forEach(id => {
+    const s = state[id];
+    snap[id] = { curNo:s.curNo, curGlow:s.curGlow, curHi:s.curHi,
+                 lastNo:s.lastNo, lastGlow:s.lastGlow, lastHi:s.lastHi, lost:s.lost };
+    const cp = charPt(id);
+    const p = s.curNo * cp.no + s.curGlow * cp.glow + s.curHi * cp.hi;
+    s.lost += p;
+    dropped += p;
+    s.curNo = 0; s.curGlow = 0; s.curHi = 0;
+    s.lastNo = 0; s.lastGlow = 0; s.lastHi = 0;
+  });
+  render(); save();
+
+  if (!dropped) { toast('現在のポイントはすでに0です'); return; }
+
+  toast(`${fmt(dropped)}pt を無効にしました`, () => {
+    ids.forEach(id => Object.assign(state[id], snap[id]));
+    render(); save();
+    toast('元に戻しました');
+  });
+}
+
+function resetPoints(){
+  dropPoints(CHARS.map(c => c.id));
+}
+
+document.getElementById('curreset').addEventListener('click', resetPoints);
+
+const fmt = n => n.toLocaleString('ja-JP');
+const esc = t => String(t).replace(/[&<>"']/g,
+  c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+/* 平均pt/CZ は、突入ボタンを押した時点で確定したポイントだけで出す。
+   まだ突入していない現在のポイントを混ぜると、分子だけ増えて平均が上振れする。 */
+function czAvg(ids){
+  const rows = czLog.filter(r => ids.includes(r.c));
+  if (!rows.length) return null;
+  return rows.reduce((a, r) => a + r.pt, 0) / rows.length;
+}
+
+function render(){
+  let T = { no:0, glow:0 };
+
+  CHARS.forEach(c => {
+    const s = state[c.id];
+    const appear = s.no + s.glow;      // 発光率は高確発光を含めない
+    const card = document.querySelector(`.card[data-id="${c.id}"]`);
+    const set = (k, html) => card.querySelector(`[data-v="${k}"]`).innerHTML = html;
+
+    set('no', fmt(s.no));
+    set('glow', fmt(s.glow));
+    set('hi', fmt(s.hi));
+    set('cz', fmt(s.cz));
+    set('curNo', fmt(s.curNo));
+    set('curGlow', fmt(s.curGlow));
+    set('curHi', fmt(s.curHi));
+    { const p = charPt(c.id); set('cur', `${fmt(s.curNo * p.no + s.curGlow * p.glow + s.curHi * p.hi)}<em>pt</em>`); }
+    set('rate', appear ? `${(s.glow / appear * 100).toFixed(1)}<em>%</em>` : '—');
+    const a = czAvg([c.id]);
+    set('avg', a === null ? '—' : a.toFixed(2));
+
+    syncDead(c.id);
+
+    if (AVG_IDS.includes(c.id)) {
+      T.no += s.no; T.glow += s.glow;
+    }
+  });
+
+  const appearT = T.no + T.glow;
+  document.getElementById('t-rate').innerHTML = appearT
+    ? `${(T.glow / appearT * 100).toFixed(1)}<em>%</em>`
+    : `—<em>%</em>`;
+
+  const tAvg = czAvg(AVG_IDS);
+  document.getElementById('t-avg').innerHTML  = tAvg === null
+    ? `—<em>pt / CZ</em>`
+    : `${tAvg.toFixed(2)}<em>pt / CZ</em>`;
+
+  // 銅藍も入れた3キャラの合算（発光率のみ。平均ポイントは銅藍の周期突入が混ざると
+  // 単位がバラバラで意味をなさないため出さない）
+  let aNo = 0, aGlow = 0;
+  CHARS.forEach(c => { aNo += state[c.id].no; aGlow += state[c.id].glow; });
+  const aAppear = aNo + aGlow;
+  document.getElementById('a-rate').innerHTML = aAppear
+    ? `${(aGlow / aAppear * 100).toFixed(1)}<em>%</em>` : `—<em>%</em>`;
+
+  renderDist();
+  renderBell();
+}
+
+/* 下段ベル：回数とG数から確率を出す（1/◯◯.◯） */
+function renderBell(){
+  document.getElementById('bellnum').textContent = fmt(bell.n);
+  // カードと同じで、0からマイナスは押しても数えられないので震わせない
+  document.getElementById('bellwrap')
+    .classList.toggle('dead', bellMode === -1 && bell.n === 0);
+  const el = document.getElementById('bellrate');
+  el.innerHTML = (bell.n > 0 && bell.g > 0)
+    ? `1/${(bell.g / bell.n).toFixed(1)}<em>確率</em>`
+    : `—<em>確率</em>`;
+}
+
+// カードと同じで、＋/− を選んでから下段ベルを押す
+let bellMode = 1;
+
+function setBellMode(m){
+  bellMode = m;
+  // ＋と−は下段ベルの左右に分かれているので、両方まとめて塗り分ける
+  document.querySelectorAll('#bellmode .plus, #bellmode2 .minus')
+    .forEach(b => b.classList.toggle('on', +b.dataset.mode === bellMode));
+  document.getElementById('bellbtn').classList.toggle('minusmode', bellMode === -1);
+  renderBell();
+}
+
+['bellmode', 'bellmode2'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) setBellMode(+b.dataset.mode);
+  });
+});
+
+document.getElementById('bellwrap').addEventListener('click', () => {
+  const next = bell.n + bellMode;
+  if (next < 0) return;
+  bell.n = next;
+  tapOk(document.getElementById('bellbtn'));
+  renderBell(); save();
+});
+
+document.getElementById('games').addEventListener('input', e => {
+  bell.g = Math.max(0, Math.floor(+e.target.value || 0));
+  renderBell(); save();
+});
+
+document.getElementById('reset2').addEventListener('click', openReset);
+
+/* ---------- オフライン対応（サービスワーカー） ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
+  });
+}
+
+/* ---------- 実戦履歴 ---------- */
+const HIST_KEY = 'kabaneri-history-v1';
+let hist = [];
+let sessionId = null;
+
+function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function loadHist(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(HIST_KEY));
+    hist = Array.isArray(raw && raw.records) ? raw.records : [];
+    sessionId = (raw && raw.sessionId) || newId('s_');
+  } catch(e) { hist = []; sessionId = newId('s_'); }
+}
+
+/* 書けたかどうかを返す。呼ぶ側で失敗を伝えるため */
+function saveHist(){
+  try {
+    localStorage.setItem(HIST_KEY, JSON.stringify({ records: hist, sessionId }));
+    return true;
+  } catch(e){ return false; }
+}
+
+
+/* ---------- 過去のCZ突入ptの換算（2026-11-14）----------
+   無名・生駒の発光・高確が15pt→10ptに変わったので、すでに保存した突入時のptも新しい仕組みに概算で直す。
+   突入時のptは合計しか残っていないため、15で割った「あまり」を非発光の回数、「商」を発光・高確の回数とみなして
+   10ptで計算し直す（非発光が1周期で15回以上あった周期だけ、5ptほど低く出る）。
+   非発光の通算の回数を超えるなど、記録と合わないキャラは直さない。銅藍は直さない。
+   直す前の値は端末に控え、「換算前に戻す」で戻せる。直した印は記録の ptv（2=換算済み、1=旧pt）。 */
+const PTV = 2;
+const PT_BACKUP_KEY = 'kabaneri-ptbackup-v1';
+const ptNew = p => p - 5 * Math.floor(p / 15);
+function ptBackupLoad(){
+  try { const b = JSON.parse(localStorage.getItem(PT_BACKUP_KEY)); return b && typeof b === 'object' ? b : null; }
+  catch(e) { return null; }
+}
+/* 無名・生駒の数値を自分で変えている端末は、その値で数えた記録なので換算しない */
+function ptMigrateAllowed(){
+  return typeof numStore === 'undefined' || !(numStore && numStore.ng);
+}
+/* rows: [{c, pt}]。換算した配列と件数を返す */
+function ptConvertRows(rows, noTotal){
+  const bad = {};
+  ['red', 'green'].forEach(id => {
+    const ne = rows.reduce((a, x) => a + (x.c === id ? x.pt % 15 : 0), 0);
+    if (ne > (+noTotal[id] || 0)) bad[id] = true;
+  });
+  let n = 0;
+  const out = rows.map(x => {
+    if ((x.c === 'red' || x.c === 'green') && !bad[x.c] && Number.isInteger(x.pt) && x.pt > 0) { n++; return { c:x.c, pt:ptNew(x.pt) }; }
+    return { c:x.c, pt:x.pt };
+  });
+  return { out, n };
+}
+function ptBackupWrite(b){
+  try { localStorage.setItem(PT_BACKUP_KEY, JSON.stringify(b)); return true; } catch(e) { return false; }
+}
+/* 保存済みの実戦。換算した件数を返す（0なら何も変えていない） */
+function ptMigrateHist(){
+  const todo = hist.filter(r => r && typeof r === 'object' && r.ptv === undefined);
+  if (!todo.length) return 0;
+  const allowed = ptMigrateAllowed();
+  const staged = todo.map(r => {
+    let out = null;
+    if (allowed && Array.isArray(r.czPointsBy) && r.chars) {
+      const rr = ptConvertRows(r.czPointsBy.map(x => ({ c:String(x && x.c), pt:+(x && x.pt) })),
+        { red:r.chars.red && r.chars.red.no, green:r.chars.green && r.chars.green.no });
+      if (rr.n) out = rr.out;
+    }
+    return [r, out];
+  });
+  const b = ptBackupLoad() || {};
+  let need = false;
+  staged.forEach(([r, out]) => {
+    if (out && !(r.id in b)) { b[r.id] = { czPoints:r.czPoints, czPointsBy:r.czPointsBy }; need = true; }
+  });
+  if (need && !ptBackupWrite(b)) return 0;      // 控えを残せないときは直さない
+  let n = 0;
+  staged.forEach(([r, out]) => {
+    if (out) { r.czPointsBy = out; r.czPoints = out.map(x => x.pt); r.ptv = PTV; n++; }
+    else r.ptv = 1;
+  });
+  return n;
+}
+/* いま数えている途中の突入ptの記録（czLog） */
+function ptMigrateCur(){
+  if (czPtv >= PTV) return 0;
+  czPtv = PTV;
+  if (!czLog.length || !ptMigrateAllowed()) return 0;
+  const rr = ptConvertRows(czLog, { red:state.red.no, green:state.green.no });
+  if (!rr.n) return 0;
+  const b = ptBackupLoad() || {};
+  if (!b.__cur) { b.__cur = { czLog:czLog.map(x => ({ c:x.c, pt:x.pt })) }; if (!ptBackupWrite(b)) { czPtv = 1; return 0; } }
+  czLog = rr.out;
+  return rr.n;
+}
+function updatePtUndoRow(){
+  const row = document.getElementById('ptundorow');
+  if (row) row.hidden = !ptBackupLoad();
+}
+function undoPtMigration(){
+  const b = ptBackupLoad(); if (!b) return;
+  hist.forEach(r => {
+    const o = r && b[r.id]; if (!o) return;
+    if (o.czPoints === undefined) delete r.czPoints; else r.czPoints = o.czPoints;
+    if (o.czPointsBy === undefined) delete r.czPointsBy; else r.czPointsBy = o.czPointsBy;
+    r.ptv = 1;
+  });
+  if (b.__cur) czLog = b.__cur.czLog;
+  saveHist(); save();
+  try { localStorage.removeItem(PT_BACKUP_KEY); } catch(e) {}
+  render(); renderDist(); renderHist(); updatePtUndoRow();
+  toast('換算前のポイントに戻しました');
+}
+function ptMigrateAll(){
+  const pending = hist.some(r => r && typeof r === 'object' && r.ptv === undefined);
+  const a = ptMigrateHist();
+  const b = ptMigrateCur();
+  if (a || pending) saveHist();         // 換算しなかった実戦にも印（ptv:1）を残す
+  if (a || b) save();
+  if (a || b) toast('過去の突入ptを新しい仕組みに換算しました', undoPtMigration, '元に戻す');
+  updatePtUndoRow();
+}
+
+/* 保存＝送信できる形。このまま API に送れる */
+function buildRecord(){
+  const chars = {};
+  CHARS.forEach(c => {
+    const s = state[c.id];
+    chars[c.id] = { no:s.no, glow:s.glow, hi:s.hi, cz:s.cz, lost:s.lost };
+  });
+  return {
+    id: newId('r_'),
+    sessionId,
+    date: new Date().toISOString(),
+    machine: 'kabaneri-unato',
+    games: bell.g,
+    bell: bell.n,
+    chars,
+    czPoints: czLog.map(r => r.pt),
+    czPointsBy: czLog.map(r => ({ c:r.c, pt:r.pt })),
+    setting: null,
+    evidence: null,
+    memo,            // 端末内だけに残す
+    wins,            // 当選履歴。端末内だけに残す
+    ptv: PTV,        // 突入ptの数え方（2=発光・高確10pt）
+    sent: false
+  };
+}
+
+function recTotals(r){
+  let no = 0, glow = 0, cz = 0;
+  AVG_IDS.forEach(id => {
+    const c = r.chars[id]; if (!c) return;
+    no += c.no; glow += c.glow; cz += c.cz;
+  });
+
+  // 平均は、CZ突入時に確定したポイントだけを使う（画面の出し方と揃える）。
+  // czPointsBy を持たない古い記録だけ、回数からの概算に落とす。
+  let ptSum, czN;
+  if (Array.isArray(r.czPointsBy)) {
+    const rows = r.czPointsBy.filter(x => AVG_IDS.includes(x.c));
+    ptSum = rows.reduce((a, x) => a + x.pt, 0);
+    czN = rows.length;
+  } else {
+    ptSum = AVG_IDS.reduce((a, id) => {
+      const c = r.chars[id];
+      return c ? a + c.no * NO_PT + c.glow * OLD_GLOW_PT + (c.hi || 0) * OLD_HI_PT - (c.lost || 0) : a;
+    }, 0);
+    czN = cz;
+  }
+  return { no, glow, cz, ptSum: Math.max(0, ptSum), czN };
+}
+
+const fmtDate = iso => {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+};
+
+/* 実戦履歴の絞り込み。'all' か '1'〜'6' か 'none'（設定を入れていない分） */
+let histFilter = 'all';
+
+function histMatch(r){
+  if (histFilter === 'all') return true;
+  if (histFilter === 'none') return !r.setting;
+  return String(r.setting) === histFilter;
+}
+
+function renderHist(){
+  const list = document.getElementById('histlist');
+  const shown = hist.filter(histMatch);
+
+  if (!hist.length) {
+    list.innerHTML = '<div class="histempty">まだ保存された実戦はありません</div>';
+  } else if (!shown.length) {
+    list.innerHTML = '<div class="histempty">この設定の実戦はまだありません</div>';
+  } else {
+    list.innerHTML = shown.map(r => {
+      // 数字は開いたときの結果カードで見せる。ここは日付と設定だけにする
+      const setTag = r.setting
+        ? `<span class="tag s${r.setting}">設定${r.setting}</span>`
+        : `<span class="tag">設定不明</span>`;
+      return `<div class="histrow" data-id="${r.id}">
+        <div class="top"><span class="dt">${fmtDate(r.date)}</span>${setTag}</div>
+        <div class="detail">
+          ${r.memo ? `<div class="hmemo">${esc(r.memo)}</div>` : ''}
+          <img class="hcard" alt="この実戦の結果カード">
+          <div class="hdist"></div>
+          <div class="hacts"><button class="card" data-card="${r.id}">シェアする</button><button class="del" data-del="${r.id}">この実戦を削除</button></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // 絞り込み中は「何件中の何件か」を出す。全体の規模が分からなくなるため
+  document.getElementById('hs-n').textContent = histFilter === 'all'
+    ? `${fmt(hist.length)}件`
+    : `${fmt(shown.length)}件 / 全${fmt(hist.length)}件`;
+  
+}
+
+document.getElementById('histbtn').addEventListener('click', () => {
+  closeMenu();
+  mainView = mainView === 'hist' ? 'count' : 'hist';
+  applyMainView();
+  renderHist();
+});
+
+document.getElementById('histlist').addEventListener('click', e => {
+  const card = e.target.closest('[data-card]');
+  if (card) {
+    const r = hist.find(x => x.id === card.dataset.card);
+    if (r) openCardSheet(r);
+    return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const before = hist;
+    hist = hist.filter(r => r.id !== del.dataset.del);
+    if (!saveHist()) {
+      hist = before;
+      toast('削除を保存できませんでした');
+      return;
+    }
+    renderHist(); renderDist();
+    toast('削除しました');
+    return;
+  }
+  const row = e.target.closest('.histrow');
+  if (row) {
+    row.classList.toggle('open');
+    // 開いたときに一度だけカードを描く。閉じても描き直さない
+    const img = row.querySelector('img.hcard');
+    if (row.classList.contains('open') && img && !img.src) {
+      const rec = hist.find(x => x.id === row.dataset.id);
+      if (rec) {
+        try { img.src = buildCard(rec); } catch (err) { img.remove(); }
+        const box = row.querySelector('.hdist');
+        if (box) {
+          // 分布グラフと同じく、銅藍の周期突入は含めない
+          const pts = (rec.czPointsBy || []).filter(x => AVG_IDS.includes(x.c)).map(x => x.pt);
+          let html = pts.length
+            ? `<div class="hdisth">CZ突入時のポイント分布（${fmt(pts.length)}回）</div>` + distTableHtml(pts)
+            : '<div class="hdisth">この実戦では無名・生駒のCZ突入がありません</div>';
+
+          
+          box.innerHTML = html;
+        }
+      }
+    }
+  }
+});
+
+document.getElementById('hfilter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  histFilter = b.dataset.set;
+  document.querySelectorAll('#hfilter button').forEach(x => x.classList.toggle('on', x === b));
+  renderHist();
+});
+
+/* ---------- 保存シート ---------- */
+let pendingSetting = null, pendingEvidence = null;
+
+function openSaveSheet(){
+  const t = { no:0, glow:0 };
+  AVG_IDS.forEach(id => {
+    const s = state[id];
+    t.no += s.no; t.glow += s.glow;
+  });
+  const appear = t.no + t.glow;
+  const b = state.blue;
+
+  if (!bell.g && !appear && !b.no && !b.glow) {
+    toast('まだ数えたデータがありません');
+    return;
+  }
+
+  document.getElementById('sreview').innerHTML =
+    `<b>${fmt(bell.g)}G</b> ／ 下段ベル <b>${fmt(bell.n)}</b><br>` +
+    CHARS.map(c => {
+      const s = state[c.id];
+      return `${c.name}: 非発光${fmt(s.no)} / 発光${fmt(s.glow)} / 高確${fmt(s.hi)} / ${c.hit}${fmt(s.cz)}`;
+    }).join('<br>') +
+    `<br>CZ突入時のpt: ${czLog.length ? czLog.map(r => fmt(r.pt)).join(', ') : 'なし'}`
+    ;
+
+  pendingSetting = null; pendingEvidence = null;
+  document.querySelectorAll('#setchips button').forEach(x => x.classList.toggle('on', x.dataset.set === ''));
+  document.querySelectorAll('#evchips button').forEach(x => x.classList.remove('on'));
+  document.getElementById('evfield').hidden = true;
+  document.getElementById('savemodal').hidden = false;
+}
+
+document.getElementById('savebtn').addEventListener('click', () => {
+  
+  openSaveSheet();
+});
+document.getElementById('scancel').addEventListener('click', () => {
+  document.getElementById('savemodal').hidden = true;
+});
+document.getElementById('savemodal').addEventListener('click', e => {
+  if (e.target.id === 'savemodal') document.getElementById('savemodal').hidden = true;
+});
+
+document.getElementById('setchips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  pendingSetting = b.dataset.set ? +b.dataset.set : null;
+  document.querySelectorAll('#setchips button').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('evfield').hidden = !pendingSetting;
+  if (!pendingSetting) {
+    pendingEvidence = null;
+    document.querySelectorAll('#evchips button').forEach(x => x.classList.remove('on'));
+  }
+});
+
+document.getElementById('evchips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  pendingEvidence = b.dataset.ev;
+  document.querySelectorAll('#evchips button').forEach(x => x.classList.toggle('on', x === b));
+});
+
+document.getElementById('sok').addEventListener('click', () => {
+  const rec = buildRecord();
+  rec.setting = pendingSetting;
+  rec.evidence = pendingSetting ? pendingEvidence : null;
+  const prevSession = sessionId;
+  hist.unshift(rec);
+  if (hist.length > 500) hist.length = 500;
+  sessionId = newId('s_');            // 次の実戦へ
+
+  // 端末に書けなかったときは元に戻して知らせる。
+  // 黙って捨てると「保存した」と思ったまま記録が消える
+  if (!saveHist()) {
+    hist.shift();
+    sessionId = prevSession;
+    toast('保存できませんでした。端末の空き容量やプライベートモードをご確認ください');
+    return;
+  }
+
+  memo = ''; memoText.value = ''; wins = [];  save();
+  document.getElementById('savemodal').hidden = true;
+  renderHist(); renderDist();
+  afterSave(rec);
+});
+
+
+
+/* 保存したあとの流れ。初回だけ送ってよいか聞く */
+
+
+function afterSave(rec){
+  
+  openSavedSheet(rec);
+  
+}
+
+
+/* ---------- 打ちながら書くメモ ----------
+   画面を左にスワイプすると開く。右端のつまみでも開ける（スワイプに気づかない人向け）。
+   中身は端末内だけ。送信データには入れない（店舗名などが入りうるため）。 */
+const memoPanel = document.getElementById('memopanel');
+const memoText = document.getElementById('memotext');
+const memoScrim = document.getElementById('memoscrim');
+
+function openMemo(){
+  memoText.value = memo;
+  memoPanel.classList.add('open');
+  memoPanel.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('memo-open');
+}
+function closeMemo(){
+  memoPanel.classList.remove('open');
+  memoPanel.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('memo-open');
+}
+
+memoText.addEventListener('input', () => { memo = memoText.value.slice(0, 2000); save(); });
+document.getElementById('memohandle').addEventListener('click', openMemo);
+document.getElementById('memoclose').addEventListener('click', closeMemo);
+memoScrim.addEventListener('click', closeMemo);
+
+/* 横スワイプ。縦スクロールや、ボタン連打の誤爆と分けるため、
+   横の動きが縦より十分大きいときだけ反応させる */
+(function () {
+  let x0 = 0, y0 = 0, tracking = false;
+  const START = 12, NEED = 60;
+
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    const t = e.touches[0];
+    // 入力中やモーダルが開いているときは何もしない。
+    // ただしメモ欄は中身のほとんどが入力欄なので、そこから閉じられないと
+    // 戻す手段がほぼ無くなってしまう。メモパネルの中は例外にする
+    if (e.target.closest('.modal')) { tracking = false; return; }
+    if (e.target.closest('input, textarea') && !e.target.closest('#memopanel')) { tracking = false; return; }
+    x0 = t.clientX; y0 = t.clientY; tracking = true;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (!tracking) return;
+    tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) < NEED || Math.abs(dx) < Math.abs(dy) * 1.6 || Math.abs(dy) > 70) return;
+    const memoOpen = memoPanel.classList.contains('open');
+    
+    
+    // 開くのはメモだけ。左で開き、右で閉じる
+    if (dx < 0) { if (!memoOpen) openMemo(); }
+    else { if (memoOpen) closeMemo(); }
+    
+  }, { passive: true });
+})();
+
+
+
+/* ---------- 記録の引き継ぎ ----------
+   iPhoneアプリ版に移すため、記録をファイルに書き出す。
+   移すのは実戦の記録だけ。数え途中のカウントは移さない。
+   （以前あった引き継ぎコードは、アプリで受け取れないので外した。サーバー側 /api/transfer はそのまま残してある） */
+const trModal = document.getElementById('trmodal');
+
+function openTransfer(){
+  closeMenu();
+  trModal.hidden = false;
+}
+document.getElementById('trbtn').addEventListener('click', openTransfer);
+document.getElementById('trclose').addEventListener('click', () => { trModal.hidden = true; });
+
+/* ファイルに書き出す（アプリ版・リニューアル版と同じ形式の封筒）。
+   この版には数値のカスタマイズが無いので num は null */
+document.getElementById('trexport').addEventListener('click', () => {
+  if (!hist.length) { toast('保存された実戦がありません'); return; }
+  const env = {
+    app: 'minnanoslot-kabaneri', version: 1, exportedAt: new Date().toISOString(),
+    state: { records: hist, num: null }
+  };
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const stamp = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(env)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = `カバネリ海門カウンター記録-${stamp}.kabslot`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(`実戦 ${fmt(hist.length)}件をファイルに書き出しました`);
+});
+
+/* ---------- 結果カード ---------- */
+// スマホで見やすい縦長（4:5）。Xのタイムラインでも切り取られない比率
+const CARD_W = 1080;
+
+
+// 当選履歴の欄が無いぶん、下を繰り上げてカードも短くする
+const CARD_H = 1078, WIN_H = 272;
+
+const CARD_JP = '-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+
+/* 設定バッジ（トロフィーの色に合わせる） */
+function roundRectPath(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+function drawSettingBadge(g, setting, right, top){
+  const label = `設定${setting}`;
+  const fs = 44;
+  g.font = `800 ${fs}px ${CARD_JP}`;
+  const w = g.measureText(label).width + 66;
+  const h = 82, r = h / 2;
+  const x = right - w, y = top;
+
+  roundRectPath(g, x, y, w, h, r);
+  g.save();
+  g.clip();
+
+  let stroke = 'rgba(255,255,255,.25)', text = '#e8ecf3', shadow = false;
+
+  if (setting === 1) {                      // 特になし
+    g.fillStyle = 'rgba(255,255,255,.06)';
+    g.fillRect(x, y, w, h);
+    stroke = 'rgba(255,255,255,.20)';
+    text = '#aab3c4';
+
+  } else if (setting === 2) {               // 銅
+    const gd = g.createLinearGradient(x, y, x + w, y + h);
+    gd.addColorStop(0, '#d98d55'); gd.addColorStop(.5, '#a35a26'); gd.addColorStop(1, '#7c3f18');
+    g.fillStyle = gd; g.fillRect(x, y, w, h);
+    stroke = 'rgba(255,214,170,.7)'; text = '#fff'; shadow = true;
+
+  } else if (setting === 3) {               // 銀
+    const gd = g.createLinearGradient(x, y, x + w, y + h);
+    gd.addColorStop(0, '#f2f5f8'); gd.addColorStop(.45, '#aeb6c0'); gd.addColorStop(1, '#79828e');
+    g.fillStyle = gd; g.fillRect(x, y, w, h);
+    stroke = 'rgba(255,255,255,.85)'; text = '#2a3240';
+
+  } else if (setting === 4) {               // 金
+    const gd = g.createLinearGradient(x, y, x + w, y + h);
+    gd.addColorStop(0, '#ffe487'); gd.addColorStop(.45, '#e8b52f'); gd.addColorStop(1, '#a3760f');
+    g.fillStyle = gd; g.fillRect(x, y, w, h);
+    stroke = 'rgba(255,236,168,.9)'; text = '#4a3400';
+
+  } else if (setting === 5) {               // キリン柄
+    g.fillStyle = '#e8b44a'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#8a5320';
+    const spots = [
+      [.08,.18,.16,.30],[.26,.10,.14,.26],[.42,.20,.17,.32],[.61,.09,.15,.28],
+      [.78,.20,.16,.30],[.14,.58,.16,.30],[.33,.62,.15,.28],[.52,.55,.17,.32],
+      [.71,.62,.15,.28],[.88,.55,.13,.26]
+    ];
+    spots.forEach(([px, py, pw, ph]) => {
+      const cx = x + px * w, cy = y + py * h, sw = pw * w * .8, sh = ph * h;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(cx + sw * .62, cy + sh * .18);
+      g.lineTo(cx + sw, cy + sh * .70);
+      g.lineTo(cx + sw * .38, cy + sh);
+      g.lineTo(cx - sw * .12, cy + sh * .55);
+      g.closePath();
+      g.fill();
+    });
+    stroke = 'rgba(255,236,180,.9)'; text = '#fff'; shadow = true;
+
+  } else if (setting === 6) {               // レインボー
+    const gd = g.createLinearGradient(x, y, x + w, y);
+    gd.addColorStop(0.00, '#ff5b5b');
+    gd.addColorStop(0.18, '#ffa23a');
+    gd.addColorStop(0.36, '#ffe14d');
+    gd.addColorStop(0.54, '#5ddb7a');
+    gd.addColorStop(0.72, '#4aa8ff');
+    gd.addColorStop(0.88, '#8a6bff');
+    gd.addColorStop(1.00, '#ff6bd6');
+    g.fillStyle = gd; g.fillRect(x, y, w, h);
+    stroke = 'rgba(255,255,255,.9)'; text = '#fff'; shadow = true;
+  }
+
+  g.restore();
+
+  roundRectPath(g, x, y, w, h, r);
+  g.strokeStyle = stroke; g.lineWidth = 3; g.stroke();
+
+  g.textAlign = 'center';
+  g.font = `800 ${fs}px ${CARD_JP}`;
+  if (shadow) {
+    g.shadowColor = 'rgba(0,0,0,.55)';
+    g.shadowBlur = 8;
+    g.shadowOffsetY = 2;
+  }
+  g.fillStyle = text;
+  g.fillText(label, x + w / 2, y + h / 2 + fs * 0.36);
+  g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+  g.textAlign = 'left';
+}
+
+function buildCard(r){
+  const cv = document.createElement('canvas');
+  cv.width = CARD_W; cv.height = CARD_H;
+  const g = cv.getContext('2d');
+  const M = 64;                       // 余白
+
+  const grd = g.createLinearGradient(0, 0, CARD_W, CARD_H);
+  grd.addColorStop(0, '#212a3b');
+  grd.addColorStop(0.55, '#131923');
+  grd.addColorStop(1, '#0b0d12');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, CARD_W, CARD_H);
+
+  const t = recTotals(r);
+  const appear = t.no + t.glow;
+  const rate = appear ? (t.glow / appear * 100).toFixed(1) : null;
+  const avg = t.czN ? (t.ptSum / t.czN).toFixed(2) : null;
+  const bellRate = (r.bell && r.games) ? (r.games / r.bell).toFixed(1) : null;
+
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+
+  // 見出し
+  g.fillStyle = '#8a93a6';
+  g.font = `500 26px ${CARD_JP}`;
+  g.fillText('カバネリ海門カウンター', M, 96);
+
+  const d = new Date(r.date);
+  g.fillStyle = '#e8ecf3';
+  g.font = `800 52px ${CARD_JP}`;
+  g.fillText(`${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} の実戦`, M, 162);
+
+  if (r.setting) drawSettingBadge(g, r.setting, CARD_W - M, 96);
+
+  
+
+  // 主要な数字（2×2）
+  const cells = [
+    { k:'発光率',     v: rate || '—', u: rate ? '%' : '', c:'#7fe0ab' },
+    { k:'平均 pt/CZ', v: avg || '—',  u: '',              c:'#8fc0ff' },
+    { k:'総ゲーム数', v: fmt(r.games), u:'G',             c:'#e8ecf3' },
+    { k:'下段ベル',   v: bellRate ? '1/' + bellRate : '—', u:'', c:'#e8c06a' },
+  ];
+  const cw = (CARD_W - M * 2 - 20) / 2, ch = 200;
+  cells.forEach((c, i) => {
+    const x = M + (i % 2) * (cw + 20);
+    const y = 496 - WIN_H + Math.floor(i / 2) * (ch + 20);
+    g.fillStyle = 'rgba(255,255,255,.045)';
+    g.beginPath(); g.roundRect(x, y, cw, ch, 20); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 2; g.stroke();
+
+    g.fillStyle = '#8a93a6';
+    g.font = `500 24px ${CARD_JP}`;
+    g.fillText(c.k, x + 26, y + 52);
+
+    g.fillStyle = c.c;
+    g.font = `800 72px ${CARD_JP}`;
+    g.fillText(c.v, x + 26, y + 146);
+    if (c.u) {
+      const w = g.measureText(c.v).width;
+      g.font = `600 30px ${CARD_JP}`;
+      g.fillStyle = '#8a93a6';
+      g.fillText(c.u, x + 34 + w, y + 146);
+    }
+  });
+
+  // キャラ別
+  g.fillStyle = '#8a93a6';
+  g.font = `500 24px ${CARD_JP}`;
+  g.fillText('キャラ別', M, 982 - WIN_H);
+
+  const marks = [['red','無','#c2201a'], ['green','生','#178c4c'], ['blue','銅','#1d5fd6']];
+  marks.forEach(([id, mk, col], i) => {
+    const y = 1036 - WIN_H + i * 80;
+    const s = r.chars[id] || { no:0, glow:0, hi:0, cz:0 };
+
+    g.fillStyle = 'rgba(255,255,255,.04)';
+    g.beginPath(); g.roundRect(M, y - 36, CARD_W - M * 2, 68, 14); g.fill();
+
+    g.fillStyle = col;
+    g.beginPath(); g.arc(M + 34, y - 3, 22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff';
+    g.font = `700 23px ${CARD_JP}`;
+    g.textAlign = 'center';
+    g.fillText(mk, M + 34, y + 5);
+    g.textAlign = 'left';
+
+    const hit = id === 'blue' ? '周期' : 'CZ';
+    g.fillStyle = '#cfd6e4';
+    g.font = `500 25px ${CARD_JP}`;
+    g.fillText(`非発光 ${fmt(s.no)}  発光 ${fmt(s.glow)}  高確 ${fmt(s.hi || 0)}  ${hit} ${fmt(s.cz)}`, M + 74, y + 6);
+
+    // このキャラの発光率と平均pt。回数だけでは何のための数字か分からないので添える
+    const appear = s.no + s.glow;                       // 発光率に高確は入れない
+    const rate = appear ? (s.glow / appear * 100).toFixed(1) + '%' : '—';
+    const pts = (r.czPointsBy || []).filter(x => x.c === id).map(x => x.pt);
+    const avg = pts.length ? (pts.reduce((a, b) => a + b, 0) / pts.length).toFixed(1) : '—';
+
+    g.textAlign = 'right';
+    g.fillStyle = '#8a93a6';
+    g.font = `500 19px ${CARD_JP}`;
+    g.fillText('発光率', CARD_W - M - 150, y - 6);
+    g.fillText(id === 'blue' ? '平均pt/周期' : '平均pt/CZ', CARD_W - M - 16, y - 6);
+    g.fillStyle = '#e8ecf3';
+    g.font = `700 26px ${CARD_JP}`;
+    g.fillText(rate, CARD_W - M - 150, y + 22);
+    g.fillText(avg, CARD_W - M - 16, y + 22);
+    g.textAlign = 'left';
+  });
+
+  g.fillStyle = '#6d7688';
+  g.font = `500 22px ${CARD_JP}`;
+  g.fillText('minnanoslot.com/kabaneri-unato', M, CARD_H - 48);
+
+  return cv.toDataURL('image/png');
+}
+
+let cardUrl = null;
+
+function openCardSheet(r){
+  cardUrl = buildCard(r);
+  document.getElementById('cardimg').src = cardUrl;
+  document.getElementById('cardhint').textContent =
+    (navigator.canShare && navigator.share)
+      ? 'シェアからXや写真アプリに送れます。画像の長押しでも保存できます。'
+      : '画像を長押しすると「写真に追加」できます。';
+  document.getElementById('cardmodal').hidden = false;
+}
+
+async function shareCard(){
+  if (!cardUrl) return;
+  try {
+    const blob = await (await fetch(cardUrl)).blob();
+    const file = new File([blob], 'kabaneri-result.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        text: 'カバネリ海門カウンターで記録\nhttps://minnanoslot.com/kabaneri-unato/'
+      });
+      return;
+    }
+  } catch(e) {
+    if (e && e.name === 'AbortError') return;   // ユーザーが閉じただけ
+  }
+  // 共有が使えない環境はダウンロード
+  try {
+    const a = document.createElement('a');
+    a.href = cardUrl; a.download = 'kabaneri-result.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch(e) {
+    toast('画像を長押しして保存してください');
+  }
+}
+
+document.getElementById('cardshare').addEventListener('click', shareCard);
+document.getElementById('cardclose').addEventListener('click', () => {
+  document.getElementById('cardmodal').hidden = true;
+});
+document.getElementById('cardmodal').addEventListener('click', e => {
+  if (e.target.id === 'cardmodal') document.getElementById('cardmodal').hidden = true;
+});
+
+/* 保存直後の案内 */
+let lastSaved = null;
+
+function openSavedSheet(r){
+  lastSaved = r;
+  const t = recTotals(r);
+  const appear = t.no + t.glow;
+  document.getElementById('savedsub').textContent =
+    `${fmt(r.games)}G ／ 発光率 ${appear ? (t.glow / appear * 100).toFixed(1) + '%' : '—'}` +
+    ` ／ 平均 ${t.czN ? (t.ptSum / t.czN).toFixed(2) : '—'}pt/CZ`;
+  document.getElementById('savedmodal').hidden = false;
+}
+
+document.getElementById('savedclose').addEventListener('click', () => {
+  document.getElementById('savedmodal').hidden = true;
+});
+document.getElementById('mkcard').addEventListener('click', () => {
+  document.getElementById('savedmodal').hidden = true;
+  if (lastSaved) openCardSheet(lastSaved);
+});
+document.getElementById('clearafter').addEventListener('click', () => {
+  document.getElementById('savedmodal').hidden = true;
+  state = blank(); czLog = []; bell = { n:0, g:0 };
+  document.getElementById('games').value = '';
+  CHARS.forEach(c => setMode(c.id, 1));
+  render(); save();
+  toast('カウントを0にしました');
+});
+
+/* ---------- 無料利用の日次リワード広告ゲート ---------- */
+
+
+/* ---------- ホーム画面への追加案内 ---------- */
+/* iOSは Safari とホーム画面アプリで localStorage が完全に別物になる。
+   同じ端末・同じURLなので利用者はまず気づけず、あとから追加した人は
+   それまでの記録が消えたように見える。保存を始める前に一度だけ知らせる。
+   Androidにはこの分裂がないので出さない（用が無いのに全画面を挟まない） */
+const A2HS_KEY = 'kabaneri-a2hs-v1';
+
+function isStandalone(){
+  return window.navigator.standalone === true
+      || window.matchMedia('(display-mode: standalone)').matches;
+}
+
+function isIOS(){
+  const ua = navigator.userAgent;
+  // iPadOS 13以降はMacと名乗るので、タッチの有無で見分ける
+  return /iPhone|iPad|iPod/.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function showA2hs(){
+  const ua = navigator.userAgent;
+  // iOSの他ブラウザは共有シートの中身が違うので、Safariで開くほうへ寄せる
+  const safari = !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  const share = `<span class="a2hs-ic"><svg viewBox="0 0 24 24">
+      <path d="M12 3v12M12 3l-4 4M12 3l4 4"/>
+      <path d="M5 12v8h14v-8"/></svg></span>`;
+
+  const steps = safari
+    ? [`画面の下にある共有ボタン ${share} を押す`,
+       '出てきた一覧を下にたどって<b>「ホーム画面に追加」</b>を選ぶ',
+       '右上の<b>「追加」</b>を押す',
+       '<b>ホーム画面のアイコンから開く</b>。以降はこちらで数えます']
+    : ['このページを<b>Safariで開き直す</b>',
+       `画面の下の共有ボタン ${share} から<b>「ホーム画面に追加」</b>を選ぶ`,
+       '<b>ホーム画面のアイコンから開く</b>。以降はこちらで数えます'];
+
+  document.getElementById('a2hssteps').innerHTML =
+    steps.map((s, i) => `<li><span class="n">${i + 1}</span><span>${s}</span></li>`).join('');
+
+  // すでに保存した実戦がある人には、移す手段があることも伝える
+  document.getElementById('a2hstr').hidden = hist.length === 0;
+  document.getElementById('a2hs').hidden = false;
+}
+
+function closeA2hs(){
+  document.getElementById('a2hs').hidden = true;
+  try { localStorage.setItem(A2HS_KEY, '1'); } catch(e) {}
+}
+
+document.getElementById('a2hsok').addEventListener('click', closeA2hs);
+document.getElementById('a2hsx').addEventListener('click', closeA2hs);
+
+/* ---------- お知らせ（起動時ポップアップ） ----------
+   新しい順に先頭へ追加していく。id は日付から自動で作るのではなく固定文字列にする
+   （同じ日に2件出す可能性があるため）。全件は news.html に手で反映する（別ファイル）。
+   一度閉じたら、そのidを見た記録として残し、同じidのうちは二度と出さない。 */
+const NEWS = [
+  {
+    id: '2026-11-app-release',
+    date: '2026年11月19日',
+    tag: 'feat',
+    title: 'バージョンアップして、iPhoneアプリ版が出ました',
+    lede: 'カバネリ海門カウンターが、バージョンアップして iPhone アプリになりました。',
+    points: [
+      'カウント機能と実戦履歴の保存は、無料で使えます（広告が表示されます）。広告を消したい方は、買い切りの広告フリー版もあります',
+      '新しく「みんなの共有」機能が加わりました（テスト版）。みんなの実戦のカウントを集めて、設定ごとの平均などを見られます',
+    ],
+    appStore: true,     // 公式のApp Storeバッジを出す
+    endNotice: true,    // 「ウェブ版は終了します（しました）」の一文を出す
+    daily: true,        // 終了日の前は、毎日1回まで出す
+    transfer: true,     // 下に「引き継ぎ機能はこちら」を出す
+  },
+  {
+    id: '2026-11-14-pt-fix',
+    date: '2026年11月14日',
+    tag: 'fix',
+    title: '発光・高確発光などのポイントを修正しました',
+    lede: '新しく解析が出たことにより、以下の点を修正しました。',
+    points: [
+      '無名・生駒の「発光」「高確発光など」のポイントを15pt→10ptに変更しました（非発光1ptは変更ありません）。規定ポイントの最大は100ptと判明しています',
+      '規定pt分布グラフを、15pt刻み（最大150pt）から10pt刻み（最大100pt）に変更しました',
+      '過去の実戦履歴のCZ突入時のポイントも、新しい仕組みに合わせて概算で換算しました（実戦履歴の画面の下の「換算前に戻す」で戻せます）。非発光が1周期で15回以上あった周期は、5pt前後低く出ることがあります',
+    ],
+  },
+  {
+    id: '2026-10-30-lycoris-counter',
+    date: '2026年10月30日',
+    tag: 'feat',
+    title: 'リコリス・リコイルカウンターを公開しました',
+    lede: 'みんなのスロットでは、リコリス・リコイルのカウンターを新しく公開しました。カバネリカウンターと同じく、ホーム画面に追加でWEBアプリとしてお使いいただけます。',
+    points: [],
+    url: 'https://minnanoslot.com/lycoris-counter/',
+    linkLabel: 'リコリス・リコイルカウンターを開く',
+  },
+  {
+    id: '2026-09-18-2takuomikuji',
+    date: '2026年9月18日',
+    tag: 'feat',
+    title: 'カバネリチャレンジ２択サポートアプリを公開しました',
+    lede: 'カバネリチャレンジの中と右で迷ったときに、おみくじをタップするだけの「カバネリチャレンジサポートアプリ」を作りました。カバネリチャレンジの２択の参考にどうぞ。',
+    points: [],
+    url: 'https://minnanoslot.com/kabaneri-unato/2takuomikuji/',
+    linkLabel: 'カバネリチャレンジサポートアプリを開く',
+  },
+  {
+    id: '2026-09-07-blue-pt',
+    date: '2026年9月7日',
+    tag: 'fix',
+    title: '銅藍のポイント計算を修正しました',
+    lede: '新しく解析が出たことにより、以下の点を修正しました。',
+    points: [
+      '銅藍の「発光」「高確発光など」のポイントを15pt→2ptに変更しました（非発光1ptは変更ありません）。カバネチャンス目の規定ポイントは最大14ptと判明しています',
+      '合算値の「無名＋生駒＋銅藍」にあった平均ポイント表示は、単位が揃わず意味をなさないため削除しました',
+      '規定pt分布グラフに、銅藍専用の「周期突入時のポイント分布」（2pt刻み）を追加しました',
+    ],
+  },
+];
+const NEWS_SEEN_KEY = 'kabaneri-news-seen-v1';
+
+/* ウェブ版を使える最後の日。この日の翌日から、カウンターは使えなくなる（端末の日付で判定。STOP版だけ） */
+const WEB_END_DATE = '2026-11-20';
+const WEB_END_LABEL = '11月20日';
+
+function newsSeen(){
+  try { return localStorage.getItem(NEWS_SEEN_KEY); } catch(e) { return null; }
+}
+/* 既読の印。daily の項目は、1日1回まで出す */
+const newsMark = n => n.daily ? n.id + '@' + localDateStr() : n.id;
+
+function checkNews(){
+  const stopped = document.body.classList.contains('stopped');
+  if (!NEWS.length || (!stopped && newsSeen() === newsMark(NEWS[0]))) return;
+  const n = NEWS[0];
+  // ウェブ版の終了のお知らせ。終了日の当日までは「終了します」、翌日からは「終了しました」
+  const notice = n.endNotice
+    ? (stopped ? `${WEB_END_LABEL}で、ウェブ版は終了し、アプリ版に移行しました。` : `${WEB_END_LABEL}で、こちらのウェブ版は終了し、アプリ版に移行します。`)
+    : '';
+  document.getElementById('newslist').innerHTML = `
+    <div class="newscard">
+      <div class="newsrow">
+        <span class="newstag ${n.tag}">${n.tag === 'fix' ? '修正' : '公開'}</span>
+        <span class="newsdate">${n.date}</span>
+      </div>
+      <div class="newstitle">${esc(n.title)}</div>
+      ${notice ? `<div class="newsnotice">${esc(notice)}</div>` : ''}
+      <p class="newslede">${esc(n.lede)}</p>
+      ${n.points.length ? `<ul>${n.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${n.url ? `<a class="newsgo" href="${n.url}" target="_blank" rel="noopener">${esc(n.linkLabel || 'くわしく見る')}</a>` : ''}
+      ${n.appStore ? '<a class="newsbadge" href="https://apps.apple.com/jp/app/apple-store/id6834330259?pt=129723733&ct=site-oldweb&mt=8" target="_blank" rel="noopener"><img src="../app-store-badge-ja.svg" width="109" height="40" alt="App Storeからダウンロード"></a>' : ''}
+    </div>
+    ${n.transfer ? '<div class="newstr"><span>このブラウザの記録をアプリに移す方は</span><button type="button" id="newstrbtn">引き継ぎ機能はこちら ›</button></div>' : ''}`;
+  const tb = document.getElementById('newstrbtn');
+  if (tb) tb.addEventListener('click', () => { if (!stopped) closeNews(); openTransfer(); });
+  if (n.endNotice) document.querySelector('#newsmodal .newshead .sub').textContent =
+    stopped ? 'ウェブ版のカウンターは終了しました' : `ウェブ版は${WEB_END_LABEL}で終了します`;
+  document.getElementById('newsmodal').hidden = false;
+}
+
+function closeNews(){
+  document.getElementById('newsmodal').hidden = true;
+  try { localStorage.setItem(NEWS_SEEN_KEY, newsMark(NEWS[0])); } catch(e) {}
+}
+
+document.getElementById('newsx').addEventListener('click', closeNews);
+document.getElementById('newsmodal').addEventListener('click', e => {
+  if (e.target.id === 'newsmodal' && !document.body.classList.contains('stopped')) closeNews();
+});
+
+/* ---------- 起動 ---------- */
+load();
+loadHist();
+ptMigrateAll();
+
+(function(){
+  const b = document.getElementById('ptundo'); if (!b) return;
+  let armed = false, t = null;
+  b.addEventListener('click', () => {
+    if (!armed) {
+      armed = true; b.textContent = 'もう一度押すと戻します';
+      t = setTimeout(() => { armed = false; b.textContent = '換算前に戻す'; }, 4000);
+      return;
+    }
+    clearTimeout(t); armed = false; b.textContent = '換算前に戻す';
+    undoPtMigration();
+  });
+})();
+
+buildCards();
+document.getElementById('games').value = bell.g ? bell.g : '';
+// 保存してあるメモを入力欄に戻す。書き戻さないと、開き直したとき
+// 消えたように見えるうえ、次に保存した実戦へ黙って古いメモが付く
+memoText.value = memo;
+render();
+
+// 前回送れなかった分を、起動時に送り直す
+
+applyMainView();
+
+
+
+// 記録を読み込んでから判定する（保存済みの件数で文面が変わるため）
+// お知らせと同時に出すと重なるので、ホーム画面案内を出したときはお知らせを見送る
+// （次に開いたときに出る）
+
+// 終了日の翌日からは、ウェブ版のカウンターは使えない。背景の画面は残したまま、操作を全部止める（タップもキーボードも）。
+// 案内のカード・記録の引き継ぎ・トーストだけが操作できる。保存してある記録には触らない
+// 終了日（WEB_END_DATE）の当日までは、いつもどおり使える。案内は、毎日1回ポップアップで出る
+if (localDateStr() > WEB_END_DATE) {
+  document.body.classList.add('stopped');
+  Array.prototype.forEach.call(document.body.children, el => {
+    if (el.tagName === 'SCRIPT' || ['newsmodal', 'trmodal', 'toast'].indexOf(el.id) >= 0) return;
+    el.inert = true;
+  });
+}
+checkNews();
+
+
+
+
+// 保存できない環境（プライベートモードや埋め込み表示など）は最初に知らせる
+if (!storageWorks()) {
+  setTimeout(() => toast('この開き方では記録が保存されません。ブラウザで開き直してください。'), 600);
+}
+
+/* ---------- データ保持の保険 ---------- */
+// 画面を離れる直前にもう一度書き込む（アプリが落とされる直前の取りこぼし対策）
+const saveNow = () => { if (state) save(); };
+window.addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveNow();
+});
+
+// 端末に「このデータは消さないで」と申請する（対応していない環境では無視される）
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c71c6cecd8e04f668c0d4b7e50d706da"}'></script>
+</body>
+</html>

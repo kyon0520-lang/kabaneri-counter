@@ -35,7 +35,12 @@ if not force and os.path.exists(_lp):
         age = (today - date(y, m, d)).days
     except Exception:
         age = 99
-    if today.weekday() not in (0, 1) and age < 8:
+    # 確認待ちの機種があるときは、曜日に関係なく取り直す（週の途中で増えた台を拾う）
+    try:
+        waiting = _json.load(open(os.path.join(B, 'data', 'matching.json'), encoding='utf-8'))['pending']
+    except Exception:
+        waiting = []
+    if today.weekday() not in (0, 1) and age < 8 and not (waiting and age >= 1):
         print('[%s] 設置機種の取得は月・火のみ。前回(%s・%d日前)の結果を使います'
               % (STORE, prev.get('fetched', '?'), age))
         raise SystemExit(0)
@@ -59,4 +64,12 @@ if len(slots) < 20:
 
 _json.dump({'fetched': today.isoformat(), 'source': URL, 'slots': slots},
            open(B + '/data/lineup.json', 'w'), ensure_ascii=False, indent=1)
+
+# 設置機種の移り変わり {公式の表記: [最初に見た日, 最後に見た日, 台数]}。撤去済みかどうかの判定に使う
+_hp = os.path.join(B, 'data', 'lineup_history.json')
+hist = _json.load(open(_hp, encoding='utf-8'))['slots'] if os.path.exists(_hp) else {}
+for name, n in slots:
+    first = hist[name][0] if name in hist else today.isoformat()
+    hist[name] = [first, today.isoformat(), n]
+_json.dump({'slots': hist}, open(_hp, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 print('[%s] 現行ラインナップ: %d機種 / %d台' % (STORE, len(slots), sum(n for _, n in slots)))

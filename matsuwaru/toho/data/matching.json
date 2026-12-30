@@ -1,0 +1,619 @@
+{
+ "lineup": "2026-12-30",
+ "pending": [],
+ "machines": [
+  "GGO",
+  "Lディスク",
+  "Lハナビ",
+  "SAO",
+  "SAOⅡ",
+  "SBJ",
+  "Sこのすば",
+  "Sカバネリ",
+  "ToLOVEる",
+  "Vivy",
+  "いざ番長",
+  "うみねこ",
+  "かぐや様",
+  "からくり2",
+  "まほあこ",
+  "アサルトリリィ",
+  "アズレン",
+  "アバサー",
+  "アレックス",
+  "イニD",
+  "ウルミラ",
+  "エウレカ",
+  "カバネリ海門",
+  "キンハナ",
+  "ギアスC.C.",
+  "グランベルム",
+  "ゴジエヴァ2",
+  "ゴッドイーター",
+  "ゴージャグ3",
+  "サンダーV",
+  "シェイク",
+  "ジャグラーガールズ",
+  "スタハナ",
+  "ゼーガペイン",
+  "ゾンサガ",
+  "タコスロ",
+  "チバリヨ2",
+  "ツイン",
+  "ドラハナ",
+  "ニューキンハナ",
+  "ネオアイム",
+  "ハッピー",
+  "バジリスク4",
+  "バーサス",
+  "ファンキー2",
+  "マイジャグV",
+  "マイジャグⅥ",
+  "マギレコ",
+  "ミスタージャグラー",
+  "ミリオンゴッド",
+  "モンキーV",
+  "モンハンサンブレイク",
+  "モンハンライズ",
+  "リコリコ",
+  "リゼロ2",
+  "ヴヴヴ",
+  "ヴヴヴ2",
+  "七つ魔",
+  "初代北斗",
+  "化物語",
+  "戦国乙女5",
+  "戦国恋姫",
+  "攻殻機動隊",
+  "新鬼武者2",
+  "星矢黄金",
+  "東リベ",
+  "東京喰種",
+  "沖ドキDUOアンコール",
+  "沖ドキゴージャス",
+  "炎炎2",
+  "牙狼",
+  "獣王",
+  "番長4",
+  "番長ZERO",
+  "番長番付",
+  "真打吉宗",
+  "禁書目録2",
+  "見える子ちゃん",
+  "邪神ちゃん",
+  "鏡",
+  "防振り",
+  "青ブタ"
+ ],
+ "slots": [
+  {
+   "official": "SネオアイムジャグラーEX-KK",
+   "label": "ネオアイムジャグラーEX-",
+   "owner": "ネオアイム",
+   "units": 40
+  },
+  {
+   "official": "L東京喰種CT",
+   "label": "東京喰種",
+   "owner": "東京喰種",
+   "units": 39
+  },
+  {
+   "official": "L革命機ヴァルヴレイヴ2jF",
+   "label": "革命機ヴァルヴレイヴ2",
+   "owner": "ヴヴヴ2",
+   "units": 36
+  },
+  {
+   "official": "SマイジャグラーVIKK",
+   "label": "マイジャグラー",
+   "owner": "マイジャグⅥ",
+   "units": 34
+  },
+  {
+   "official": "Sファンキージャグラー2KT",
+   "label": "ファンキージャグラー2",
+   "owner": "ファンキー2",
+   "units": 32
+  },
+  {
+   "official": "L 甲鉄城のカバネリ 海門決戦 XX",
+   "label": "甲鉄城のカバネリ 海門決戦",
+   "owner": "カバネリ海門",
+   "units": 26
+  },
+  {
+   "official": "L/押忍番長番付/PA7",
+   "label": "押忍番長番付",
+   "owner": "番長番付",
+   "units": 25
+  },
+  {
+   "official": "L/ソードアート・オンラインII/PA1",
+   "label": "ソードアート・オンライン",
+   "owner": "SAOⅡ",
+   "units": 23
+  },
+  {
+   "official": "Sゴーゴージャグラー3KA",
+   "label": "ゴーゴージャグラー3",
+   "owner": "ゴージャグ3",
+   "units": 22
+  },
+  {
+   "official": "L/ミリオンゴッド/CX",
+   "label": "ミリオンゴッド",
+   "owner": "ミリオンゴッド",
+   "units": 22
+  },
+  {
+   "official": "L/バジリスクIVXB",
+   "label": "バジリスク",
+   "owner": "バジリスク4",
+   "units": 22
+  },
+  {
+   "official": "SマイジャグラーVKD",
+   "label": "マイジャグラー",
+   "owner": "マイジャグV",
+   "units": 17
+  },
+  {
+   "official": "S/沖ドキ!BLACK/XA",
+   "label": "沖ドキ!",
+   "owner": "沖ドキゴージャス",
+   "units": 17
+  },
+  {
+   "official": "L/オキドキデュオ2/FR",
+   "label": "オキドキデュオ2",
+   "owner": "沖ドキDUOアンコール",
+   "units": 17
+  },
+  {
+   "official": "SキングハナハナSP-30",
+   "label": "キングハナハナSP-30",
+   "owner": "キンハナ",
+   "units": 14
+  },
+  {
+   "official": "Lモンキーターン5CE",
+   "label": "モンキーターン5",
+   "owner": "モンキーV",
+   "units": 14
+  },
+  {
+   "official": "L戦国乙女5L8",
+   "label": "戦国乙女5",
+   "owner": "戦国乙女5",
+   "units": 14
+  },
+  {
+   "official": "L/真打吉宗/A1",
+   "label": "真打吉宗",
+   "owner": "真打吉宗",
+   "units": 12
+  },
+  {
+   "official": "Sドラゴンハナハナ~閃光~SP-30",
+   "label": "ドラゴンハナハナ~閃光~SP-30",
+   "owner": "ドラハナ",
+   "units": 11
+  },
+  {
+   "official": "Lゴジラ対エヴァンゲリオン2S",
+   "label": "ゴジエヴァ2",
+   "owner": "ゴジエヴァ2",
+   "units": 11
+  },
+  {
+   "official": "L/スマスロマギアレコード/RN",
+   "label": "スマスロマギアレコード",
+   "owner": "マギレコ",
+   "units": 10
+  },
+  {
+   "official": "SハッピージャグラーVIIIEA",
+   "label": "ハッピージャグラー",
+   "owner": "ハッピー",
+   "units": 9
+  },
+  {
+   "official": "Lかぐや様は告らせたいjA",
+   "label": "かぐや様は告らせたい",
+   "owner": "かぐや様",
+   "units": 9
+  },
+  {
+   "official": "LゴッドイーターリザレクションSLED",
+   "label": "ゴッドイーターリザレクション",
+   "owner": "ゴッドイーター",
+   "units": 8
+  },
+  {
+   "official": "LパチスロゼーガペインETRND06G",
+   "label": "パチスロゼーガペイン",
+   "owner": "ゼーガペイン",
+   "units": 8
+  },
+  {
+   "official": "L パチスロ北斗の拳AD XR",
+   "label": "パチスロ北斗の拳AD",
+   "owner": "初代北斗",
+   "units": 7
+  },
+  {
+   "official": "LモンスターハンターライズXA",
+   "label": "モンスターハンターライズ",
+   "owner": "モンハンライズ",
+   "units": 7
+  },
+  {
+   "official": "L革命機ヴァルヴレイヴD",
+   "label": "革命機ヴァルヴレイヴ",
+   "owner": "ヴヴヴ",
+   "units": 6
+  },
+  {
+   "official": "SジャグラーガールズSS-KH",
+   "label": "ジャグラーガールズSS-",
+   "owner": "ジャグラーガールズ",
+   "units": 6
+  },
+  {
+   "official": "L MHRサンブレイクXA",
+   "label": "MHRサンブレイク",
+   "owner": "モンハンサンブレイク",
+   "units": 6
+  },
+  {
+   "official": "SミスタージャグラーKK",
+   "label": "ミスタージャグラー",
+   "owner": "ミスタージャグラー",
+   "units": 5
+  },
+  {
+   "official": "SウルトラミラクルジャグラーKT",
+   "label": "ウルトラミラクルジャグラー",
+   "owner": "ウルミラ",
+   "units": 5
+  },
+  {
+   "official": "L炎炎ノ消防隊2",
+   "label": "炎炎ノ消防隊2",
+   "owner": "炎炎2",
+   "units": 5
+  },
+  {
+   "official": "LBニューキングハナハナVPF",
+   "label": "Bニューキングハナハナ",
+   "owner": "ニューキンハナ",
+   "units": 5
+  },
+  {
+   "official": "L/ハナビ/KM",
+   "label": "ハナビ",
+   "owner": "Lハナビ",
+   "units": 5
+  },
+  {
+   "official": "L スマスロ攻殻機動隊 ZS",
+   "label": "スマスロ攻殻機動隊",
+   "owner": "攻殻機動隊",
+   "units": 5
+  },
+  {
+   "official": "Lからくりサーカス2jG",
+   "label": "からくりサーカス2",
+   "owner": "からくり2",
+   "units": 5
+  },
+  {
+   "official": "L 獣王 XZ",
+   "label": "獣王",
+   "owner": "獣王",
+   "units": 5
+  },
+  {
+   "official": "LアサルトリリィNA",
+   "label": "アサルトリリィ",
+   "owner": "アサルトリリィ",
+   "units": 5
+  },
+  {
+   "official": "L DISCUPウルトラリミックス XR",
+   "label": "DISCUPウルトラリミックス",
+   "owner": "Lディスク",
+   "units": 4
+  },
+  {
+   "official": "L/いざ番長/SB8",
+   "label": "いざ番長",
+   "owner": "いざ番長",
+   "units": 4
+  },
+  {
+   "official": "LBAREXBRIGHTBA",
+   "label": "BAREXBRIGHTBA",
+   "owner": "アレックス",
+   "units": 4
+  },
+  {
+   "official": "L スマスロ リコリス・リコイル KX",
+   "label": "スマスロ リコリス・リコイル",
+   "owner": "リコリコ",
+   "units": 4
+  },
+  {
+   "official": "Lガンゲイル・オンラインMD",
+   "label": "ガンゲイル・オンライン",
+   "owner": "GGO",
+   "units": 4
+  },
+  {
+   "official": "L 快盗天使ツインエンジェル2 FX",
+   "label": "快盗天使ツインエンジェル2",
+   "owner": "ツイン",
+   "units": 4
+  },
+  {
+   "official": "Lスロット ソードアート・オンラインB2",
+   "label": "スロット ソードアート・オンライン",
+   "owner": "SAO",
+   "units": 3
+  },
+  {
+   "official": "Lチバリヨ2ZB",
+   "label": "チバリヨ2",
+   "owner": "チバリヨ2",
+   "units": 3
+  },
+  {
+   "official": "L押忍!番長4 A3",
+   "label": "押忍!番長4",
+   "owner": "番長4",
+   "units": 3
+  },
+  {
+   "official": "SスターハナハナMX-30",
+   "label": "スターハナハナMX-30",
+   "owner": "スタハナ",
+   "units": 3
+  },
+  {
+   "official": "LスーパーブラックジャックSLDC",
+   "label": "スーパーブラックジャック",
+   "owner": "SBJ",
+   "units": 3
+  },
+  {
+   "official": "LToLOVEるダークネスS8",
+   "label": "ToLOVEるダークネス",
+   "owner": "ToLOVEる",
+   "units": 3
+  },
+  {
+   "official": "LB/スマスロサンダーVHA",
+   "label": "スマスロサンダー",
+   "owner": "サンダーV",
+   "units": 3
+  },
+  {
+   "official": "Lとある魔術の禁書目録2FA",
+   "label": "とある魔術の禁書目録2",
+   "owner": "禁書目録2",
+   "units": 3
+  },
+  {
+   "official": "L東京喰種FT",
+   "label": "東京喰種",
+   "owner": "東京喰種",
+   "units": 3
+  },
+  {
+   "official": "L聖闘士星矢黄金十二宮TG",
+   "label": "聖闘士星矢黄金十二宮",
+   "owner": "星矢黄金",
+   "units": 3
+  },
+  {
+   "official": "S この素晴らしい世界に祝福を! ZR",
+   "label": "この素晴らしい世界に祝福を!",
+   "owner": "Sこのすば",
+   "units": 2
+  },
+  {
+   "official": "SアバサーM1",
+   "label": "アバサー",
+   "owner": "アバサー",
+   "units": 2
+  },
+  {
+   "official": "S エウレカセブンHIEVO XS",
+   "label": "エウレカセブンHIEVO",
+   "owner": "エウレカ",
+   "units": 2
+  },
+  {
+   "official": "L 防振り FN",
+   "label": "防振り",
+   "owner": "防振り",
+   "units": 2
+  },
+  {
+   "official": "L スマスロ頭文字D2nd YR",
+   "label": "スマスロ頭文字D2nd",
+   "owner": "イニD",
+   "units": 2
+  },
+  {
+   "official": "LアズールレーンKN",
+   "label": "アズールレーン",
+   "owner": "アズレン",
+   "units": 2
+  },
+  {
+   "official": "L スマスロ東京リベンジャーズ ZF",
+   "label": "スマスロ東京リベンジャーズ",
+   "owner": "東リベ",
+   "units": 2
+  },
+  {
+   "official": "LB/シェイクボーナストリガー/A1",
+   "label": "シェイクボーナストリガー",
+   "owner": "シェイク",
+   "units": 2
+  },
+  {
+   "official": "L邪神ちゃんドロップキックTX",
+   "label": "邪神ちゃんドロップキック",
+   "owner": "邪神ちゃん",
+   "units": 2
+  },
+  {
+   "official": "LB/タコスロBD",
+   "label": "タコスロ",
+   "owner": "タコスロ",
+   "units": 2
+  },
+  {
+   "official": "L/Vivy/A5",
+   "label": "Vivy",
+   "owner": "Vivy",
+   "units": 2
+  },
+  {
+   "official": "S ディスクアップ2 ZF",
+   "label": "ディスクアップ2",
+   "owner": null,
+   "units": 1
+  },
+  {
+   "official": "S/バーサスリヴァイズ/HS",
+   "label": "バーサスリヴァイズ",
+   "owner": "バーサス",
+   "units": 1
+  },
+  {
+   "official": "S押忍!番長ZERO PC1",
+   "label": "押忍!番長ZERO",
+   "owner": "番長ZERO",
+   "units": 1
+  },
+  {
+   "official": "S パチスロ甲鉄城のカバネリ ZR",
+   "label": "パチスロ甲鉄城のカバネリ",
+   "owner": "Sカバネリ",
+   "units": 1
+  },
+  {
+   "official": "S新鬼武者2ZC",
+   "label": "新鬼武者2",
+   "owner": "新鬼武者2",
+   "units": 1
+  },
+  {
+   "official": "L HEY!エリートサラリーマン鏡PA4",
+   "label": "HEY!エリートサラリーマン鏡",
+   "owner": "鏡",
+   "units": 1
+  },
+  {
+   "official": "S コードギアス3C.C. FS",
+   "label": "コードギアス3C.C.",
+   "owner": "ギアスC.C.",
+   "units": 1
+  },
+  {
+   "official": "S戦国恋姫 FC",
+   "label": "戦国恋姫",
+   "owner": "戦国恋姫",
+   "units": 1
+  },
+  {
+   "official": "SグランベルムZXZ",
+   "label": "グランベルム",
+   "owner": "グランベルム",
+   "units": 1
+  },
+  {
+   "official": "Lスロット ゾンビランドサガA1",
+   "label": "スロット ゾンビランドサガ",
+   "owner": "ゾンサガ",
+   "units": 1
+  },
+  {
+   "official": "L Re:ゼロから始める異世界生活 2",
+   "label": "Re:ゼロから始める異世界生活 2",
+   "owner": "リゼロ2",
+   "units": 1
+  },
+  {
+   "official": "L七つの魔剣が支配するPU",
+   "label": "七つの魔剣が支配する",
+   "owner": "七つ魔",
+   "units": 1
+  },
+  {
+   "official": "L スマスロ化物語 KH",
+   "label": "スマスロ化物語",
+   "owner": "化物語",
+   "units": 1
+  },
+  {
+   "official": "Lうみねこのなく頃に2A1",
+   "label": "うみねこのなく頃に2",
+   "owner": "うみねこ",
+   "units": 1
+  },
+  {
+   "official": "L見える子ちゃんSC",
+   "label": "見える子ちゃん",
+   "owner": "見える子ちゃん",
+   "units": 1
+  },
+  {
+   "official": "L青春ブタ野郎L1",
+   "label": "青春ブタ野郎",
+   "owner": "青ブタ",
+   "units": 1
+  },
+  {
+   "official": "L魔法少女にあこがれてNP",
+   "label": "魔法少女にあこがれて",
+   "owner": "まほあこ",
+   "units": 1
+  },
+  {
+   "official": "L牙狼闇を照らす者CJ",
+   "label": "牙狼闇を照らす者",
+   "owner": "牙狼",
+   "units": 1
+  },
+  {
+   "official": "L魔女と野獣RV",
+   "label": "魔女と野獣",
+   "owner": null,
+   "units": 1
+  }
+ ],
+ "removed": [
+  "DMC5",
+  "かのかり",
+  "からくり",
+  "アイム",
+  "タクトオーパス",
+  "ハイパーラッシュ",
+  "バイオRE:2",
+  "パリピ孔明",
+  "ラグナドール",
+  "レビュースタァ",
+  "ワールドダイスター",
+  "北斗転生2",
+  "南国育ち",
+  "吉宗",
+  "喰霊零",
+  "戦国乙女4",
+  "新鬼武者3"
+ ]
+}

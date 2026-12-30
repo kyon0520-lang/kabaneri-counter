@@ -1,18 +1,101 @@
 {
   "notices": [
     {
-      "id": "update-kabaneri-1.3.3",
+      "id": "release-basilisk4-web-202612",
+      "apps": [
+        "kabaneri",
+        "lycoris",
+        "banchou"
+      ],
+      "from": "2026-12-30",
+      "until": "2027-01-31",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "バジリスク4カウンターを公開！",
+      "body": "「スマスロ バジリスク4」の実戦カウンターを、ウェブ版でテスト公開しました。\n\n・小役からのCZ・直撃を、状態別に記録\n・当選率と当選履歴をすぐ確認\n・無料・登録なし、ブラウザですぐ使えます\n・ホーム画面に追加して使うと便利です\n\nぜひお試しください！",
+      "buttonLabel": "ウェブ版を開く",
+      "url": "https://minnanoslot.com/basilisk4/"
+    },
+    {
+      "id": "update-kabaneri-1.3.5",
       "apps": [
         "kabaneri"
       ],
-      "maxVersion": "1.3.2",
-      "from": "2026-12-03",
+      "maxVersion": "1.3.4",
+      "from": "2026-12-18",
       "tag": "feat",
       "date": "2026年12月",
       "title": "新しいバージョンが出ています",
-      "body": "「みんなの共有」の閲覧画面を、リニューアルしました。\n\nApp Storeで、「アップデート」を押してください。",
+      "body": "ご要望の多かった「1つ戻るボタン」を追加しました。\n\n・押し間違えたとき、カードごとに1つ戻せます\n\nApp Storeで「アップデート」を\n押してください。",
       "buttonLabel": "App Storeを開く",
       "url": "https://apps.apple.com/jp/app/id6834330259"
+    },
+    {
+      "id": "whatsnew-kabaneri-1.3.5",
+      "apps": [
+        "kabaneri"
+      ],
+      "minVersion": "1.3.5",
+      "maxVersion": "1.3.5",
+      "from": "2026-12-18",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "アップデートしました",
+      "body": "ご要望の多かった「1つ戻るボタン」を追加しました。\n\n・各カードの下に、直前の操作と「戻る」ボタンを出しました\n・押し間違えたら、新しい順に1つずつ戻せます"
+    },
+    {
+      "id": "update-banchou-1.0.2",
+      "apps": [
+        "banchou"
+      ],
+      "maxVersion": "1.0.1",
+      "from": "2026-12-09",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "新しいバージョンが出ています",
+      "body": "ユーザーの皆さまからのご要望をいただき、カウント画面を作り直しました。\n\n・G数と当選の種類を選ぶだけで、ゲーム数当選を記録できます\n・手前の規定ptは、自動で非当選になります\n\nApp Storeで「アップデート」を押してください。",
+      "buttonLabel": "App Storeを開く",
+      "url": "https://apps.apple.com/jp/app/id6841771554"
+    },
+    {
+      "id": "whatsnew-banchou-1.0.2",
+      "apps": [
+        "banchou"
+      ],
+      "minVersion": "1.0.2",
+      "maxVersion": "1.0.2",
+      "from": "2026-12-09",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "カウント画面をリニューアルしました",
+      "body": "ユーザーの皆さまからのご要望をいただき、カウント画面のいちばん上を「ゲーム数当選」の入力に変えました。\n\n・G数 → 当選の種類（CZ・AT直撃・天井）の順に選ぶだけ\n・手前の規定ptは自動で非当選として記録\n・モードは「当選履歴」の備考で確認できます\n\n使い方は、メニュー →「ヘルプ」→「取扱説明書」で見られます。"
+    },
+    {
+      "id": "update-kabaneri-1.3.4",
+      "apps": [
+        "kabaneri"
+      ],
+      "maxVersion": "1.3.3",
+      "from": "2026-12-13",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "新しいバージョンが出ています",
+      "body": "画面を整理して、使いやすくしました。\n\n・データは「各種データ」にまとめました\n\nApp Storeで「アップデート」を\n押してください。",
+      "buttonLabel": "App Storeを開く",
+      "url": "https://apps.apple.com/jp/app/id6834330259"
+    },
+    {
+      "id": "whatsnew-kabaneri-1.3.4",
+      "apps": [
+        "kabaneri"
+      ],
+      "minVersion": "1.3.4",
+      "maxVersion": "1.3.4",
+      "from": "2026-12-13",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "アップデートしました",
+      "body": "画面を使いやすくしました。\n\n・上のタブを4つに整理しました\n・データは「各種データ」にまとめました"
     },
     {
       "id": "whatsnew-kabaneri-1.3.3",
@@ -26,6 +109,21 @@
       "date": "2026年12月",
       "title": "「みんなの共有」をリニューアルしました",
       "body": "・閲覧画面が、項目ごとにページを切り替えて、設定ごとの数字を見られるようになりました。\n・各ページの下に「みんなのデータから見えること」を付けました。\n・設定推測のタブはなくしました。"
+    },
+    {
+      "id": "release-banchou-202612",
+      "apps": [
+        "kabaneri",
+        "lycoris"
+      ],
+      "from": "2026-12-07",
+      "until": "2027-01-31",
+      "tag": "feat",
+      "date": "2026年12月",
+      "title": "番長番付カウンター、リリース！",
+      "body": "「押忍！番長番付」の実戦カウンターをiOSアプリでリリースしました。\n\n・規定ptごとの当選を記録\n・当選履歴を表で確認\n・「みんなの共有」にも対応\n\nぜひお試しください！",
+      "buttonLabel": "App Storeで見る",
+      "url": "https://apps.apple.com/jp/app/id6841771554"
     }
   ]
 }

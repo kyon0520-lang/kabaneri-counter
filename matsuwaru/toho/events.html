@@ -33,6 +33,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);
 .ttl{font-size:18px;margin:0 0 12px;letter-spacing:.02em;line-height:1.35}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--accent);
   background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+.stabs{display:flex;gap:4px;margin:0 0 12px;padding:3px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px}
+.stabs a{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;
+  padding:7px 8px;border-radius:999px;white-space:nowrap}
+.stabs a.on{background:var(--accent);color:#fff}
 .back{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none}
 .mtabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:12px -20px -12px;
   overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -235,8 +240,12 @@ h2:first-of-type{margin-top:4px}
     </svg>
     <span>みんなのスロット</span>
   </div>
-  <h1 class="ttl">イベント傾向チェッカー<span class="badge">マルハン東宝</span></h1>
-  <a class="back" href="./">← 示唆から検索する</a>
+  <h1 class="ttl">全台系まつわるチェッカー<span class="badge">マルハン東宝</span></h1>
+  <nav class="stabs" aria-label="ページ切り替え">
+    <a href="./">まつわる逆引き</a>
+    <a href="events" class="on" aria-current="page">イベント傾向</a>
+    <a href="yosou">本日の予想</a>
+  </nav>
   <div class="mtabs" id="ptabs" role="tablist">
     <button data-t="trend" class="on">イベント傾向</button>
     <button data-t="month">月間全系実施機種</button>
@@ -583,6 +592,8 @@ function sizeBlock(z, all, p, D){
 }
 
 function detail(p){
+  // まだ一度も開催していない新イベント
+  if(!p.days) return `<div class="card detail"><p class="note" style="margin:0">初開催のため、データはまだありません。</p></div>`;
   const ms = p.top.length
     ? `<div class="ms">${topChips(p.top, !p.small, p.days)}</div>`
       + (p.top.length > 3
@@ -631,7 +642,8 @@ function drawNotYet(){
     const body = avg
       ? `平均${avg}日おき<em>ばらつき±${sd}日${steady?' 安定':''}</em>`
       : `これまで${n}回<em>間隔を出すには実績が足りません</em>`;
-    return `<div class="notyet"><div class="rh"><b>${esc(m)}${u?`<small class="nyu">${u}台</small>`:''}</b>
+    const chk = (t.checking||[]).some(c => c[2] === m) ? '<small class="nyu">確認中</small>' : '';
+    return `<div class="notyet"><div class="rh"><b>${esc(m)}${u?`<small class="nyu">${u}台</small>`:''}${chk}</b>
       <span>${last.slice(5).replace('-','/')}から${gap}日</span></div>
       <span class="m${steady?' mid':''}" style="font-size:12px">${body}</span></div>`;
   }).join('');
@@ -787,6 +799,7 @@ function drawPicked(){
 
 function render(D){
   DB = D;
+  D.events = D.events.concat(D.upcoming || []);
   // 示唆のポストは20:30ごろ。それ以降は翌営業日が対象になり、
   // 日付をまたぐと同じ日が「今日」に変わる（対象の日は変わらない）
   const now = new Date();
@@ -797,15 +810,17 @@ function render(D){
   let h = '';
 
   // 対象日に当てはまるものを最初から選んでおく
-  // 日付ぴったりのイベント（21-27WEEK・月末最終日）を◯のつく日より優先する。
-  // 6/30 のように両方に当てはまる日があるため（トップのカードと同じ判定）
-  const _hits = D.events.filter(p=>applies(p,target));
-  const hit = _hits.find(p=>!p.match.digit) || _hits[0];
+  // 同じ日に複数当てはまるときは、不定期イベント → 特別な日 → ◯のつく日 の順で選ぶ
+  // （トップのカードと同じ判定。12/12 は「12日」ではなく月日ゾロ目の日）
+  const PRIO = ['不定期イベント', '特別な日', '◯のつく日'];
+  const prio = p => { const i = PRIO.indexOf(p.g); return i < 0 ? PRIO.length : i; };
+  const _hits = D.events.filter(p=>applies(p,target)).sort((a,b)=>prio(a)-prio(b));
+  const hit = _hits[0];
   picked = (hit || D.events[0]).key;
   // 端末標準の選択（縦にスクロールできる）を使う
   const grp = (name, items) => items.length
     ? `<optgroup label="${name}">` + items.map(p=>
-        `<option value="${esc(p.key)}"${p.key===picked?' selected':''}>${applies(p,target)?'● ':''}${esc(fullLabel(p))}</option>`
+        `<option value="${esc(p.key)}"${p.key===picked?' selected':''}>${_hits.some(h=>h.key===p.key && prio(h)===prio(_hits[0]))?'● ':''}${esc(fullLabel(p))}</option>`
       ).join('') + `</optgroup>` : '';
   h += `<section id="pane-trend"><h2>イベントを選ぶ</h2>`;
   h += `<div class="pickbox"><select id="picker" aria-label="イベントを選ぶ">`
@@ -842,6 +857,10 @@ function render(D){
         <b>今月未実施の機種</b><span class="dc">${nyn}機種<i class="cv"></i></span></button>
       <div id="nybox" hidden style="margin-top:12px">
       <div class="segs" id="nysegs"></div><div id="nylist"></div>`;
+    if((t.checking||[]).length){
+      h += `<p class="note">確認中の記録があります：${t.checking.map(([n,d,c])=>
+        `${esc(d.slice(5).replace('-','/'))}「${esc(n)}」${c?`（${esc(c)}の可能性）`:''}`).join('、')}。どの機種か確かめるまで、実施済みに数えていないことがあります。</p>`;
+    }
     const lu = t.lineup ? `現在の設置機種${t.lineup.machines}機種（${t.lineup.fetched}時点・毎週の入れ替え後に更新）と照らし合わせ、撤去済みの機種は除いています。` : '';
     h += `<p class="note" style="margin-bottom:0">間隔のばらつきが大きい機種が多く、厳密なローテーションではありません。「まだ来ていない＝次に来る」ではない点にご注意ください。ばらつきが小さい機種ほど、経過日数が参考になります。${lu}${(t.never||[]).length ? '公式の設置機種にあって、この期間に全系の記録がない機種は最後にまとめています。' : ''}それ以前のことは分かりません。</p>`;
     h += `</div></div>`;

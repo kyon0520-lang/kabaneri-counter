@@ -1,10 +1,11 @@
 // オフラインでも起動できるようにするサービスワーカー
 // index.html を更新したら CACHE の数字を上げること（古いキャッシュが残るのを防ぐ）
-const CACHE = 'kabaneri-counter-v119';
+const CACHE = 'kabaneri-counter-v120';
 
 const ASSETS = [
   './',
   './index.html',
+  './old/',
   './manual.html',
   './news.html',
   './manifest.webmanifest',

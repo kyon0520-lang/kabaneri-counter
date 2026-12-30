@@ -26,28 +26,47 @@ SINCE = CONF['since']        # 示唆の癖が変わる区切り（stores.json�
 BLOG = CONF['blogUrl'].rstrip('/')
 MAX_GAP = 2                   # ブログは毎日更新。これ以上空いたら異常
 
-def get(u):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode('utf-8', 'replace')
+def get(u, tries=3):
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode('utf-8', 'replace')
+        except Exception as e:
+            # 無い記事（404）は何度やっても無い。それ以外は少し待ってやり直す
+            if i == tries - 1 or getattr(e, 'code', None) == 404: raise
+            time.sleep(5 * (i + 1))
+
+# 起きた問題は health.py（通知する側）へ渡す
+PROBLEMS = []
+def report():
+    p = os.environ.get('MATSUWARU_REPORT')
+    if not p: return
+    d = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    d[STORE] = PROBLEMS
+    json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
 
 def die(msg):
-    print('::error::' + msg); sys.exit(1)
+    print('::error::' + msg); PROBLEMS.append(msg); report(); sys.exit(1)
 
 raw = json.load(open(B + '/raw.json', encoding='utf-8')) if os.path.exists(B + '/raw.json') else []
 have = {a['articleUrl'] for a in raw}
 
-# --- 1) サイトマップから最新URLを取得（直近2ヶ月分で十分） ---
+# --- 1) 記事URLを集める。サイトマップと新着フィードの両方を見る（片方の形が変わっても拾える） ---
+urls, why = set(), []
 try:
     idx = get(BLOG + '/sitemap.xml')
     maps = [m.replace('&amp;', '&') for m in re.findall(r'<loc>(.*?)</loc>', idx) if 'periodical' in m][:2]
-    urls = set()
     for m in maps:
         urls |= {u for u in re.findall(r'<loc>(.*?)</loc>', get(m)) if '/entry/' in u}
         time.sleep(0.5)
 except Exception as e:
-    die('サイトマップの取得に失敗: %s' % e)
+    why.append('サイトマップ: %s' % e)
+try:
+    urls |= set(re.findall(r'href="(%s/entry/[0-9/]+)"' % re.escape(BLOG), get(BLOG + '/feed')))
+except Exception as e:
+    why.append('新着フィード: %s' % e)
 urls = sorted(u for u in urls if u.split('/entry/')[1][:10].replace('/', '-') >= SINCE)
 if not urls:
-    die('サイトマップから記事URLが取れなかった（書式変更の可能性）')
+    die('記事の一覧が取れなかった（ブログの停止か書式の変更）。%s' % ' / '.join(why))
 
 # --- 2) 未取得の記事だけ取得して解析 ---
 # 1記事の解析失敗（書式変更など）で以降の記事まで止まると、直ってもその1記事に
@@ -56,26 +75,55 @@ if not urls:
 # （通知は出す。失敗した記事はhaveに入らないので、直せば次回取り込まれる）。
 new = [u for u in urls if u not in have]
 print('[%s] 既存 %d件 / 新着 %d件' % (STORE, len(raw), len(new)))
+
+def fetch(u):
+    ent = u.split('/entry/')[1].replace('/', '-')
+    src = get(u)
+    # 全再構築（parse.py）できるようキャッシュにも残す
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        open(os.path.join(CACHE, ent + '.html'), 'w', encoding='utf-8').write(src)
+    except Exception:
+        pass
+    return parse_html(src, ent)
+
+def size(a):
+    return (len(a['assoc']), len(a['results']), len(a.get('listed', [])))
+
 added, errors = [], []
 for u in new:
-    ent = u.split('/entry/')[1].replace('/', '-')
     try:
-        src = get(u)
-        # 全再構築（parse.py）できるようキャッシュにも残す
-        try:
-            os.makedirs(CACHE, exist_ok=True)
-            open(os.path.join(CACHE, ent + '.html'), 'w', encoding='utf-8').write(src)
-        except Exception:
-            pass
-        a = parse_html(src, ent)
-        if not a['assoc']:
-            raise ValueError('連想が1件も取れなかった（記事の書式が変わった可能性）')
+        a = fetch(u)
+        if not a['assoc'] and len(a['listed']) < 2:
+            raise ValueError('機種が1件も取れなかった（記事の書式が変わった可能性）')
     except Exception as e:
         print('::error::記事の解析に失敗 %s: %s' % (u, e))
+        PROBLEMS.append('記事を読み取れませんでした: %s（%s）' % (u, e))
         errors.append(u)
         continue
+    if not a['assoc']:
+        # 結果の一覧は読めたので機種は載せる。示唆が欠けていることは知らせる
+        PROBLEMS.append('示唆の解説が読み取れませんでした（機種だけ取り込み済み）: %s' % u)
     added.append(a); raw.append(a)
-    print('  追加: %s  連想%d件 / 全系%d機種' % (a['targetDate'], len(a['assoc']), len(a['results'])))
+    print('  追加: %s  連想%d件 / 全系%d機種 / 一覧%d件' % (a['targetDate'], len(a['assoc']), len(a['results']), len(a['listed'])))
+    time.sleep(1.0)
+
+# 公開後に書き足し・訂正される記事があるので、直近2本は読み直す。
+# 示唆が読めていない1週間以内の記事も、解析を直したら入るように読み直す
+week_ago = (datetime.now(timezone(timedelta(hours=9))).date() - timedelta(days=7)).isoformat()
+posted = sorted((a for a in raw if a['articleUrl'].startswith('http')), key=lambda a: a['articleUrl'])
+again = [a for a in posted[-2:] if a not in added]
+again += [a for a in posted[:-2] if not a['assoc'] and a['articleDate'] >= week_ago]
+for old in again:
+    try:
+        a = fetch(old['articleUrl'])
+    except Exception as e:
+        print('  読み直せませんでした %s: %s' % (old['articleUrl'], e))
+        continue
+    # 減る向きの変化は取り込まない（ブログ側の一時的な不調で消さないため）
+    if a != old and all(n >= o for n, o in zip(size(a), size(old))):
+        raw[raw.index(old)] = a
+        print('  読み直して更新: %s' % a['targetDate'])
     time.sleep(1.0)
 
 # ブログに記事が無い日の手入力分（data/manual_days.json）
@@ -94,14 +142,21 @@ if gap > MAX_GAP:
     die('最新記事が%d日前(%s)。ブログの更新停止か取得失敗の可能性' % (gap, latest))
 
 # --- 4) データ生成 → 名寄せ ---
-for s in ('build.py', 'finalize.py', 'lineup.py', 'events.py'):
-    r = subprocess.run([sys.executable, os.path.join(_ROOT, s), STORE], capture_output=True, text=True)
+for sc in ('build.py', 'finalize.py', 'lineup.py', 'events.py'):
+    r = subprocess.run([sys.executable, os.path.join(_ROOT, sc), STORE], capture_output=True, text=True)
     if r.returncode:
-        print(r.stderr); die('%s が失敗' % s)
+        print(r.stdout); print(r.stderr)
+        if sc == 'lineup.py':
+            # 設置機種ページが落ちていても、その日の記録は前回の設置機種で反映する
+            PROBLEMS.append('設置機種ページを読み取れませんでした（前回の内容を使っています）')
+            continue
+        die('%s が失敗: %s' % (sc, (r.stderr.strip().split('\n') or [''])[-1]))
     print(r.stdout.strip().split('\n')[-1])
 print('OK  最新記事: %s (%d日前)' % (latest, gap))
+report()
 
 # 解析に失敗した記事があれば、取り込めた分はコミットさせつつ最後に失敗扱いにする
 # （GitHub Actions の失敗通知を出すため。直せば次回そのURLだけ取り込まれる）
 if errors:
-    die('%d件の記事で解析に失敗（上のエラーを参照）。取り込めた分は反映済み' % len(errors))
+    print('::error::%d件の記事で解析に失敗（上のエラーを参照）。取り込めた分は反映済み' % len(errors))
+    sys.exit(1)
