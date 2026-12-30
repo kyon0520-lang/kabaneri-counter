@@ -303,13 +303,15 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 .hit .pc{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);min-width:46px;padding:1px 5px;border-radius:9px;background:#120b10;border:1px solid #6b5a55;color:#cfc2b8;font:800 12.5px/1.25 var(--gothic);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:none}
 .hit.has .pc{border-color:var(--hg);color:#fff}.hit.cz.has .pc{color:#ffdf8a}.hit.bt.has .pc{color:#ffb3a6}
 @media (max-height:700px){.hit.wp{font-size:9.5px;padding-bottom:12px}.hit.wp b{font-size:16px}.hit .pc{font-size:12px;line-height:1.15}}
-/* 小役3つの合算の行 */
-.row5.tot{align-items:center;margin-top:7px;padding:4px 0;background:#120b10d9;border-radius:8px;box-shadow:0 0 0 1px #6b5a55}
-.tot span{padding-left:14px;font:800 14px/1.2 var(--mincho);color:#f3e6d2;white-space:nowrap}
-.tot b{text-align:center;font:900 17px/1.15 var(--gothic);font-variant-numeric:tabular-nums;color:#a59a94}.tot b i{display:block;font:800 11px/1.15 var(--gothic);color:#f3e6d2}.tot .cz.on{color:#ffc93c}.tot .bt.on{color:#ff8370}
-@media (max-height:700px){.row5.tot{margin-top:5px;padding:2px 0}}
-@media (max-width:389px){.tot span{padding-left:9px;font-size:13px}.tot b{font-size:16px}}
-@media (max-width:355px){.tot span{padding-left:7px;font-size:12px}.tot b{font-size:15px}}
+/* 小役の合算（設定差がある組み合わせ）。3枚の札（2026-12-30 ユーザーが案Cを選択） */
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center}
+.tot div{--k:#ff8370;overflow:hidden;background:#120b10e6;border:1px solid var(--k);border-radius:8px}.tot .cz{--k:#ffc93c}
+.tot i,.tot small{display:block;white-space:nowrap;letter-spacing:-.02em}
+.tot i{padding:4px 0;font:800 11.5px/1 var(--gothic);color:#140c10;background:var(--k)}
+.tot b{display:block;padding-top:5px;font:900 20px/1.15 var(--gothic);font-variant-numeric:tabular-nums;color:#a59a94}.tot .on b{color:var(--k)}
+.tot small{padding:1px 0 5px;font:700 10px/1.3 var(--gothic);color:#d8c9b8}
+@media (max-height:700px){.tot{margin-top:7px}.tot i{padding:3px 0}.tot b{padding-top:3px;font-size:18px}.tot small{padding-bottom:3px}}
+@media (max-width:355px){.tot{gap:4px}.tot i{font-size:10.5px}.tot small{font-size:9px}}
 .phimg{display:block;max-width:100%;max-height:52vh;margin:10px auto 0;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 /* 打ちながら書くメモ（カバネリと同じ形: 右端のつまみか左スワイプで開く） */
 .memoh{position:fixed;right:0;top:38%;z-index:8;width:21px;padding:11px 0;border:1px solid #a98a4a;border-right:0;border-radius:9px 0 0 9px;background:#2a1318f2;color:#eadcd2;font:700 11.5px/1.3 var(--gothic);text-align:center}
@@ -495,13 +497,17 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function askBar(){
     if(pending())return '<div class="ask"><span>開眼チャレンジの<br>結果は？</span><button class="red" data-res="1">成功</button><button class="grey" data-res="0">失敗</button></div>';
     return ''}
+  function diffSum(d,ss,f){return d.r.reduce(function(a,x){return a+ss.reduce(function(b,s){return b+f(x,s)},0)},0)}
+  function totBox(k){var d=DIFF[k],nm=k==='cz'?'CZ':'直撃';return d.c.map(function(c){
+    var a=diffSum(d,c[1],function(x,s){return nHit(x,s,k==='cz')}),p=ballPct(a,diffSum(d,c[1],nRole));
+    return '<div class="'+k+(a?' on':'')+'" role="img" aria-label="'+nm+' '+d.n+' '+c[0]+'の合算 '+p+'"><i>'+nm+' '+c[0]+'</i><b>'+p+'</b><small>'+d.n+'</small></div>'}).join('')}
   function vNormal(){
-    var h=askBar(),ta=0,tc=0,tb=0;
-    MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);ta+=c;tc+=nHit(r,S.s,true);tb+=nHit(r,S.s,false);
+    var h=askBar();
+    MAIN.forEach(function(r){var n=ROLES[r],c=nRole(r,S.s);
       h+='<div class="row5"><button class="fuda'+(r===1&&c>99?' w':'')+'" data-role="'+r+'" aria-label="'+n+' '+c+'回。押すと1回足す">'+ICON[r]+'<span class="n">'+n+'</span><i class="sho"></i><span class="c'+(c>99?' s':'')+'">'+c+'</span></button>'+
       hitBtn(true,nHit(r,S.s,true),'data-hit="'+r+'" data-cz="1" aria-label="'+n+'からCZ '+nHit(r,S.s,true)+'回"','CZ',c)+hitBtn(false,nHit(r,S.s,false),'data-hit="'+r+'" data-cz="0" aria-label="'+n+'から直撃 '+nHit(r,S.s,false)+'回"','直撃',c)+'</div>'});
-    // 小役3つを合わせた、CZだけ・直撃だけの当選率（いまの状態。2026-12-26 ユーザー指示）
-    h+='<div class="row5 tot"><span>小役3つの合算</span><b class="cz'+(tc?' on':'')+'" aria-label="CZの合算 '+ballPct(tc,ta)+'"><i>CZ</i>'+ballPct(tc,ta)+'</b><b class="bt'+(tb?' on':'')+'" aria-label="直撃の合算 '+ballPct(tb,ta)+'"><i>直撃</i>'+ballPct(tb,ta)+'</b></div>';
+    // 設定差がある組み合わせの合算（各種データの DIFF と同じ数え方。選んでいる状態では変わらない。2026-12-30 ユーザー指示）
+    h+='<div class="tot">'+totBox('cz')+totBox('bt')+'</div>';
     return cap('小役カウント',h+how('小役が出たら、左の小役ボタンを押します','その小役でCZや直撃に当たったら、右の玉も押します'),'cnt')+cap('その他の当選','<div class="row5"><div class="lab o"><span><b>それ以外の当選</b><small>弱チェリー・天井など</small></span><i class="sho"></i></div>'+hitBtn(true,nHit(OTHER,S.s,true),'data-hit="5" data-cz="1" aria-label="それ以外の小役からCZ"','CZ')+hitBtn(false,nHit(OTHER,S.s,false)+num(function(e){return e.t==='ceil'&&e.s===S.s}),'data-hit="5" data-cz="0" aria-label="それ以外の小役から直撃"','直撃')+'</div>'+
       '<div class="row5"><div class="lab"><span><b>謎当たり</b><small>高確B・小役なし</small></span><i class="sho"></i></div>'+hitBtn(true,nMys(true),'data-mys="cz"','謎CZ')+hitBtn(false,nMys(false),'data-mys="bt"','謎直撃')+'</div>'+how('上の3つ以外で当たったら、右の玉を押します','当たった時だけでOK。出た回数は数えません'),'cnt')+undoRow();
   }
@@ -567,9 +573,8 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   var DIFF={cz:{n:'巻物＋強ベル',r:[4,3],c:[['通常・高確A',[0,1],'14.0','linear-gradient(90deg,#565b68 35%,#c2501f 65%)']]},
     bt:{n:'強チェリー＋強ベル',r:[1,3],c:[['通常',[0],'14.8','#565b68'],['高確A・B',[1,2],'48.3','linear-gradient(90deg,#c2501f 35%,#1f7ba3 65%)']]}};
   function diffTable(){var d=DIFF[rateCz?'cz':'bt'];
-    function sum(f,ss){return d.r.reduce(function(a,x){return a+ss.reduce(function(b,s){return b+f(x,s)},0)},0)}
     return '<p class="dft">設定差がある合算</p><table class="dt rt df '+(rateCz?'cz':'bt')+'"><tr><th></th>'+d.c.map(function(c){return '<th style="background:'+c[3]+'">'+c[0]+'</th>'}).join('')+'</tr><tr><td class="rnd">'+d.n+'</td>'+
-      d.c.map(function(c){return rate(sum(function(x,s){return nHit(x,s,rateCz)},c[1]),sum(nRole,c[1]),true)}).join('')+'</tr></table><p class="dft two">小役・状態ごと</p>'}
+      d.c.map(function(c){return rate(diffSum(d,c[1],function(x,s){return nHit(x,s,rateCz)}),diffSum(d,c[1],nRole),true)}).join('')+'</tr></table><p class="dft two">小役・状態ごと</p>'}
   function causeSum(){var L=CAUSE.map(function(c){var n=num(function(e){return e.t==='hit'&&e.r===c[0]&&isCz(e.k)===rateCz});return n?(c[0]===OTHER?'その他・不明':ROLES[c[0]])+' '+n+'回':''}).filter(Boolean);
     var ce=rateCz?0:nKind('ceil');
     return (L.length?'<p class="note"><b>それ以外の内訳:</b> '+L.join(' ・ ')+'</p>':'')+(ce?'<p class="note"><b>天井:</b> '+ce+'回（小役からの当たりではないので、表には入れていません）</p>':'')}
@@ -901,7 +906,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   var FIG={
     top:[function(){return document.querySelector('.hbar').outerHTML+document.querySelector('.tabs').outerHTML},['[data-tab=c]','[data-tab=h]','[data-tab=r]','.menubtn'],'画面のいちばん上'],
     count:[function(){return demo('',function(){return pick(vCount(),'.stc,.stc+.cnt')})},['.states','.fuda'],'いまの状態と小役カウント'],
-    hit:[function(){return demo('',function(){return pick(vCount(),'.stc~.cnt')})},['[data-hit="4"][data-cz="1"]','[data-hit="4"][data-cz="0"]','[data-hit="5"][data-cz="1"]','[data-mys=cz]','.tot b'],'CZと直撃の玉'],
+    hit:[function(){return demo('',function(){return pick(vCount(),'.stc~.cnt')})},['[data-hit="4"][data-cz="1"]','[data-hit="4"][data-cz="0"]','[data-hit="5"][data-cz="1"]','[data-mys=cz]','.tot'],'CZと直撃の玉'],
     form:[function(){return demo('',function(){return sheetFig({r:4,cz:true,c:OTHER,s:0,v:'186',k:'kai',nw:true})})},['.strow button','.gin','.pair','[data-kr="1"]','.later'],'巻物からCZに当たったときの入力画面'],
     at:[function(){return demo('at',function(){return vCount()})},['[data-open="0"]','[data-bonus="0"]','[data-shin="1"]','[data-sbt]','[data-end="0"]','.swap'],'ATの画面'],
     ens:[function(){return demo('',function(){return pick(vCount(),'.stc')+sheetFig({ens:1})})},['.ensb span','.sheet .seg','.ensa'],'高確の演出一覧'],
@@ -915,7 +920,7 @@ table.rt.df th:first-child{width:40%}table.rt.df td.rnd{white-space:nowrap}table
   function manList(){return [
     ['画面の見かた','top',['<b>カウント</b>…打ちながら記録する画面です。ふだんはここを使います。','<b>当選履歴</b>…これまでの当選を一覧で見ます。まちがいも、ここで直せます。','<b>各種データ</b>…当選率などをまとめて見ます。','<b>メニュー</b>…実戦の保存、背景テーマ、この取扱説明書などです。'],[]],
     ['小役が出たら','count',['必ず最初に、<b>いまの状態</b>（通常・高確A・高確B）を選びます。状態が変わったら、その都度選び直します。','巻物・強チェリー・強ベルが出たら、その<b>名前のボタン</b>を押します。その状態の回数が1つ増えます。'],['弱チェリーやチャンスベルなど、ほかの小役は数えなくて大丈夫です。']],
-    ['CZ・直撃に当たったら','hit',['その小役で<b>CZ</b>に当たったら、同じ行のCZの玉を押します。','<b>直撃</b>なら、直撃の玉を押します。','ほかの小役・プレミアムビッグボーナス・天井で当たったら、<b>それ以外の当選</b>の行を押して、当選契機を選びます。','小役なしで当たったら、<b>謎CZ・謎直撃</b>を押します。','巻物・強チェリー・強ベルを合わせた、CZと直撃それぞれの当選率です。'],['小役のボタンを押し忘れていても大丈夫です。出た回数も自動で1回足します。','玉の下の%は、いまの状態での当選率（当選した回数÷小役が出た回数）です。']],
+    ['CZ・直撃に当たったら','hit',['その小役で<b>CZ</b>に当たったら、同じ行のCZの玉を押します。','<b>直撃</b>なら、直撃の玉を押します。','ほかの小役・プレミアムビッグボーナス・天井で当たったら、<b>それ以外の当選</b>の行を押して、当選契機を選びます。','小役なしで当たったら、<b>謎CZ・謎直撃</b>を押します。','設定差がある小役を合わせた当選率です。<b>CZ</b>は巻物と強ベル（通常・高確A）、<b>直撃</b>は強チェリーと強ベル（通常／高確A・B）です。いま選んでいる状態に関係なく、いつも同じ合算を出します。'],['小役のボタンを押し忘れていても大丈夫です。出た回数も自動で1回足します。','玉の下の%は、いまの状態での当選率（当選した回数÷小役が出た回数）です。']],
     ['当選の中身を入れる','form',['小役が出たときの状態は、自動で決まります。違うときだけ<b>「変更する」</b>で直します。','当たった<b>G数</b>を入れます。前回のATからの数字です。','CZは、<b>開眼か破幻</b>を選びます。','開眼は、続けて<b>成功・失敗</b>を選びます。','CZが終わってから結果を入れるときは、<b>「結果はあとで入れる」</b>を押します。'],['破幻は、選ぶとそのまま記録されます。']],
     ['ATに入ったら','at',['ATに入ったときの<b>開始画面</b>を押します。1回のATに1つで、別の画面を押すと入れ替わります。','<b>ボーナス</b>に当たるたびに、種類を押します。','<b>真眼の極</b>に入ったら、成功か失敗を押します。','成功して<b>真バジリスクタイム</b>に突入したら、ここも押します。突入しなかったときは、押しません。','ATが終わったら、出た<b>終了画面</b>を押します。通常時の画面に戻ります。','通常時の画面とATの画面を行き来できます。'],['ATに当たると、自動でこの画面になります。']],
     ['高確の演出一覧','ens',['<b>「高確の演出一覧」</b>を押すと、高確を示唆する演出の一覧が開きます。','<b>高確A・高確B</b>を切り替えます。','実際の画像は、参考元のページで見られます。'],[]],
