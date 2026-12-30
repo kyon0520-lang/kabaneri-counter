@@ -51188,5 +51188,144 @@
   ],
   "unassigned": [],
   "listed": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2026/12/31/071131",
+  "articleDate": "2026-12-31",
+  "targetDate": "2026-12-30",
+  "postDate": "2026-12-29",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2137873856400667015",
+  "title": "12月30日のマルハン新宿東宝ビルまとめ✏️0のつく日は沖スロ強化傾向！",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "バジリスク4",
+    "matched": false,
+    "keyword": "鳥良",
+    "chain": [
+     "鳥良",
+     "鳥",
+     "鷹"
+    ],
+    "raw": "鳥良→鳥→鷹",
+    "result": null
+   },
+   {
+    "machine": "ドラハナ",
+    "matched": false,
+    "keyword": "今年の〆",
+    "chain": [
+     "今年の〆",
+     "最後のランチ",
+     "ランチ",
+     "ドラゴンボール"
+    ],
+    "raw": "今年の〆→最後のランチ→ランチ→ドラゴンボール",
+    "result": null
+   },
+   {
+    "machine": "ハッピー",
+    "matched": false,
+    "keyword": "大山鶏",
+    "chain": [
+     "大山鶏",
+     "大山",
+     "ハッピーロード"
+    ],
+    "raw": "大山鶏→大山→ハッピーロード",
+    "result": null
+   },
+   {
+    "machine": "ハッピー",
+    "matched": false,
+    "keyword": "至福",
+    "chain": [
+     "至福"
+    ],
+    "raw": "・至福",
+    "result": null
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": false,
+    "keyword": "チキン",
+    "chain": [
+     "チキン",
+     "キン"
+    ],
+    "raw": "チキン→キン",
+    "result": null
+   },
+   {
+    "machine": "ニューキンハナ",
+    "matched": false,
+    "keyword": "キングマック",
+    "chain": [
+     "キングマック",
+     "キング"
+    ],
+    "raw": "キングマック→キング",
+    "result": null
+   },
+   {
+    "machine": "チバリヨ2",
+    "matched": false,
+    "keyword": "頑張ります",
+    "chain": [
+     "頑張ります"
+    ],
+    "raw": "・頑張ります",
+    "result": null
+   },
+   {
+    "machine": "チバリヨ2",
+    "matched": false,
+    "keyword": "かつ煮",
+    "chain": [
+     "かつ煮",
+     "勝つ2",
+     "2代目"
+    ],
+    "raw": "かつ煮→勝つ2→2代目",
+    "result": null
+   },
+   {
+    "machine": "青ブタ",
+    "matched": false,
+    "keyword": "豚キムチ",
+    "chain": [
+     "豚キムチ"
+    ],
+    "raw": "・豚キムチ",
+    "result": null
+   },
+   {
+    "machine": "うみねこ",
+    "matched": false,
+    "keyword": "鳥良",
+    "chain": [
+     "鳥良",
+     "鳥"
+    ],
+    "raw": "鳥良→鳥",
+    "result": null
+   },
+   {
+    "machine": "番長ゼロ",
+    "matched": false,
+    "keyword": "〆",
+    "chain": [
+     "〆",
+     "終わり",
+     "０"
+    ],
+    "raw": "〆→終わり→０",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": []
  }
 ]
