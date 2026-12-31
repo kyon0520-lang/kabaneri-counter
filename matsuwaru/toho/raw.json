@@ -51327,5 +51327,137 @@
   ],
   "unassigned": [],
   "listed": []
+ },
+ {
+  "events": [],
+  "articleUrl": "https://sloslo-blog.hatenablog.com/entry/2027/01/01/074834",
+  "articleDate": "2027-01-01",
+  "targetDate": "2026-12-31",
+  "postDate": "2026-12-30",
+  "tenchou": "@endo1maruhan",
+  "tweetUrl": "https://x.com/endo1maruhan/status/2138236172207825153",
+  "title": "12月31日のマルハン新宿東宝ビルまとめ✏️2026年を締めくくる派手な仕掛け",
+  "results": [],
+  "assoc": [
+   {
+    "machine": "ゴージャグ3 BOX",
+    "matched": false,
+    "keyword": "31日、野菜生活",
+    "chain": [
+     "31日、野菜生活",
+     "サイ",
+     "つのっち",
+     "ゴージャグ3"
+    ],
+    "raw": "31日、野菜生活→サイ→つのっち→ゴージャグ3",
+    "result": null
+   },
+   {
+    "machine": "ゴージャグ3 BOX",
+    "matched": false,
+    "keyword": "タンパク質22.8g",
+    "chain": [
+     "タンパク質22.8g",
+     "22台"
+    ],
+    "raw": "タンパク質22.8g→22台",
+    "result": null
+   },
+   {
+    "machine": "沖ドキDUOアンコール",
+    "matched": false,
+    "keyword": "シーザー",
+    "chain": [
+     "シーザー",
+     "シーサー",
+     "沖ドキ"
+    ],
+    "raw": "シーザー→シーサー→沖ドキ",
+    "result": null
+   },
+   {
+    "machine": "戦国乙女5 BOX",
+    "matched": false,
+    "keyword": "1年走り切れた事",
+    "chain": [
+     "1年走り切れた事",
+     "終わり",
+     "尾張",
+     "戦国乙女5"
+    ],
+    "raw": "1年走り切れた事→終わり→尾張→戦国乙女5",
+    "result": null
+   },
+   {
+    "machine": "マギレコ",
+    "matched": false,
+    "keyword": "ワクワク",
+    "chain": [
+     "ワクワク",
+     "つくってあそぼ",
+     "ゴロリ",
+     "ロり",
+     "マギレコ"
+    ],
+    "raw": "ワクワク→つくってあそぼ→ゴロリ→ロり→マギレコ",
+    "result": null
+   },
+   {
+    "machine": "ToLOVEる",
+    "matched": false,
+    "keyword": "12/31",
+    "chain": [
+     "12/31",
+     "ネメシスBD🎂",
+     "To LOVEる"
+    ],
+    "raw": "12/31→ネメシスBD🎂→To LOVEる",
+    "result": null
+   },
+   {
+    "machine": "アズレン",
+    "matched": false,
+    "keyword": "忘新年会",
+    "chain": [
+     "忘新年会",
+     "パーティ(６確画面)",
+     "アズレン"
+    ],
+    "raw": "忘新年会→パーティ(６確画面)→アズレン",
+    "result": null
+   },
+   {
+    "machine": "Sカバネリ",
+    "matched": false,
+    "keyword": "初詣",
+    "chain": [
+     "初詣",
+     "神社",
+     "千本鳥居",
+     "カバネリ"
+    ],
+    "raw": "初詣→神社→千本鳥居→カバネリ",
+    "result": null
+   },
+   {
+    "machine": "魔女と野獣",
+    "matched": false,
+    "keyword": "野菜生活",
+    "chain": [
+     "野菜生活",
+     "オレンジ",
+     "メーカー",
+     "魔女と野獣"
+    ],
+    "raw": "野菜生活→オレンジ→メーカー→魔女と野獣",
+    "result": null
+   }
+  ],
+  "unassigned": [],
+  "listed": [
+   "あけましておめでとうございます！",
+   "ということで早速昨日のマルハン新宿東宝の気になる箇所をまとめてみました！",
+   "そして賞品入荷の「ボックスティッシュ」からのBOXでの仕掛けが目立つ！"
+  ]
  }
 ]

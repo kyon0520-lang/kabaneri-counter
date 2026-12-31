@@ -1,13 +1,29 @@
 {
  "stores": {
   "toho": {
-   "latestArticle": "2026-12-31",
-   "latestDay": "2026-12-30",
+   "latestArticle": "2027-01-01",
+   "latestDay": "2026-12-31",
    "machines": 8,
-   "data": "6356e84ac1db",
+   "data": "cd273d5432af",
    "problems": [],
    "sync": [],
-   "pending": []
+   "pending": [
+    {
+     "name": "ゴージャグ3 BOX",
+     "date": "2026-12-31",
+     "candidates": [
+      "ゴージャグ3"
+     ]
+    },
+    {
+     "name": "戦国乙女5 BOX",
+     "date": "2026-12-31",
+     "candidates": [
+      "戦国乙女5",
+      "戦国恋姫"
+     ]
+    }
+   ]
   }
  }
 }

@@ -1,6 +1,46 @@
 {
  "lineup": "2026-12-30",
- "pending": [],
+ "pending": [
+  {
+   "name": "ゴージャグ3 BOX",
+   "why": "unmatched",
+   "dates": [
+    "2026-12-31"
+   ],
+   "candidates": [
+    {
+     "kind": "same",
+     "target": "ゴージャグ3",
+     "label": "ゴージャグ3",
+     "official": "Sゴーゴージャグラー3KA",
+     "units": 22
+    }
+   ]
+  },
+  {
+   "name": "戦国乙女5 BOX",
+   "why": "unmatched",
+   "dates": [
+    "2026-12-31"
+   ],
+   "candidates": [
+    {
+     "kind": "same",
+     "target": "戦国乙女5",
+     "label": "戦国乙女5",
+     "official": "L戦国乙女5L8",
+     "units": 14
+    },
+    {
+     "kind": "same",
+     "target": "戦国恋姫",
+     "label": "戦国恋姫",
+     "official": "S戦国恋姫 FC",
+     "units": 1
+    }
+   ]
+  }
+ ],
  "machines": [
   "GGO",
   "Lディスク",
@@ -83,7 +123,8 @@
   "邪神ちゃん",
   "鏡",
   "防振り",
-  "青ブタ"
+  "青ブタ",
+  "魔女と野獣"
  ],
  "slots": [
   {
@@ -593,7 +634,7 @@
   {
    "official": "L魔女と野獣RV",
    "label": "魔女と野獣",
-   "owner": null,
+   "owner": "魔女と野獣",
    "units": 1
   }
  ],
