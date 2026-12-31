@@ -292,7 +292,7 @@ a.mrow{color:inherit;text-decoration:none;box-sizing:border-box}.news small{colo
 @media (max-width:355px){.card.cnt .opens .tile{padding:3px 5px}.opens .n{font-size:14px}.opens .c{font-size:19px}}
 /* 履歴のATの行（押すと直せる）と、ATを直す画面 */
 .wtbl tr.wat td{padding:0}.wat summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.wat summary::-webkit-details-marker{display:none}
-.wsm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.wsm b{margin-right:2px}.wsm em{padding:1px 8px;border:1.5px solid var(--f,#e6bd55);border-radius:7px;background:#150f15d9;color:#fff;font:800 12px/1.5 var(--gothic);white-space:nowrap}.wat [open] .wsm em{display:none}
+.wsm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.wsm b{margin-right:2px}.wsm span{display:flex;gap:6px}.wsm em{padding:1px 8px;border:1.5px solid var(--f,#e6bd55);border-radius:7px;background:#150f15d9;color:#fff;font:800 12px/1.5 var(--gothic);white-space:nowrap}.wat [open] .wsm span{display:none}
 .wat summary small{flex:none;margin-left:8px;color:#f4d48d;font-size:12px;font-weight:700}.wat summary small:before{content:'中身を見る ▾'}.wat [open] summary small:before{content:'閉じる ▴'}
 .wat .hcs{margin:0;padding:0 10px 10px}.wat button{display:block;width:calc(100% - 20px);min-height:44px;margin:0 10px 10px;border:1px solid #c79a45;border-radius:9px;background:#2a1c08;color:#ffe3a0;font-weight:800;font-size:13px}
 .edr{display:flex;gap:6px;margin-bottom:6px}.card.cnt .edr .tile{flex:1;min-width:0;margin:0}.mn{flex:none;width:44px;border:1.5px solid #a8853f;border-radius:12px;background:#171015;color:#f4d48d;font:900 16px var(--mincho)}.mn:disabled{opacity:.35}
@@ -549,7 +549,7 @@ body.memo-open .memop{transform:none;visibility:visible}
       BONUS.map(function(n,j){var k=c(function(e){return e.b===j});return k||j<2?box(n[0],(j<2?'<span class="bars" aria-hidden="true">'+n[2].map(function(x){return '<i'+(x==='#d3222b'?' class="r"':'')+'></i>'}).join('')+'</span>':'')+k+'回','',!k):''}).join('')+
       (sy+sn?box('真眼の極','成功'+sy+'・失敗'+sn,'#e6bd55'):'')+(sb?box('真バジリスクタイム',sb+'回','#ff6a5c'):'')+'</em>'}
   // 閉じたままの行に出す、継続セット数と終了画面（入れたものだけ。2026-12-31 ユーザー指示）
-  function atMini(b){var s=setOf(b),e=b.end&&ENDS[b.end.e];return (s?'<em>'+s.n+'セット</em>':'')+(e?'<em style="--f:'+e[2]+'">'+e[0]+'</em>':'')}
+  function atMini(b){var s=setOf(b),e=b.end&&ENDS[b.end.e];return s||e?'<span>'+(s?'<em>'+s.n+'セット</em>':'')+(e?'<em style="--f:'+e[2]+'">'+e[0]+'</em>':'')+'</span>':''}
   var AO={}; // 当選履歴で開いているAT（ふだんは閉じておき、タップで中身を出す。2026-12-26 ユーザー指示）
   document.addEventListener('toggle',function(e){var k=e.target.dataset&&e.target.dataset.ao;if(k!=null)AO[k]=e.target.open},true);
   function histTable(edit,show){
