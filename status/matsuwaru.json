@@ -1,12 +1,17 @@
 {
  "stores": {
   "toho": {
-   "latestArticle": "2027-01-01",
-   "latestDay": "2026-12-31",
-   "machines": 8,
-   "data": "b49026991298",
-   "problems": [],
-   "sync": [],
+   "latestArticle": "2027-01-02",
+   "latestDay": "2027-01-01",
+   "machines": 0,
+   "data": "2c6d6eb7ad68",
+   "problems": [
+    "示唆の解説が読み取れませんでした（機種だけ取り込み済み）: https://sloslo-blog.hatenablog.com/entry/2027/01/02/074840",
+    "2027-01-01 の記事はあるのに、取り込めた内容が0件です"
+   ],
+   "sync": [
+    "示唆の解説が読み取れませんでした（機種だけ取り込み済み）: https://sloslo-blog.hatenablog.com/entry/2027/01/02/074840"
+   ],
    "pending": []
   }
  }
