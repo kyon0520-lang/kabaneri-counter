@@ -1,46 +1,6 @@
 {
  "lineup": "2027-01-01",
- "pending": [
-  {
-   "name": "ゴージャグ3 BOX",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-31"
-   ],
-   "candidates": [
-    {
-     "kind": "same",
-     "target": "ゴージャグ3",
-     "label": "ゴージャグ3",
-     "official": "Sゴーゴージャグラー3KA",
-     "units": 22
-    }
-   ]
-  },
-  {
-   "name": "戦国乙女5 BOX",
-   "why": "unmatched",
-   "dates": [
-    "2026-12-31"
-   ],
-   "candidates": [
-    {
-     "kind": "same",
-     "target": "戦国乙女5",
-     "label": "戦国乙女5",
-     "official": "L戦国乙女5L8",
-     "units": 14
-    },
-    {
-     "kind": "same",
-     "target": "戦国恋姫",
-     "label": "戦国恋姫",
-     "official": "S戦国恋姫 FC",
-     "units": 1
-    }
-   ]
-  }
- ],
+ "pending": [],
  "machines": [
   "GGO",
   "Lディスク",
@@ -328,7 +288,7 @@
   {
    "official": "LBニューキングハナハナVPF",
    "label": "Bニューキングハナハナ",
-   "owner": "ニューキンハナ",
+   "owner": "ニューキン",
    "units": 5
   },
   {

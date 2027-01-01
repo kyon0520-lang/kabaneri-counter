@@ -4,26 +4,10 @@
    "latestArticle": "2027-01-01",
    "latestDay": "2026-12-31",
    "machines": 8,
-   "data": "3e31de779a13",
+   "data": "53935cdd6ede",
    "problems": [],
    "sync": [],
-   "pending": [
-    {
-     "name": "ゴージャグ3 BOX",
-     "date": "2026-12-31",
-     "candidates": [
-      "ゴージャグ3"
-     ]
-    },
-    {
-     "name": "戦国乙女5 BOX",
-     "date": "2026-12-31",
-     "candidates": [
-      "戦国乙女5",
-      "戦国恋姫"
-     ]
-    }
-   ]
+   "pending": []
   }
  }
 }
