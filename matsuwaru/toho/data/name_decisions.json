@@ -33,6 +33,12 @@
    "action": "slot",
    "at": "2026-12-30",
    "target": "L/バジリスクIVXB"
+  },
+  {
+   "name": "ゴージャグ3 BOX",
+   "action": "same",
+   "at": "2027-01-01",
+   "target": "ゴージャグ3"
   }
  ]
 }
