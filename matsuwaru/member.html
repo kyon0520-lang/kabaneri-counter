@@ -178,7 +178,10 @@ async function load() {
   if (!u) return;
 
   $('who').textContent = u.email;
-  $('pkadd').hidden = !canPasskey || d.passkeys > 0;
+  // パスキーは端末やパスワードアプリごとなので、登録済みでも別の端末を足せるようにする
+  $('pkadd').hidden = !canPasskey;
+  $('pkadd').classList.toggle('primary', !(d.passkeys > 0));
+  $('pkadd').textContent = d.passkeys > 0 ? 'この端末でも Face ID・指紋を使う' : '次から Face ID・指紋でログインする';
   $('pkstate').hidden = !(d.passkeys > 0);
   const linked = u.identities.map(i => (i.provider === 'x' ? 'X' : 'Google') + (i.label ? `（${i.label}）` : ''));
   $('links').textContent = `使えるログイン方法：${['メール', ...(d.passkeys > 0 ? ['Face ID・指紋'] : []), ...linked].join('、')}`;
@@ -249,7 +252,9 @@ $('pkadd').addEventListener('click', async () => {
     c = await navigator.credentials.create({publicKey: {...p, challenge: toBuf(p.challenge),
       user: {...p.user, id: toBuf(p.user.id)},
       excludeCredentials: p.excludeCredentials.map(x => ({...x, id: toBuf(x.id)}))}});
-  } catch (e) { return say('登録を中止しました。'); }
+  } catch (e) {
+    return say(e.name === 'InvalidStateError' ? 'この端末はもう登録されています。' : '登録を中止しました。');
+  }
   const r = await post('/api/auth/passkey/register', {clientDataJSON: toB64(c.response.clientDataJSON),
     authenticatorData: toB64(c.response.getAuthenticatorData()),
     publicKey: toB64(c.response.getPublicKey()), alg: c.response.getPublicKeyAlgorithm()});
