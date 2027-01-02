@@ -1,14 +1,11 @@
 {
  "main": [
-  "初夢",
-  "初売り / 初荷 / 初商",
-  "新年一般参賀",
-  "箱根駅伝の往路がスタート"
+  "ひとみの日",
+  "駆け落ちの日",
+  "箱根駅伝の復路がスタート"
  ],
- "sub": [
-  "株式会社Stars・障がい者支援の日"
- ],
+ "sub": [],
  "holiday": false,
- "date": "2027-01-02",
- "sourceUrl": "https://netlab.click/todayis/0102"
+ "date": "2027-01-03",
+ "sourceUrl": "https://netlab.click/todayis/0103"
 }
