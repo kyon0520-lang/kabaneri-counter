@@ -213,6 +213,14 @@
   ],
   "不定期イベント": [
     {
+      "key": "osh",
+      "label": "お正月",
+      "sub": "元日は全機種全台",
+      "match": {
+        "irregular": "お正月"
+      }
+    },
+    {
       "key": "iakakuro",
       "label": "あかくろまる",
       "match": {
