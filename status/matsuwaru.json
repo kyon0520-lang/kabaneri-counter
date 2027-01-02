@@ -3,8 +3,8 @@
   "toho": {
    "latestArticle": "2027-01-02",
    "latestDay": "2027-01-01",
-   "machines": 0,
-   "data": "cc8faa354223",
+   "machines": 83,
+   "data": "0a47aca59cec",
    "problems": [
     "2027-01-01 の記事はあるのに、取り込めた内容が0件です"
    ],
