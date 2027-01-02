@@ -223,6 +223,14 @@ for a in raw:
     for m, n in (a.get('units') or {}).items():
         if cn(m) in MACHINES: u[cn(m)] = n
     UHIST[t] = u
+# 記事から機種を読み取れない「全機種全台」の日（data/all_machine_days.json）。
+# 書いてある機種をその日の全系にし、台数もその日のものを使う
+_ap = B + '/data/all_machine_days.json'
+if os.path.exists(_ap):
+    for _t, _v in _json.load(open(_ap, encoding='utf-8'))['days'].items():
+        _u = {cn(m): n for m, n in _v['units'].items() if cn(m) in MACHINES}
+        days[_t] = sorted(set(days.get(_t, [])) | set(_u))
+        UHIST[_t] = {**UHIST.get(_t, {}), **_u}
 alldays = sorted(days)
 
 # --- 略称の自動対応づけ ---
